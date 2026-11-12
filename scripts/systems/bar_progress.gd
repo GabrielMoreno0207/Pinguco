@@ -288,6 +288,7 @@ func _load() -> void:
 		return
 	day = maxi(int(parsed.get("day", 1)), 1)
 	var loc_id := StringName(str(parsed.get("location", "boteco")))
+	loc_id = BarLocations.LEGACY.get(loc_id, loc_id)
 	location = loc_id if BarLocations.DATA.has(loc_id) else &"boteco"
 	bank = maxi(int(parsed.get("bank", 0)), 0)
 	register_cash = maxi(int(parsed.get("register_cash", 0)), 0)

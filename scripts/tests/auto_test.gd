@@ -110,6 +110,14 @@ func _run() -> void:
 		_aim_at(player, Vector3(-0.9, 1.35, -2.45))
 		await wait(0.3)
 		await shot("03b_shelves")
+		player.global_position = Vector3(2.6, 0.05, -0.9)
+		_aim_at(player, Vector3(3.35, 1.15, -2.2))
+		await wait(0.3)
+		await shot("03d_fridge")
+		player.global_position = Vector3(3.3, 0.05, 0.9)
+		_aim_at(player, Vector3(5.2, 2.3, 1.4))
+		await wait(0.3)
+		await shot("03e_tv")
 		player.global_position = Vector3(2.6, 0.05, -1.0)
 		_aim_at(player, bar.snack_trays.values()[0].global_position)
 		await wait(0.3)
@@ -355,8 +363,8 @@ func _run() -> void:
 		BarProgress.buy(id)
 	check(BarProgress.reform_count() >= 3 and BarProgress.can_move(), "dia 5 + 3 reformas + dinheiro libera o próximo ponto")
 	var bank_before := BarProgress.bank
-	check(BarProgress.move_to_next() and BarProgress.location == &"choperia", "muda para a Choperia")
-	check(BarProgress.bank == bank_before - int(BarLocations.get_location(&"choperia").cost), "mudança desconta o preço do ponto")
+	check(BarProgress.move_to_next() and BarProgress.location == &"praia", "muda para a Praia")
+	check(BarProgress.bank == bank_before - int(BarLocations.get_location(&"praia").cost), "mudança desconta o preço do ponto")
 	check(BarProgress.reform_count() == 0 and BarProgress.layout.is_empty(), "bar novo começa sem reformas nem arrumação")
 	var beer_price := BarProgress.price_of(BeverageDatabase.get_beverage(&"cerveja"))
 	check(beer_price > BeverageDatabase.get_beverage(&"cerveja").price, "ponto novo cobra mais caro (cerveja R$ %d)" % beer_price)
@@ -366,7 +374,7 @@ func _run() -> void:
 	var w: Node = bp_script.new()
 	w.save_path = "user://autotest_progress.json"
 	w.day = 7
-	w.location = &"choperia"
+	w.location = &"rooftop"
 	w.bank = 1234
 	w.register_cash = 56
 	w.levels = {&"pintura": 1, &"luz": 2}
@@ -375,7 +383,7 @@ func _run() -> void:
 	var r: Node = bp_script.new()
 	r.save_path = w.save_path
 	r._load()
-	check(r.day == 7 and r.location == &"choperia" and r.bank == 1234 and r.register_cash == 56
+	check(r.day == 7 and r.location == &"rooftop" and r.bank == 1234 and r.register_cash == 56
 		and r.level(&"luz") == 2 and r.level(&"pintura") == 1 and r.slot_of(&"cerveja") == &"shelf_3",
 		"save grava e carrega ponto, dinheiro, reformas e arrumação")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(w.save_path))
@@ -392,6 +400,24 @@ func _run() -> void:
 	main.bar.has_jukebox = false
 	main._update_music()
 	check(AudioManager.music_name() == "music", "tirar a jukebox devolve o rádio")
+
+	# desafio próprio de cada ponto (BarChallenge)
+	var ch: BarChallenge = main.challenge
+	check(ch.id == &"jogo", "boteco tem o desafio do dia de jogo")
+	for loc_id: StringName in BarLocations.ORDER:
+		check(BarLocations.get_location(loc_id).has("challenge"), "%s tem desafio próprio" % loc_id)
+	check(BarChallenge.warm_deadline() < 0.0, "fora da praia o drinque não esquenta")
+	ch.id = &"calor"
+	var warm_at := BarChallenge.warm_deadline()
+	check(warm_at > 0.0 and not BarChallenge.is_warm(warm_at), "praia: drinque sai gelado")
+	ch.clock += BarChallenge.WARM_TIME + 1.0
+	check(BarChallenge.is_warm(warm_at), "praia: drinque esquenta depois de %d s" % int(BarChallenge.WARM_TIME))
+	ch.party = 1.0
+	check(BarChallenge.party_tint().a > 0.9, "rooftop: luz de balada pinta as fichas no drop")
+	ch.party = 0.0
+	check(BarChallenge.party_tint().a == 0.0, "rooftop: fora do drop a cor volta ao normal")
+	ch.id = &"jogo"
+	check(Settings.quality >= 0 and get_viewport().msaa_3d != Viewport.MSAA_DISABLED, "antisserrilhado ligado por padrão")
 
 	# monta cada ponto, sem e com todas as reformas, e confere que o bar fica jogável
 	main.bar.visible = false

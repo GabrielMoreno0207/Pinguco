@@ -10,6 +10,7 @@ var order_system: OrderSystem
 var shift: ShiftManager
 var spawner: CustomerSpawner
 var hud: HUDController
+var challenge: BarChallenge
 ## Câmera que passeia pelo bar atrás do menu principal.
 var menu_cam: Camera3D
 var _menu_t := 0.0
@@ -53,6 +54,11 @@ func _ready() -> void:
 	spawner.shift = shift
 	world.add_child(spawner)
 
+	challenge = BarChallenge.new()
+	challenge.name = "BarChallenge"
+	challenge.bar = bar
+	world.add_child(challenge)
+
 	player = PlayerController.new()
 	player.name = "Player"
 	player.collision_mask = BarBuilder.WORLD_LAYER | BarBuilder.PLAYER_BLOCK_LAYER
@@ -84,6 +90,7 @@ func _ready() -> void:
 	hud.move_requested.connect(_move_bar)
 	bar.cash_register.shop_requested.connect(func() -> void: GameManager.set_state(GameManager.State.SHOP))
 
+	challenge.announced.connect(hud.show_banner)
 	spawner.customer_spawned.connect(hud.add_customer_bubble)
 	shift.shift_ended.connect(_on_shift_ended)
 	shift.tick.connect(func(_s: float, _c: String) -> void: bar.set_clock(lerpf(18.0, 26.0, shift.progress())))
@@ -123,6 +130,9 @@ func _start_shift() -> void:
 	GameManager.set_state(GameManager.State.PLAYING)
 	shift.start()
 	spawner.start()
+	var ch: Dictionary = BarProgress.loc().get("challenge", {})
+	if not ch.is_empty() and not GameManager.has_meta("autotest"):
+		hud.show_banner("DESAFIO: " + String(ch.name).to_upper(), ch.desc)
 
 
 func _restart() -> void:
@@ -159,16 +169,40 @@ func _move_bar() -> void:
 func _process(delta: float) -> void:
 	if menu_cam == null:
 		return
-	if GameManager.state == GameManager.State.MENU:
+	var in_menu := GameManager.state == GameManager.State.MENU
+	# no menu ninguém está atrás do balcão: as mãos (presas na câmera do jogador) somem
+	player.hands.visible = not in_menu
+	if in_menu:
 		if not menu_cam.current:
 			menu_cam.make_current()
-		# passeio lento pelo salão, olhando para o balcão
-		_menu_t += delta * 0.11
-		var t := _menu_t
-		menu_cam.position = Vector3(sin(t) * 2.8, 1.8 + sin(t * 0.7) * 0.12, 3.5 + cos(t * 0.8) * 0.6)
-		menu_cam.look_at(Vector3(sin(t * 0.5) * 0.9, 1.25, -1.3))
+		_menu_t += delta
+		_menu_tour()
 	elif menu_cam.current:
 		player.camera.make_current()
+
+
+## Câmera do menu: planos lentos pelo bar (travelling de cinema), com um corte suave
+## de um plano para o outro. Cada plano = [posição inicial, final, alvo inicial, final].
+const MENU_SHOTS := [
+	[Vector3(-3.2, 1.7, 5.0), Vector3(2.6, 1.8, 4.6), Vector3(-1.0, 1.2, -0.8), Vector3(1.0, 1.3, -1.2)],
+	[Vector3(4.6, 2.3, 4.8), Vector3(3.2, 1.6, 2.2), Vector3(-2.0, 1.0, 0.0), Vector3(-2.5, 1.4, -2.0)],
+	[Vector3(-1.8, 1.25, 1.2), Vector3(1.8, 1.3, 1.1), Vector3(-1.2, 1.25, -1.4), Vector3(1.4, 1.35, -1.6)],
+	[Vector3(1.5, 1.6, 3.0), Vector3(1.2, 1.7, 5.4), Vector3(3.0, 1.6, 9.0), Vector3(1.0, 1.8, 10.0)],
+]
+const MENU_SHOT_TIME := 9.0
+
+
+func _menu_tour() -> void:
+	var i := int(_menu_t / MENU_SHOT_TIME) % MENU_SHOTS.size()
+	var f := fmod(_menu_t, MENU_SHOT_TIME) / MENU_SHOT_TIME
+	var s: Array = MENU_SHOTS[i]
+	var e := smoothstep(0.0, 1.0, f)
+	menu_cam.position = (s[0] as Vector3).lerp(s[1], e) + Vector3(0, sin(_menu_t * 0.6) * 0.03, 0)
+	menu_cam.look_at((s[2] as Vector3).lerp(s[3], e))
+	# fade preto curtinho na troca de plano
+	var fade := 1.0 - minf(smoothstep(0.0, 0.06, f), 1.0 - smoothstep(0.94, 1.0, f))
+	if hud:
+		hud.set_menu_fade(fade)
 
 
 func _on_shift_ended(reason: String) -> void:

@@ -4,11 +4,13 @@ Comédia em primeira pessoa: você é dono do **Bar do Pinguço** e precisa serv
 até eles capotarem no balcão. Quanto mais bêbado o freguês, mais enrolado fica o pedido, e
 você precisa decifrar o que ele quer pela cor, pela letra, pelo símbolo e pelo contexto.
 
-Protótipo jogável feito em **Godot 4.7 (GDScript)**. Todo o conteúdo (modelos, texturas,
-sons e música) é gerado proceduralmente no código. As únicas exceções são duas fontes
-livres (OFL). As malhas dos fregueses e das mãos do jogador são esculpidas por código fora
-do jogo (`tools/bake_customers.py` e `tools/bake_hands.py`) e ficam gravadas em
-`assets/customers/` e `assets/hands/`.
+Protótipo jogável feito em **Godot 4.7 (GDScript)**. Texturas, sons e música são gerados
+proceduralmente no código. As bebidas, os móveis (mesa de bar, sinuca, jukebox, cervejeira),
+a arquitetura de cada ponto e o cenário lá de fora são modelados no **Blender** por script
+(`tools/blender/model_*.py`) e exportados para `assets/models/` (os `.blend` de cada peça
+ficam em `art/blender/`). As malhas dos fregueses e das mãos do jogador são esculpidas por
+código fora do jogo (`tools/bake_customers.py` e `tools/bake_hands.py`) e ficam gravadas em
+`assets/customers/` e `assets/hands/`. As fontes são duas fontes livres (OFL).
 
 ## Como rodar
 
@@ -62,8 +64,9 @@ a câmera passeando pelo bar atual ao fundo:
 
 - **ABRIR O BAR / CONTINUAR · DIA N**: começa o turno.
 - **BAR FECHADO**: entra sem abrir o turno, para recolher o caixa, investir e arrumar.
-- **COMO JOGAR**, **OPÇÕES** (volume geral, música, efeitos, sensibilidade do mouse e tela
-  cheia, salvos em `user://settings.cfg`), **NOVO JOGO** (apaga o progresso, com confirmação)
+- **COMO JOGAR**, **OPÇÕES** (volume geral, música, efeitos, sensibilidade do mouse, tela
+  cheia e qualidade gráfica — a ALTA liga MSAA 4x + supersampling —, salvos em
+  `user://settings.cfg`), **NOVO JOGO** (apaga o progresso, com confirmação)
   e **SAIR**.
 
 Na pausa (Esc) também há Opções e Menu principal.
@@ -98,15 +101,28 @@ Também dá para entrar direto pelo menu, em **ARRUMAR O BAR**.
 | Ponto | Onde | Requisitos | Preço | Economia |
 |---|---|---|---|---|
 | Bar do Pinguço | Vila Esperança | início | | preços x1.0, 4 banquetas |
-| Choperia do Pinguço | Centro da cidade | dia 5 e 3 reformas | R$ 1.200 | preços x1.5, 5 banquetas, mais movimento |
-| Pinguço Beach Club | Orla da praia | dia 10 e 4 reformas | R$ 3.200 | preços x2.2, 5 banquetas, muito movimento |
+| Pinguço Beach Club | Orla da praia | dia 5 e 3 reformas | R$ 1.200 | preços x1.5, 5 banquetas, mais movimento |
+| Pinguço Rooftop | Cobertura no Centro | dia 10 e 4 reformas | R$ 3.200 | preços x2.2, 5 banquetas, muito movimento |
 
-Cada ponto é um bar novo. Mudam as paredes, o piso, o teto, o balcão, a geladeira, a vista lá
-de fora (rua do bairro, prédios do centro ou o mar à noite), os móveis do salão (mesa de
-plástico e sinuca, mesas de madeira com barris e alvo de dardos, guarda-sol com
-espreguiçadeiras e pranchas), os cartazes, o letreiro e a decoração. Melhorias, reformas e
-arrumação começam do zero (e custam mais) no ponto novo. A área atrás do balcão mantém o mesmo
-formato, então o jeito de jogar não muda.
+Cada ponto é um bar novo, com formato próprio e um mundo de verdade lá fora:
+
+- **Bar do Pinguço**: boteco de azulejo com balcão em L, mesas de bar de metal e sinuca. Pelas
+  portas se vê a rua (casas, padaria, postes com fiação, carros passando).
+- **Beach Club**: quiosque de palha aberto no meio da areia, com mar, salva-vidas, barco e
+  guarda-sóis em volta.
+- **Rooftop**: terraço com pergolado e guarda-corpo de vidro no alto de um prédio, com DJ,
+  sofá e a cidade acesa em volta. Os fregueses chegam pelo elevador.
+
+Cada ponto também tem um **desafio** que roda durante o turno (`BarChallenge`):
+
+| Ponto | Desafio | O que acontece |
+|---|---|---|
+| Bar do Pinguço | Dia de jogo | Sai gol na TV e todo mundo que estava pensando pede junto. |
+| Beach Club | Sol de rachar | Drinque pronto esquenta em 20 s; quente, o freguês devolve (conta como erro). |
+| Rooftop | Luz de balada | No drop do DJ a luz colorida pinta a ficha dos pedidos: a cor engana, valem a letra e o símbolo. |
+
+Melhorias, reformas e arrumação começam do zero (e custam mais) no ponto novo. A área atrás
+do balcão mantém o mesmo formato, então o jeito de jogar não muda.
 
 Dia, ponto, saldo, gaveta, melhorias e arrumação ficam salvos em `user://bar_progress.json`. O botão
 "zerar progresso" do menu apaga tudo. Os modos de teste não leem nem gravam esse arquivo.
@@ -366,5 +382,5 @@ tools/
 - Fontes: [Lilita One](https://fonts.google.com/specimen/Lilita+One) e
   [Fredoka](https://fonts.google.com/specimen/Fredoka), ambas sob a SIL Open Font License
   (licenças em `assets/fonts/`).
-- Todo o resto (modelos, shaders, sons e música) é procedural e foi criado para este
-  projeto.
+- Todo o resto (modelos feitos no Blender por script, shaders, sons e música) foi criado
+  para este projeto.

@@ -1,10 +1,30 @@
 class_name BeverageModels
 extends RefCounted
 ## Modelos 3D estilizados das bebidas, salgados e do copo americano.
-## Garrafas são geradas por revolução de um perfil (lathe): ombro e gargalo suaves.
+## Os recipientes vêm de assets/models/drinks/*.glb, modelados no Blender por
+## tools/blender/model_drinks.py: cada peça é uma malha com o nome do papel dela ("glass",
+## "liquid", "cap"...), e aqui ela ganha o material toon com as cores da bebida.
+## Rótulo, medalhão e letra continuam procedurais: são as pistas do jogo.
 ## Todos olham para +Z (o rótulo fica na frente). Origem = base apoiada.
 
+const MODEL_DIR := "res://assets/models/drinks/"
+
 static var _lathe_cache: Dictionary = {}
+
+
+## Malhas de um recipiente do Blender, por nome de peça.
+static func parts(model: String) -> Dictionary:
+	return ModelLib.parts(MODEL_DIR + model + ".glb")
+
+
+static func _part(root: Node3D, model: String, part: String, mat: Material) -> MeshInstance3D:
+	var mesh: Mesh = parts(model).get(part)
+	if mesh == null:
+		push_warning("BeverageModels: peça %s/%s não encontrada" % [model, part])
+		return MeshInstance3D.new()
+	var mi := _mesh(root, mesh, Vector3.ZERO, mat)
+	mi.name = part.capitalize()
+	return mi
 
 
 ## detailed = false → versão leve (estoque decorativo): sem letra 3D nem contornos.
@@ -34,93 +54,71 @@ static func build_container(bev: BeverageData, detailed := true) -> Node3D:
 # ------------------------------------------------------------------ recipientes
 
 static func _longneck(root: Node3D, bev: BeverageData, detailed: bool) -> void:
-	var prof := _profile([[0.0, 0.0], [0.04, 0.0], [0.046, 0.008], [0.046, 0.17], [0.042, 0.2],
-		[0.028, 0.235], [0.02, 0.26], [0.019, 0.31], [0.022, 0.318], [0.02, 0.328]])
 	var clear := bev.bottle_color.get_luminance() > 0.6
-	_mesh(root, lathe(prof, 16), Vector3.ZERO, Mats.glass(bev.bottle_color, 0.45 if clear else 0.88, detailed))
+	_part(root, "longneck", "glass", Mats.glass(bev.bottle_color, 0.45 if clear else 0.88, detailed))
 	if clear:
-		_mesh(root, lathe(_scaled(prof, 0.86, 0.75), 12), Vector3(0, 0.008, 0), Mats.toon(bev.color, false, 0.2))
-	# tampinha de metal com serrilhado
+		_part(root, "longneck", "liquid", Mats.toon(bev.color, false, 0.2))
+	# tampinha de metal com dentes
 	var cap_col := Color(0.88, 0.72, 0.2) if bev.id != &"agua" else Color(0.2, 0.45, 0.95)
-	var cap := Mats.cylinder(root, 0.023, 0.014, Vector3(0, 0.335, 0), cap_col, false, 0.021)
-	cap.set_meta("cap", true)
-	if detailed:
-		var teeth := Node3D.new()
-		root.add_child(teeth)
-		for i in 10:
-			var a := i * TAU / 10.0
-			Mats.box(teeth, Vector3(0.006, 0.012, 0.004), Vector3(cos(a) * 0.0235, 0.333, sin(a) * 0.0235), cap_col.darkened(0.2), false).rotation.y = -a
-		Mats.merge_children(teeth)
+	_part(root, "longneck", "cap", Mats.toon(cap_col, detailed, 0.3))
 	# rótulo do gargalo + rótulo principal
 	Mats.cylinder(root, 0.024, 0.03, Vector3(0, 0.27, 0), bev.color.darkened(0.15), false, 0.021)
 	_label(root, bev, 0.048, 0.095, 0.1, detailed)
-	_shine(root, 0.046, 0.03, 0.17, detailed)
+	_shine(root, "longneck", "glass", 0.15, 0.225, detailed)
 	if detailed and bev.station == &"fridge":
 		_droplets(root, 0.047, 0.02, 0.2)
 
 
 static func _cachaca_bottle(root: Node3D, bev: BeverageData, detailed: bool) -> void:
-	var prof := _profile([[0.0, 0.0], [0.05, 0.0], [0.057, 0.01], [0.057, 0.22], [0.05, 0.255],
-		[0.03, 0.285], [0.022, 0.3], [0.021, 0.37], [0.025, 0.375], [0.022, 0.385]])
-	_mesh(root, lathe(prof, 16), Vector3.ZERO, Mats.glass(bev.bottle_color, 0.55, detailed))
+	# três garrafas com o mesmo corpo de rótulo: pinga (rolha e barbante), tequila (base
+	# pesada e rolha de madeira facetada) e jurubeba (ombro caído e tampa de rosca)
+	var model := "tequila" if bev.id == &"tequila" else "jurubeba" if bev.id == &"jurubeba" else "cachaca"
+	_part(root, model, "glass", Mats.glass(bev.bottle_color, 0.55, detailed))
 	# líquido (nível até o ombro)
-	_mesh(root, lathe(_profile([[0.0, 0.0], [0.05, 0.0], [0.051, 0.21], [0.0, 0.21]]), 12), Vector3(0, 0.008, 0),
-		Mats.glass(bev.color, 0.75) if bev.color.get_luminance() > 0.85 else Mats.toon(bev.color, false, 0.2))
-	# rolha + lacre
-	Mats.cylinder(root, 0.02, 0.035, Vector3(0, 0.395, 0), Color(0.72, 0.5, 0.3), false, 0.022)
-	Mats.cylinder(root, 0.026, 0.03, Vector3(0, 0.36, 0), bev.color.darkened(0.35), false)
+	_part(root, model, "liquid", Mats.glass(bev.color, 0.75) if bev.color.get_luminance() > 0.85 else Mats.toon(bev.color, false, 0.2))
+	match model:
+		"tequila":
+			_part(root, model, "stopper", Mats.toon(Color(0.45, 0.26, 0.12), detailed, 0.6))
+		"jurubeba":
+			_part(root, model, "cap", Mats.toon(Color(0.85, 0.7, 0.25), detailed, 0.3))
+		_:
+			_part(root, model, "cork", Mats.toon(Color(0.72, 0.5, 0.3), detailed, 0.9))
+			_part(root, model, "seal", Mats.toon(bev.color.darkened(0.35), false, 0.9))
 	_label(root, bev, 0.059, 0.115, 0.13, detailed)
-	_shine(root, 0.057, 0.03, 0.22, detailed)
+	_shine(root, model, "glass", 0.185, 0.245, detailed)
 
 
 static func _wine_bottle(root: Node3D, bev: BeverageData, detailed: bool) -> void:
-	var prof := _profile([[0.0, 0.0], [0.046, 0.0], [0.052, 0.012], [0.052, 0.22], [0.046, 0.25],
-		[0.026, 0.27], [0.019, 0.29], [0.018, 0.38], [0.021, 0.385]])
-	_mesh(root, lathe(prof, 16), Vector3.ZERO, Mats.glass(bev.bottle_color, 0.92, detailed))
-	# cápsula de alumínio no gargalo
-	Mats.cylinder(root, 0.021, 0.07, Vector3(0, 0.355, 0), Color(0.6, 0.06, 0.12), false, 0.02)
-	Mats.cylinder(root, 0.022, 0.012, Vector3(0, 0.335, 0), Color(0.9, 0.75, 0.3), false)
+	# cápsula de alumínio com friso dourado
+	_part(root, "wine", "glass", Mats.glass(bev.bottle_color, 0.92, detailed))
+	_part(root, "wine", "foil", Mats.toon(Color(0.6, 0.06, 0.12), detailed, 0.35))
+	_part(root, "wine", "trim", Mats.toon(Color(0.9, 0.75, 0.3), false, 0.3))
 	_label(root, bev, 0.054, 0.11, 0.11, detailed)
-	_shine(root, 0.052, 0.04, 0.22, detailed)
+	_shine(root, "wine", "glass", 0.17, 0.25, detailed)
 
 
 static func _square_bottle(root: Node3D, bev: BeverageData, detailed: bool) -> void:
-	var body := BoxMesh.new()
-	body.size = Vector3(0.1, 0.2, 0.075)
-	_mesh(root, body, Vector3(0, 0.1, 0), Mats.glass(bev.bottle_color, 0.5, detailed))
-	var liq := BoxMesh.new()
-	liq.size = Vector3(0.088, 0.17, 0.064)
-	_mesh(root, liq, Vector3(0, 0.09, 0), Mats.toon(bev.color, false, 0.15))
-	# ombro + gargalo curtinho + tampa de rosca
-	_mesh(root, lathe(_profile([[0.05, 0.0], [0.04, 0.02], [0.022, 0.04], [0.02, 0.07], [0.0, 0.07]]), 4, PI / 4.0),
-		Vector3(0, 0.2, 0), Mats.glass(bev.bottle_color, 0.5))
-	Mats.cylinder(root, 0.025, 0.04, Vector3(0, 0.285, 0), Color(0.12, 0.1, 0.1) if bev.id != &"gin" else Color(0.85, 0.85, 0.88), false)
-	# selo diagonal (garrafa de "importado")
-	var seal := Mats.box(root, Vector3(0.012, 0.16, 0.002), Vector3(0.0, 0.17, 0.0385), bev.color.darkened(0.3), false)
-	seal.rotation.z = 0.6
+	# whisky: decanter de ombro reto e rolha de madeira; gin: cantos macios e tampa prateada
+	var model := "gin" if bev.id == &"gin" else "whisky"
+	_part(root, model, "glass", Mats.glass(bev.bottle_color, 0.5, detailed))
+	_part(root, model, "liquid", Mats.toon(bev.color, false, 0.15))
+	if model == "gin":
+		_part(root, model, "cap", Mats.toon(Color(0.85, 0.85, 0.88), detailed, 0.25))
+	else:
+		_part(root, model, "stopper", Mats.toon(Color(0.3, 0.17, 0.08), detailed, 0.6))
 	_flat_label(root, bev, Vector3(0, 0.1, 0.0385), Vector2(0.085, 0.09), detailed)
-	if detailed:
-		var streak := Mats.box(root, Vector3(0.008, 0.15, 0.002), Vector3(-0.038, 0.11, 0.0386), Color.WHITE, false)
-		streak.material_override = Mats.unshaded(Color(1, 1, 1, 0.45), true)
-		streak.set_meta("no_highlight", true)
+	# brilho na face da frente, acima do rótulo (colado no vidro)
+	_shine(root, model, "glass", 0.15, 0.19, detailed, 0.0, -0.022)
 
 
 static func _jar(root: Node3D, bev: BeverageData, detailed: bool) -> void:
 	# jarra de vidro com bico e alça; líquido translúcido com superfície mais clara
-	var prof := _profile([[0.0, 0.0], [0.07, 0.0], [0.078, 0.01], [0.084, 0.2], [0.09, 0.235], [0.088, 0.24]])
-	_mesh(root, lathe(prof, 18), Vector3.ZERO, Mats.glass(Color(0.9, 1, 1), 0.22, detailed))
-	_mesh(root, lathe(_profile([[0.0, 0.0], [0.072, 0.0], [0.078, 0.17], [0.0, 0.17]]), 14), Vector3(0, 0.01, 0),
-		Mats.glass(bev.color, 0.82))
-	var top := Mats.cylinder(root, 0.077, 0.003, Vector3(0, 0.181, 0), bev.color.lightened(0.3), false)
+	# jarra com bico puxado e alça (uma peça só)
+	_part(root, "jar", "glass", Mats.glass(Color(0.9, 1, 1), 0.22, detailed))
+	_part(root, "jar", "inner", Mats.glass(Color(0.9, 1, 1), 0.22))
+	_part(root, "jar", "liquid", Mats.glass(bev.color, 0.82))
+	var top := Mats.cylinder(root, 0.0775, 0.003, Vector3(0, 0.181, 0), bev.color.lightened(0.3), false)
 	top.material_override = Mats.toon(bev.color.lightened(0.3), false, 0.2, 0.2)
-	# bico
-	var spout := Mats.box(root, Vector3(0.03, 0.012, 0.03), Vector3(0.088, 0.236, 0), Color(0.9, 1, 1), false)
-	spout.material_override = Mats.glass(Color(0.9, 1, 1), 0.35)
-	spout.rotation = Vector3(0, PI / 4.0, 0.25)
-	var handle := Mats.torus(root, 0.045, 0.06, Vector3(-0.09, 0.13, 0), Color(0.9, 1, 1))
-	handle.material_override = Mats.glass(Color(0.9, 1, 1), 0.5)
-	handle.rotation_degrees.x = 90
-	handle.scale = Vector3(1.0, 1.0, 1.4)
 	if bev.id == &"caipirinha":
 		# rodelas de limão (casca, polpa e gomos) + gelo picado
 		for i in 4:
@@ -135,7 +133,7 @@ static func _jar(root: Node3D, bev: BeverageData, detailed: bool) -> void:
 			_strawberry(root, Vector3(cos(ang) * 0.04, 0.19, sin(ang) * 0.04), 0.022)
 		var straw := Mats.cylinder(root, 0.005, 0.22, Vector3(0.03, 0.23, 0.0), Color(1, 0.3, 0.5), false)
 		straw.rotation.z = -0.3
-	_shine(root, 0.085, 0.03, 0.2, detailed)
+	_shine(root, "jar", "glass", 0.13, 0.175, detailed)
 	_label(root, bev, 0.086, 0.09, 0.07, detailed)
 
 
@@ -179,36 +177,33 @@ static func _ice(parent: Node3D, pos: Vector3, size: float, seed: int) -> MeshIn
 static func _pot(root: Node3D, bev: BeverageData, detailed: bool) -> void:
 	# panela de alumínio no fogareiro
 	var alu := Color(0.75, 0.76, 0.8)
-	Mats.cylinder(root, 0.1, 0.03, Vector3(0, 0.015, 0), Color(0.2, 0.2, 0.22), false)
-	Mats.cylinder(root, 0.06, 0.006, Vector3(0, 0.033, 0), Color(1.0, 0.45, 0.1), false).material_override = Mats.toon(Color(1.0, 0.5, 0.1), false, 0.5, 2.0)
-	var pot := lathe(_profile([[0.0, 0.0], [0.085, 0.0], [0.095, 0.01], [0.095, 0.13], [0.1, 0.135], [0.09, 0.135], [0.088, 0.03], [0.0, 0.03]]), 18)
-	_mesh(root, pot, Vector3(0, 0.035, 0), Mats.toon(alu, detailed, 0.35))
-	Mats.cylinder(root, 0.088, 0.01, Vector3(0, 0.15, 0), bev.color, false)
-	for side in [-1.0, 1.0]:
-		Mats.box(root, Vector3(0.05, 0.012, 0.025), Vector3(side * 0.12, 0.15, 0), Color(0.15, 0.12, 0.1), false)
+	_part(root, "pot", "burner", Mats.toon(Color(0.2, 0.2, 0.22), detailed, 0.6))
+	Mats.cylinder(root, 0.058, 0.006, Vector3(0, 0.03, 0), Color(1.0, 0.45, 0.1), false).material_override = Mats.toon(Color(1.0, 0.5, 0.1), false, 0.5, 2.0)
+	_part(root, "pot", "pot", Mats.toon(alu, detailed, 0.35))
+	_part(root, "pot", "inner", Mats.toon(alu.darkened(0.15), false, 0.35))
+	_part(root, "pot", "handle", Mats.toon(Color(0.15, 0.12, 0.1), detailed, 0.5))
+	Mats.cylinder(root, 0.095, 0.01, Vector3(0, 0.15, 0), bev.color, false)
 	# canela e rodelas de laranja boiando
 	Mats.cylinder(root, 0.006, 0.09, Vector3(0.02, 0.158, 0.02), Color(0.5, 0.25, 0.1), false).rotation.z = 1.4
 	for i in 2:
 		var o := Mats.cylinder(root, 0.02, 0.006, Vector3(-0.03 + i * 0.05, 0.157, -0.025 + i * 0.03), Color(1.0, 0.6, 0.1), false)
 		o.rotation.x = 0.1
 	# concha apoiada na borda
-	var ladle := Mats.cylinder(root, 0.005, 0.2, Vector3(-0.06, 0.2, 0.0), Color(0.75, 0.76, 0.8), false)
-	ladle.rotation.z = 0.6
-	_sign(root, bev, Vector3(0, 0.0, 0.115), detailed)
+	_part(root, "pot", "ladle", Mats.toon(alu, detailed, 0.3))
+	_sign(root, bev, Vector3(0, 0.0, 0.128), detailed)
 
 
 static func _can(root: Node3D, bev: BeverageData, detailed: bool) -> void:
-	var prof := _profile([[0.0, 0.0], [0.034, 0.0], [0.04, 0.008], [0.04, 0.14], [0.034, 0.152], [0.032, 0.156]])
-	_mesh(root, lathe(prof, 16), Vector3.ZERO, Mats.toon(bev.bottle_color, detailed, 0.3))
-	Mats.cylinder(root, 0.032, 0.004, Vector3(0, 0.157, 0), Color(0.82, 0.82, 0.85), false)
-	Mats.box(root, Vector3(0.012, 0.002, 0.022), Vector3(0, 0.16, 0.008), Color(0.7, 0.7, 0.75), false)
+	# corpo pintado, pescoço e fundo de alumínio, anel de abrir
+	_part(root, "can", "can", Mats.toon(bev.bottle_color, detailed, 0.3))
+	_part(root, "can", "metal", Mats.toon(Color(0.82, 0.82, 0.85), detailed, 0.25))
+	_part(root, "can", "tab", Mats.toon(Color(0.72, 0.72, 0.77), false, 0.25))
 	# faixa branca ondulada estilo refri
-	Mats.cylinder(root, 0.0405, 0.018, Vector3(0, 0.11, 0), UiTheme.PAPER, false)
-	_label(root, bev, 0.041, 0.065, 0.06, detailed, false)
+	Mats.cylinder(root, 0.0418, 0.018, Vector3(0, 0.11, 0), UiTheme.PAPER, false)
+	_label(root, bev, 0.0418, 0.065, 0.06, detailed, false)
 	if detailed:
-		Mats.torus(root, 0.006, 0.01, Vector3(0, 0.161, 0.018), Color(0.75, 0.75, 0.8))
-		_droplets(root, 0.041, 0.02, 0.13)
-		_shine(root, 0.0405, 0.015, 0.14, detailed)
+		_droplets(root, 0.0418, 0.02, 0.13)
+		_shine(root, "can", "can", 0.02, 0.095, detailed)
 
 
 static func _plate(root: Node3D, bev: BeverageData, detailed: bool) -> void:
@@ -261,20 +256,70 @@ static func build_snack(parent: Node3D, bev: BeverageData, pos: Vector3) -> Node
 	return n
 
 
-## Reflexo de vidro: faixa clara vertical no lado esquerdo da garrafa.
-static func _shine(root: Node3D, radius: float, y0: float, y1: float, detailed: bool) -> void:
+## Reflexo de vidro acima do rótulo: uma faixa clara em forma de folha, colada na
+## superfície da peça (acompanha ombro e gargalo, em vez de ser um palito reto que fura a
+## garrafa), um pontinho de luz logo acima e um reflexo fraco do outro lado.
+static func _shine(root: Node3D, model: String, part: String, y0: float, y1: float, detailed: bool,
+		angle := -0.75, side_off := 0.0) -> void:
 	if not detailed:
 		return
-	var a := -0.75
-	var p0 := Vector3(sin(a) * (radius + 0.001), y0, cos(a) * (radius + 0.001))
-	var p1 := Vector3(sin(a) * (radius + 0.001), y1, cos(a) * (radius + 0.001))
-	var s := Mats.limb(root, p0, p1, 0.005, Color.WHITE)
-	s.material_override = Mats.unshaded(Color(1, 1, 1, 0.5), true)
-	s.scale = Vector3(1.0, 1.0, 0.35)
-	s.set_meta("no_highlight", true)
-	var dot := Mats.sphere(root, 0.005, p1 + Vector3(0, 0.018, 0), Color.WHITE, false)
-	dot.material_override = s.material_override
-	dot.set_meta("no_highlight", true)
+	var mesh: Mesh = parts(model).get(part)
+	if mesh == null:
+		return
+	var dir := Vector3(sin(angle), 0, cos(angle))
+	var strong := Mats.unshaded(Color(1, 1, 1, 0.55), true)
+	var specs := [[dir, side_off, y0, y1, 0.0045, strong], [dir, side_off, y1 + 0.012, y1 + 0.03, 0.004, strong]]
+	if side_off == 0.0:
+		var back := Vector3(sin(angle + 1.5), 0, cos(angle + 1.5))
+		specs.append([back, 0.0, lerpf(y0, y1, 0.1), lerpf(y0, y1, 0.55), 0.003, Mats.unshaded(Color(1, 1, 1, 0.22), true)])
+	for sp: Array in specs:
+		var key := "%s|%s|%s|%.3f|%.3f|%.3f|%.4f" % [model, part, sp[0], sp[1], sp[2], sp[3], sp[4]]
+		if not _strip_cache.has(key):
+			_strip_cache[key] = _surface_strip(mesh, sp[0], sp[1], sp[2], sp[3], sp[4])
+		if _strip_cache[key] == null:
+			continue
+		var mi := _mesh(root, _strip_cache[key], Vector3.ZERO, sp[5])
+		mi.set_meta("no_highlight", true)
+
+
+static var _strip_cache: Dictionary = {}
+
+
+## Fita que acompanha a superfície de `mesh` de y0 a y1, olhando de `dir` (raio de fora
+## para dentro a cada altura). Larga no meio e afinando nas pontas. null se não achar nada.
+static func _surface_strip(mesh: Mesh, dir: Vector3, side_off: float, y0: float, y1: float, width: float) -> ArrayMesh:
+	var faces := mesh.get_faces()
+	var side := Vector3(dir.z, 0, -dir.x)
+	var n := maxi(3, ceili((y1 - y0) / 0.008))
+	var pts: Array = []
+	for i in n + 1:
+		var t := float(i) / n
+		var o := side * side_off + dir * 0.6 + Vector3(0, lerpf(y0, y1, t), 0)
+		var best := -1.0
+		for f in range(0, faces.size(), 3):
+			var hit: Variant = Geometry3D.ray_intersects_triangle(o, -dir, faces[f], faces[f + 1], faces[f + 2])
+			if hit != null:
+				var d := o.distance_to(hit)
+				if best < 0.0 or d < best:
+					best = d
+		pts.append(null if best < 0.0 else [o - dir * (best - 0.0012), width * pow(sin(PI * clampf(t, 0.03, 0.97)), 0.6)])
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var any := false
+	for i in n:
+		if pts[i] == null or pts[i + 1] == null:
+			continue
+		var a: Vector3 = pts[i][0]
+		var b: Vector3 = pts[i + 1][0]
+		# degrau grande para dentro/fora (lábio, anel do gargalo): não liga os dois lados
+		if absf((b - a).dot(dir)) > 0.012:
+			continue
+		var wa: float = pts[i][1]
+		var wb: float = pts[i + 1][1]
+		for v: Vector3 in [a - side * wa, a + side * wa, b + side * wb, a - side * wa, b + side * wb, b - side * wb]:
+			st.add_vertex(v)
+		any = true
+	return st.commit() if any else null
 
 
 ## Gotinhas de condensação (bebida gelada), numa malha só.
@@ -414,20 +459,15 @@ static func _disc(r: float) -> Mesh:
 static func build_glass(fill_bev: BeverageData = null) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Copo"
-	# perfil do copo americano: base grossa, cintura, gomos e boca levemente aberta
-	var prof := _profile([[0.0, 0.0], [0.031, 0.0], [0.033, 0.012], [0.03, 0.016], [0.033, 0.06],
-		[0.037, 0.095], [0.04, 0.11], [0.038, 0.112], [0.035, 0.098], [0.03, 0.016], [0.0, 0.016]])
-	var cup := _mesh(root, lathe(prof, 12), Vector3.ZERO, Mats.glass(Color(0.88, 0.96, 1.0), 0.2))
+	# copo americano: fundo grosso, gomos facetados e faixa lisa na boca
+	var cup := _part(root, "copo", "cup", Mats.glass(Color(0.88, 0.96, 1.0), 0.2))
 	cup.name = "Cup"
-	# frisos dos gomos (o "americano" tem a cintura facetada)
-	var rim := Mats.torus(root, 0.0385, 0.0405, Vector3(0, 0.108, 0), Color.WHITE)
-	rim.material_override = Mats.glass(Color(0.95, 1.0, 1.0), 0.45)
-	rim.set_meta("no_highlight", true)
-	var liquid := _mesh(root, lathe(_profile([[0.0, 0.0], [0.029, 0.0], [0.035, 0.085], [0.0, 0.085]]), 12), Vector3(0, 0.016, 0), Mats.toon(Color.WHITE, false, 0.2))
+	var liquid := _part(root, "copo", "liquid", Mats.toon(Color.WHITE, false, 0.2))
+	liquid.position.y = 0.016
 	liquid.name = "Liquid"
 	liquid.set_meta("no_highlight", true)
 	# superfície do líquido (um tom mais claro); escala junto com o nível
-	var surface := Mats.cylinder(liquid, 0.0345, 0.002, Vector3(0, 0.0845, 0), Color.WHITE, false)
+	var surface := Mats.cylinder(liquid, 0.0336, 0.002, Vector3(0, 0.0845, 0), Color.WHITE, false)
 	surface.name = "Surface"
 	surface.set_meta("no_highlight", true)
 	set_glass_fill(root, fill_bev, 1.0 if fill_bev else 0.0)
@@ -570,13 +610,6 @@ static func _profile(pts: Array) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	for p: Array in pts:
 		out.append(Vector2(p[0], p[1]))
-	return out
-
-
-static func _scaled(prof: PackedVector2Array, sx: float, sy: float) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for p in prof:
-		out.append(Vector2(p.x * sx, p.y * sy))
 	return out
 
 

@@ -234,6 +234,16 @@ func _pick_order_item() -> StringName:
 	return _pick_beverage()
 
 
+## Gol na TV (desafio do boteco): quem estava pensando no que pedir pede na hora.
+func rush_order() -> bool:
+	if state != State.THINKING and state != State.GREETING:
+		return false
+	state = State.THINKING
+	_state_timer = 0.0
+	_happy = 1.0
+	return true
+
+
 func is_hungry() -> bool:
 	return hunger >= DrunkennessSystem.HUNGRY_AT
 
@@ -291,6 +301,20 @@ func _on_order_expired(order: OrderSystem.Order) -> void:
 func receive(player: PlayerController) -> void:
 	var item := player.held
 	var result := order_system.validate(self, item)
+	if result == OrderSystem.Result.CORRECT and BarChallenge.is_warm(item.warm_at):
+		# praia: drinque que esquentou na espera volta pro balcão (e o copo vai pro lixo)
+		strikes += 1
+		_angry = 1.0
+		player.set_held(HeldItem.empty())
+		GameManager.register_wrong(head_position(), "Esquentou!")
+		AudioManager.play("wrong")
+		AudioManager.grumble(head_position(), profile.voice_pitch)
+		if strikes >= profile.max_strikes:
+			_leave_angry()
+		else:
+			say(_line(PackedStringArray(["Tá quente isso aí! Quero GELADA!", "Isso aqui tá um caldo, chefia!",
+				"Bebida quente na praia? Tá de sacanagem!"])), &"angry", 2.6)
+		return
 	match result:
 		OrderSystem.Result.CORRECT:
 			var earned := order_system.complete(self)

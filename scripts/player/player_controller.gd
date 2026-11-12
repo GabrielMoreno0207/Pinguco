@@ -40,6 +40,8 @@ func _ready() -> void:
 	camera.position.y = eye_height
 	camera.fov = 78.0
 	camera.near = 0.03
+	# o mundo lá fora vai até uns 150 m: plano distante curto = mais precisão de profundidade
+	camera.far = 400.0
 	camera.current = true
 	add_child(camera)
 

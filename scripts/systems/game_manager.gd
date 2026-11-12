@@ -18,17 +18,31 @@ var state: State = State.MENU
 var resume_state: State = State.PLAYING
 var stats := {}
 var reputation := MAX_REPUTATION
-## Renderer de compatibilidade (GPUs antigas): menos luzes dinâmicas, sem MSAA.
+## Renderer de compatibilidade (GPUs antigas): menos luzes dinâmicas e sombreamento
+## por vértice. A nitidez (antisserrilhado) é à parte: ver apply_quality().
 var low_end := false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	low_end = (RenderingServer.get_current_rendering_method() == "gl_compatibility" 		or OS.get_cmdline_user_args().has("--low")) and not OS.get_cmdline_user_args().has("--high")
-	if low_end:
-		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
-		get_viewport().scaling_3d_scale = 0.6
+	# a qualidade gráfica é aplicada pelo Settings (carrega depois e chama apply_quality)
 	reset_stats()
+
+
+## Aplica a qualidade gráfica escolhida nas opções (antisserrilhado e resolução do 3D),
+## na hora. BAIXA = 3D em 60% da resolução, sem filtro. MÉDIA = resolução cheia + MSAA 4x.
+## ALTA = MSAA 4x + supersampling (3D desenhado 1,5x maior e reduzido), que também alisa
+## o que o MSAA não pega: desenhos dos shaders, textos 3D e transparências. (FXAA não
+## existe no renderer de compatibilidade.)
+func apply_quality() -> void:
+	var args := OS.get_cmdline_user_args()
+	low_end = (RenderingServer.get_current_rendering_method() == "gl_compatibility" or args.has("--low")) 		and not args.has("--high")
+	var q: int = Settings.quality
+	if args.has("--low"):
+		q = 0
+	var vp := get_viewport()
+	vp.msaa_3d = Viewport.MSAA_DISABLED if q == 0 else Viewport.MSAA_4X
+	vp.scaling_3d_scale = [0.6, 1.0, 1.5][q]
 
 
 func reset_stats() -> void:

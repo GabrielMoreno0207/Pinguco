@@ -10,6 +10,8 @@ var beverage: BeverageData = null
 var filled := false
 ## Dispenser de origem (para devolver a garrafa automaticamente).
 var source: Node = null
+## Praia: quando o drinque esquenta (relógio do BarChallenge); -1 = não esquenta.
+var warm_at := -1.0
 
 
 static func empty() -> HeldItem:
@@ -75,7 +77,11 @@ func describe() -> String:
 		Kind.BOTTLE:
 			return beverage.display_name
 		Kind.GLASS:
-			return "Copo de %s" % beverage.display_name if filled else "Copo vazio"
+			if not filled:
+				return "Copo vazio"
+			if BarChallenge.is_warm(warm_at):
+				return "Copo de %s · QUENTE!" % beverage.display_name
+			return "Copo de %s" % beverage.display_name
 		Kind.FOOD:
 			return beverage.display_name
 	return ""

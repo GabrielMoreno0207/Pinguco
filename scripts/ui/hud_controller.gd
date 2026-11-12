@@ -64,6 +64,8 @@ var _pause_restart: Button
 var _focused_customer: CustomerController
 var _hud_layer: Control
 var _cust_cache := ""
+var _menu_fade: ColorRect
+var _player: PlayerController
 
 
 func _ready() -> void:
@@ -81,6 +83,12 @@ func _ready() -> void:
 	_build_held()
 	_build_customer_panel()
 	_build_banner()
+	# corte preto entre os planos da câmera do menu (fica atrás dos botões)
+	_menu_fade = ColorRect.new()
+	_menu_fade.color = Color(0, 0, 0, 0)
+	_menu_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_menu_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_menu_fade)
 	_build_menu()
 	_build_pause()
 	_build_results()
@@ -324,6 +332,10 @@ func _center_card(screen: Control, min_w := 640.0) -> VBoxContainer:
 	return v
 
 
+func set_menu_fade(a: float) -> void:
+	_menu_fade.color.a = a if GameManager.state == GameManager.State.MENU else 0.0
+
+
 func _build_menu() -> void:
 	_menu = MainMenu.new()
 	_root.add_child(_menu)
@@ -555,6 +567,11 @@ func _location_card(header: String, l: Dictionary, bg: Color) -> PanelContainer:
 	v.add_child(blurb)
 	v.add_child(UiTheme.label("Preços x%.1f  ·  %d banquetas  ·  movimento %s" % [
 		l.price_mult, l.base_seats, "normal" if l.spawn_mult >= 1.0 else "maior"], 16, Color(0.45, 0.3, 0.22), false))
+	if l.has("challenge"):
+		var ch := UiTheme.label("DESAFIO · %s: %s" % [String(l.challenge.name).to_upper(), l.challenge.desc], 16, UiTheme.RED.darkened(0.15), false)
+		ch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ch.custom_minimum_size.x = 720
+		v.add_child(ch)
 	card.set_meta("body", v)
 	return card
 
@@ -664,6 +681,7 @@ func _on_progress_changed() -> void:
 # ------------------------------------------------------------------ API pública
 
 func connect_player(player: PlayerController) -> void:
+	_player = player
 	player.interaction.focus_changed.connect(_on_focus_changed)
 	player.interaction.progress_changed.connect(_crosshair.set_progress)
 	player.held_changed.connect(_on_held_changed)
@@ -788,6 +806,7 @@ func _on_held_changed(item: HeldItem) -> void:
 	if item.is_empty():
 		return
 	_held_label.text = item.describe()
+	_held_label.add_theme_color_override("font_color", UiTheme.INK)
 	_held_chip.visible = item.beverage != null
 	if item.beverage:
 		_held_chip.setup(item.beverage, {"color": true, "letter": true, "symbol": true})
@@ -846,6 +865,7 @@ func _pulse(c: Control) -> void:
 
 
 func _process(_delta: float) -> void:
+	_update_warm_label()
 	# painel do freguês em foco (bafômetro) — só reconstrói quando algo muda
 	var c := _focused_customer
 	if not (c and is_instance_valid(c) and GameManager.is_playing()):
@@ -872,3 +892,17 @@ func _process(_delta: float) -> void:
 	_cust_hunger.add_theme_color_override("font_color", UiTheme.RED if c.is_hungry() else Color(0.45, 0.3, 0.22))
 	_customer_panel.reset_size()
 	_customer_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
+
+
+## Praia: o copo na mão mostra quanto falta para esquentar.
+func _update_warm_label() -> void:
+	if _player == null or not _held_panel.visible:
+		return
+	var item := _player.held
+	var left := BarChallenge.cold_left(item.warm_at) if item.is_served_glass() else -1.0
+	if left < 0.0:
+		return
+	var txt := item.describe() if left <= 0.0 else "%s · gelada %ds" % [item.describe(), ceili(left)]
+	if _held_label.text != txt:
+		_held_label.text = txt
+		_held_label.add_theme_color_override("font_color", UiTheme.RED if left <= 6.0 else UiTheme.INK)

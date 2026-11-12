@@ -6,6 +6,8 @@ extends Control
 var beverage: BeverageData
 var clues := {"color": true, "letter": true, "symbol": true}
 var wobble := 0.0
+## Ficha de pedido: no rooftop a luz de balada pinta a cor dela (BarChallenge).
+var party := false
 var _t := 0.0
 
 
@@ -21,6 +23,8 @@ func setup(bev: BeverageData, clue_mask: Dictionary = {}, wobble_amount := 0.0) 
 
 
 func _process(delta: float) -> void:
+	if party and BarChallenge.party_tint().a > 0.0:
+		queue_redraw()
 	if wobble > 0.0:
 		_t += delta
 		queue_redraw()
@@ -36,6 +40,10 @@ func _draw() -> void:
 		draw_set_transform(c, sin(_t * 3.1) * 0.12 * wobble, Vector2.ONE)
 		c = Vector2.ZERO
 	var bg := beverage.color if clues.color else Color(0.82, 0.8, 0.76)
+	if party:
+		var tint := BarChallenge.party_tint()
+		if tint.a > 0.0:
+			bg = bg.lerp(Color(tint.r, tint.g, tint.b) * (0.55 + 0.45 * bg.get_luminance()), 0.85 * tint.a)
 	# moeda/ficha com borda
 	draw_circle(c + Vector2(2, 3), r, Color(0, 0, 0, 0.3))
 	draw_circle(c, r, UiTheme.INK)

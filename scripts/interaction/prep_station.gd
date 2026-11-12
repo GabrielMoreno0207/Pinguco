@@ -13,6 +13,9 @@ var _mat: Node3D
 var _pour_audio: AudioStreamPlayer3D
 var _pouring_bev: BeverageData
 var _pour_time := 0.0
+## Praia: quando o drinque pronto deste preparo esquenta (ver BarChallenge).
+var warm_at := -1.0
+var _warm_tag: Label3D
 
 
 static func create(index: int) -> PrepStation:
@@ -76,6 +79,7 @@ func interact(player: PlayerController) -> void:
 		State.EMPTY:
 			if h.kind == HeldItem.Kind.GLASS:
 				_place_glass(h.beverage if h.filled else null)
+				warm_at = h.warm_at
 				player.set_held(HeldItem.empty())
 				AudioManager.play_at("clink", global_position)
 		State.GLASS:
@@ -84,7 +88,9 @@ func interact(player: PlayerController) -> void:
 				player.set_held(HeldItem.glass())
 		State.READY:
 			if h.is_empty():
-				player.set_held(HeldItem.glass(beverage))
+				var g := HeldItem.glass(beverage)
+				g.warm_at = warm_at
+				player.set_held(g)
 				_remove_glass()
 				AudioManager.play_at("clink", global_position, 1.1)
 
@@ -127,6 +133,7 @@ func _finish_pour(player: PlayerController, bev: BeverageData) -> void:
 	progress = 0.0
 	_pouring_bev = null
 	BeverageModels.set_glass_fill(_glass, bev, 1.0)
+	warm_at = BarChallenge.warm_deadline()
 	_pop(_glass)
 	AudioManager.play_at("clink", global_position, 1.3)
 	# a garrafa volta para o lugar dela sozinha
@@ -155,8 +162,30 @@ func _remove_glass() -> void:
 	state = State.EMPTY
 	beverage = null
 	progress = 0.0
+	warm_at = -1.0
 
 
 func _pop(n: Node3D) -> void:
 	n.scale = Vector3(1.3, 0.7, 1.3)
 	create_tween().tween_property(n, "scale", Vector3.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Praia: plaquinha em cima do copo pronto contando o tempo até esquentar.
+func _process(_delta: float) -> void:
+	var left := BarChallenge.cold_left(warm_at) if state == State.READY else -1.0
+	if left < 0.0:
+		if _warm_tag:
+			_warm_tag.visible = false
+		return
+	if _warm_tag == null:
+		_warm_tag = Mats.label3d(self, "", Vector3(0, 0.3, 0), 40, UiTheme.PAPER, 8)
+		_warm_tag.pixel_size = 0.0016
+		_warm_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_warm_tag.no_depth_test = true
+	_warm_tag.visible = true
+	if left <= 0.0:
+		_warm_tag.text = "QUENTE!"
+		_warm_tag.modulate = Color(1.0, 0.35, 0.25)
+	else:
+		_warm_tag.text = "GELADA %ds" % ceili(left)
+		_warm_tag.modulate = Color(0.55, 0.9, 1.0) if left > 6.0 else Color(1.0, 0.8, 0.3)

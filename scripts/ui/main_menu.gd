@@ -69,6 +69,9 @@ func refresh() -> void:
 	_info.text = "%s · %s\nDia %d · Saldo %s" % [loc.name, loc.place, BarProgress.day, GameManager.format_money(BarProgress.bank)]
 	if BarProgress.register_cash > 0:
 		_info.text += " · %s na gaveta" % GameManager.format_money(BarProgress.register_cash)
+	if loc.has("challenge"):
+		_info.text += "
+Desafio: %s" % loc.challenge.name
 	_info.visible = started
 	_start_btn.text = "CONTINUAR · DIA %d" % BarProgress.day if started else "ABRIR O BAR"
 	_new_btn.visible = started
@@ -210,7 +213,7 @@ func _build_main() -> void:
 	_menu_button(v, "OPÇÕES", func() -> void: show_page(&"options"))
 	_new_btn = _menu_button(v, "NOVO JOGO", func() -> void: show_page(&"confirm"))
 	_menu_button(v, "SAIR", func() -> void: get_tree().quit())
-	var foot := UiTheme.label("protótipo · feito em Godot 4.7 · tudo procedural", 14, UiTheme.CREAM.darkened(0.35), false)
+	var foot := UiTheme.label("protótipo · feito em Godot 4.7 · modelos no Blender", 14, UiTheme.CREAM.darkened(0.35), false)
 	foot.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	foot.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	foot.grow_vertical = Control.GROW_DIRECTION_BEGIN

@@ -1,6 +1,6 @@
 class_name OptionsPanel
 extends VBoxContainer
-## Opções do jogo (volumes, sensibilidade, tela cheia). Usado no menu principal e na pausa.
+## Opções do jogo (volumes, sensibilidade, tela cheia, qualidade gráfica). Usado no menu principal e na pausa.
 ## Mexer num controle já aplica; VOLTAR grava em disco.
 
 signal closed
@@ -28,6 +28,7 @@ func _ready() -> void:
 		Settings.fullscreen = on
 		Settings.apply())
 	add_child(fs)
+	_quality_row()
 	var back := UiTheme.button("VOLTAR")
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	back.pressed.connect(func() -> void:
@@ -78,3 +79,39 @@ func _slider(text: String, value: float, lo: float, hi: float, setter: Callable)
 		show.call(v)
 		Settings.apply())
 	return s
+
+
+## Qualidade gráfica (antisserrilhado e resolução do 3D): BAIXA / MÉDIA / ALTA, na hora.
+func _quality_row() -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	add_child(row)
+	var l := UiTheme.label("Gráficos", 24, UiTheme.INK)
+	l.custom_minimum_size.x = 300
+	row.add_child(l)
+	var group := ButtonGroup.new()
+	var names := ["BAIXA", "MÉDIA", "ALTA"]
+	for i in names.size():
+		var b := Button.new()
+		b.text = names[i]
+		b.toggle_mode = true
+		b.button_group = group
+		b.button_pressed = Settings.quality == i
+		b.custom_minimum_size = Vector2(110, 40)
+		b.add_theme_font_override("font", UiTheme.title_font())
+		b.add_theme_font_size_override("font_size", 20)
+		var off := UiTheme.panel(UiTheme.WOOD.lightened(0.45), UiTheme.INK, 8, 2)
+		var on := UiTheme.panel(UiTheme.MUSTARD, UiTheme.INK, 8, 3)
+		for st in ["normal", "hover", "focus", "disabled"]:
+			b.add_theme_stylebox_override(st, off)
+		for st in ["pressed", "hover_pressed"]:
+			b.add_theme_stylebox_override(st, on)
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			b.add_theme_color_override(c, UiTheme.INK)
+		var q := i
+		b.toggled.connect(func(pressed: bool) -> void:
+			if pressed:
+				AudioManager.play("ui_click")
+				Settings.quality = q
+				GameManager.apply_quality())
+		row.add_child(b)

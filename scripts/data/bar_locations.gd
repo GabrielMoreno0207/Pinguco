@@ -5,16 +5,21 @@ extends RefCounted
 ## A área de trabalho atrás do balcão tem sempre o mesmo formato, então a jogabilidade
 ## e os testes não dependem do ponto.
 
-const ORDER: Array[StringName] = [&"boteco", &"choperia", &"praia"]
+const ORDER: Array[StringName] = [&"boteco", &"praia", &"rooftop"]
+## Saves antigos: a choperia saiu do jogo e quem estava lá vai para o 2º ponto.
+const LEGACY := {&"choperia": &"praia"}
 
 const DATA := {
 	&"boteco": {
 		"name": "Bar do Pinguço",
 		"place": "Vila Esperança",
 		"subtitle": "desde 1987  •  gelada de verdade",
-		"blurb": "O buteco de bairro onde tudo começou: mesa de plástico, sinuca e fiado proibido.",
+		"blurb": "O buteco de bairro onde tudo começou: mesa de bar, sinuca e fiado proibido.",
 		# requisitos para mudar PARA este ponto
 		"min_day": 1, "min_reforms": 0, "cost": 0,
+		# o que deixa este ponto difícil (ver BarChallenge)
+		"challenge": {"id": &"jogo", "name": "Dia de jogo",
+			"desc": "Quando sai gol na TV, todo mundo no balcão pede junto: rodada geral!"},
 		# economia
 		"price_mult": 1.0, "cost_mult": 1.0, "base_seats": 4, "spawn_mult": 1.0,
 		# visual
@@ -40,42 +45,15 @@ const DATA := {
 			["PENDURA\nNÃO!", Color(0.95, 0.95, 0.9), Color(0.86, 0.2, 0.2)],
 		],
 	},
-	&"choperia": {
-		"name": "Choperia do Pinguço",
-		"place": "Centro da cidade",
-		"subtitle": "chopp tirado na pressão  •  happy hour",
-		"blurb": "Ponto no Centro: painel de madeira, chopeira de cobre e a turma do escritório. Preços 50% maiores.",
-		"min_day": 5, "min_reforms": 3, "cost": 1200,
-		"price_mult": 1.5, "cost_mult": 1.6, "base_seats": 5, "spawn_mult": 0.9,
-		"wall": {"tile_a": Color(0.36, 0.2, 0.12), "tile_b": Color(0.3, 0.16, 0.1),
-			"paint": Color(0.2, 0.32, 0.24), "stripe": Color(0.78, 0.55, 0.25), "tile_top": 1.35},
-		"wall_new": {"tile_a": Color(0.48, 0.27, 0.15), "tile_b": Color(0.42, 0.23, 0.13),
-			"paint": Color(0.52, 0.12, 0.14), "stripe": Color(0.95, 0.72, 0.3), "tile_top": 1.35},
-		"floor": {"pattern": 1, "a": Color(0.86, 0.84, 0.78), "b": Color(0.12, 0.12, 0.13)},
-		"floor_new": {"pattern": 2, "a": Color(0.5, 0.3, 0.16), "b": Color(0.42, 0.24, 0.12)},
-		"counter_tile": [Color(0.3, 0.16, 0.09), Color(0.36, 0.2, 0.11)],
-		"wood": Color(0.42, 0.22, 0.11), "wood_dark": Color(0.24, 0.12, 0.07),
-		"ceiling": Color(0.22, 0.13, 0.09),
-		"fridge": Color(0.16, 0.38, 0.24), "fridge_label": "CHOPP",
-		"stool": Color(0.45, 0.22, 0.1),
-		"ambient": Color(0.9, 0.65, 0.42), "fog": Color(0.45, 0.32, 0.22),
-		"outside": 1, "sidewalk": Color(0.38, 0.38, 0.42),
-		"sign_bg": Color(0.08, 0.14, 0.1), "sign_fg": Color(1.7, 1.25, 0.5), "sign_sub": Color(0.9, 1.6, 0.9),
-		"posters": [
-			["HAPPY HOUR\n18H ÀS 20H", Color(0.95, 0.72, 0.3), Color(0.16, 0.09, 0.06)],
-			["CHOPP\nCLARO\nE ESCURO", Color(0.2, 0.32, 0.24), Color(1.0, 0.95, 0.82)],
-			["PETISCO\nDA CASA:\nBOLINHO", Color(0.52, 0.12, 0.14), Color(1.0, 0.95, 0.82)],
-			["COLARINHO\nDE DOIS\nDEDOS", Color(1.0, 0.98, 0.9), Color(0.42, 0.22, 0.11)],
-			["RESERVE SUA\nMESA", Color(0.95, 0.95, 0.9), Color(0.16, 0.38, 0.24)],
-		],
-	},
 	&"praia": {
 		"name": "Pinguço Beach Club",
 		"place": "Orla da praia",
 		"subtitle": "pé na areia  •  sol, mar e caipirinha",
-		"blurb": "Quiosque chique na orla: piso de deck, guarda-sol e o mar lá fora. Preços dobrados.",
-		"min_day": 10, "min_reforms": 4, "cost": 3200,
-		"price_mult": 2.2, "cost_mult": 2.4, "base_seats": 5, "spawn_mult": 0.8,
+		"blurb": "Quiosque de palha pé na areia, com o mar dos dois lados. Preços 50% maiores.",
+		"min_day": 5, "min_reforms": 3, "cost": 1200,
+		"price_mult": 1.5, "cost_mult": 1.6, "base_seats": 5, "spawn_mult": 0.9,
+		"challenge": {"id": &"calor", "name": "Sol de rachar",
+			"desc": "Drinque pronto esquenta em 20 s fora do gelo. Quente, o freguês devolve!"},
 		"wall": {"tile_a": Color(0.95, 0.92, 0.82), "tile_b": Color(0.42, 0.78, 0.82),
 			"paint": Color(0.98, 0.94, 0.86), "stripe": Color(0.15, 0.55, 0.65), "tile_top": 1.1},
 		"wall_new": {"tile_a": Color(1.0, 0.97, 0.9), "tile_b": Color(1.0, 0.55, 0.42),
@@ -96,6 +74,46 @@ const DATA := {
 			["LUAU\nSEXTA", Color(0.06, 0.2, 0.26), Color(0.6, 0.95, 1.0)],
 			["CAIPIRINHA\nDE FRUTA\nDA ESTAÇÃO", Color(1.0, 0.55, 0.42), Color(1.0, 0.98, 0.9)],
 			["SALVA-VIDAS\nNÃO BEBE", Color(0.95, 0.2, 0.2), Color(1.0, 0.98, 0.9)],
+		],
+	},
+	&"rooftop": {
+		"name": "Pinguço Rooftop",
+		"place": "Cobertura no Centro",
+		"subtitle": "DJ toda noite  •  a cidade aos seus pés",
+		"blurb": "Terraço no alto de um prédio do Centro: DJ, luz de balada e a cidade lá embaixo. Preços dobrados.",
+		"min_day": 10, "min_reforms": 4, "cost": 3200,
+		"price_mult": 2.2, "cost_mult": 2.4, "base_seats": 5, "spawn_mult": 0.8,
+		"challenge": {"id": &"balada", "name": "Luz de balada",
+			"desc": "No drop do DJ a luz colorida troca a cor dos pedidos: confie na letra e no símbolo."},
+		"wall": {"tile_a": Color(0.2, 0.2, 0.24), "tile_b": Color(0.14, 0.14, 0.17),
+			"paint": Color(0.16, 0.15, 0.22), "stripe": Color(0.95, 0.3, 0.7), "tile_top": 1.2},
+		"wall_new": {"tile_a": Color(0.28, 0.26, 0.34), "tile_b": Color(0.2, 0.18, 0.26),
+			"paint": Color(0.12, 0.2, 0.3), "stripe": Color(0.3, 0.9, 1.0), "tile_top": 1.2},
+		"floor": {"pattern": 2, "a": Color(0.36, 0.3, 0.27), "b": Color(0.3, 0.25, 0.22)},
+		"floor_new": {"pattern": 1, "a": Color(0.85, 0.85, 0.88), "b": Color(0.12, 0.12, 0.14)},
+		"counter_tile": [Color(0.12, 0.12, 0.14), Color(0.18, 0.18, 0.2)],
+		"wood": Color(0.5, 0.36, 0.24), "wood_dark": Color(0.16, 0.15, 0.17),
+		"ceiling": Color(0.2, 0.2, 0.24),
+		"fridge": Color(0.12, 0.12, 0.14), "fridge_label": "GELADA",
+		"stool": Color(0.95, 0.3, 0.65),
+		"ambient": Color(0.62, 0.55, 0.85), "fog": Color(0.2, 0.16, 0.32),
+		"outside": 1, "sidewalk": Color(0.32, 0.32, 0.36),
+		"sign_bg": Color(0.05, 0.04, 0.09), "sign_fg": Color(1.7, 0.6, 1.4), "sign_sub": Color(0.6, 1.5, 1.8),
+		"posters": [
+			["DJ
+SEXTA E
+SÁBADO", Color(0.12, 0.1, 0.2), Color(1.0, 0.4, 0.8)],
+			["DRINQUE
+AUTORAL", Color(0.95, 0.3, 0.65), Color(1.0, 0.98, 0.9)],
+			["NÃO SE
+DEBRUCE NO
+PARAPEITO", Color(1.0, 0.85, 0.2), Color(0.12, 0.1, 0.2)],
+			["HAPPY
+HOUR
+18H", Color(0.3, 0.9, 1.0), Color(0.12, 0.1, 0.2)],
+			["VISTA
+PRA CIDADE
+GRÁTIS", Color(0.95, 0.95, 0.9), Color(0.5, 0.2, 0.7)],
 		],
 	},
 }

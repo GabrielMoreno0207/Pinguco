@@ -1,5 +1,6 @@
 extends Node
-## Settings (autoload): opções do jogador — volumes, sensibilidade do mouse e tela cheia.
+## Settings (autoload): opções do jogador — volumes, sensibilidade do mouse, tela cheia e
+## qualidade gráfica.
 ## Salvas em user://settings.cfg. Carrega depois do AudioManager (que cria os buses).
 
 signal changed
@@ -14,6 +15,8 @@ var effects := 0.9
 ## Multiplicador da sensibilidade padrão do PlayerController.
 var mouse := 1.0
 var fullscreen := false
+## Qualidade gráfica: 0 baixa, 1 média, 2 alta.
+var quality := 2
 
 
 func _ready() -> void:
@@ -26,7 +29,10 @@ func _ready() -> void:
 		effects = clampf(cfg.get_value("audio", "effects", effects), 0.0, 1.0)
 		mouse = clampf(cfg.get_value("input", "mouse", mouse), 0.2, 3.0)
 		fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
+		quality = clampi(cfg.get_value("video", "quality", quality), 0, 2)
 	apply()
+	# o GameManager carrega antes e aplicou o padrão; agora vale o que estava salvo
+	GameManager.apply_quality()
 
 
 func apply() -> void:
@@ -49,6 +55,7 @@ func save() -> void:
 	cfg.set_value("audio", "effects", effects)
 	cfg.set_value("input", "mouse", mouse)
 	cfg.set_value("video", "fullscreen", fullscreen)
+	cfg.set_value("video", "quality", quality)
 	cfg.save(PATH)
 
 

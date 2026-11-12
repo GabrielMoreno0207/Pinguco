@@ -100,6 +100,7 @@ func _process(delta: float) -> void:
 		_patience.visible = show_chip
 		if show_chip:
 			_chip.setup(BeverageDatabase.get_beverage(order.beverage_id), order.clues, 1.0 if order.stage >= 2 else 0.0)
+			_chip.party = true
 		_panel.reset_size()
 	if order and kind == &"order":
 		var pf := order.patience_fraction()
