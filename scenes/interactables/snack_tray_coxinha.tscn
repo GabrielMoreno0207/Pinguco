@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/snack_tray.gd" id="1_5d3nw"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/snack_tray_coxinha.glb" id="2_p4qxk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6cfm"]
+size = Vector3(0.3, 0.2, 0.4)
+
+[node name="Snack_coxinha" type="Area3D" unique_id=262579335]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_5d3nw")
+beverage_id = &"coxinha"
+
+[node name="Visual" parent="." unique_id=1449904467 instance=ExtResource("2_p4qxk")]
+
+[node name="Forma" type="CollisionShape3D" parent="." unique_id=1433743311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_x6cfm")

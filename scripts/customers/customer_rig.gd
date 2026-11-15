@@ -23,6 +23,8 @@ const FILES := {
 ## Papéis de cor gravados pelo bake (região < FIXED_BASE); acima disso, cor fixa do arquivo.
 enum Role { SKIN, SKIN_DARK, NOSE, SHIRT, SHIRT_DARK, SHIRT_LIGHT, PANTS, PANTS_DARK, HAIR, HAIR_DARK, HAIR_SKIN, LIP, HAIR_DEEP }
 const FIXED_BASE := 32
+## Cores fixas do modelo que voltam a ser pele (as tatuagens saíram).
+const SKIN_GROUPS := ["tribal"]
 
 ## Modelos já lidos (um por perfil, compartilhados entre fregueses).
 static var _models: Dictionary = {}
@@ -62,6 +64,13 @@ var brow_l: Node3D
 var brow_r: Node3D
 var lid_l: MeshInstance3D
 var lid_r: MeshInstance3D
+## Risco escuro na beirada da pálpebra (os cílios): é o que faz o olho fechado ler como fechado.
+var lash_l: MeshInstance3D
+var lash_r: MeshInstance3D
+## Fofoqueira: pálpebra pintada de sombra azul e delineado sempre à mostra.
+var _made_up := false
+## Saliência da pálpebra (o Falante usa menos, para ela não encostar na lente dos óculos).
+var _lid_z := 0.98
 var pupil_l: Node3D
 var pupil_r: Node3D
 ## Acessório de mão animado por perfil (celular, leque...). Pode ser null.
@@ -90,6 +99,29 @@ var _nodes: Dictionary = {}
 var _bone_nodes: Array[Node3D] = []
 var _mats: Dictionary = {}
 var _variant: Dictionary = {}
+## Braços com articulação: o controlador diz para onde o ombro aponta e quanto o cotovelo
+## dobra (pose_arms) e o boneco vai até lá aos poucos, sem tranco.
+const ARM_SMOOTH := 11.0
+var _arms_posed := false
+var _shoulder_goal: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _shoulder: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+## O balcão na frente do freguês sentado (em coordenadas do mundo): a altura do tampo e
+## até onde ele vem (o freguês olha para -z; o balcão ocupa z < table_edge_z).
+## table_top < 0 = sem balcão por perto (andando).
+var table_top := -1.0
+var table_edge_z := 0.0
+## Volumes do próprio corpo que os braços não podem atravessar (medidos no esqueleto):
+## o tronco e a barriga (no espaço do nó `torso`) e a cabeça (no espaço do nó `head`).
+var _torso_c := Vector3.ZERO
+var _torso_r := Vector3.ONE
+var _belly_c := Vector3.ZERO
+var _belly_r := 0.0
+const HEAD_C := Vector3(0, 0.2, 0)
+const HEAD_R := 0.235
+var _elbow_goal: Array[float] = [0.0, 0.0]
+var _elbow: Array[float] = [0.0, 0.0]
+var _fore_rest: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _hand_rest: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 
 
 ## variation_seed: mesmo valor → mesmo visual (ex.: hash do apelido).
@@ -119,8 +151,105 @@ func build(p: CustomerProfile, variation_seed := 0) -> void:
 	_sync_bones()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _arms_posed:
+		var k := 1.0 - exp(-ARM_SMOOTH * delta)
+		_rest_head_on_table()
+		for i in 2:
+			_shoulder[i] = _shoulder[i].lerp(_shoulder_goal[i], k)
+			_elbow[i] = lerpf(_elbow[i], _elbow_goal[i], k)
+			_solve_arm(i)
 	_sync_bones()
+
+
+func _set_arm(i: int, shoulder: Vector3, elbow: float) -> void:
+	var arm := arm_l if i == 0 else arm_r
+	var fore := fore_l if i == 0 else fore_r
+	var hand := hand_l if i == 0 else hand_r
+	arm.rotation = shoulder
+	# o cotovelo só dobra para um lado, como o de gente; o pulso compensa um pouco
+	fore.rotation = _fore_rest[i] + Vector3(elbow, 0, 0)
+	hand.rotation = _hand_rest[i] + Vector3(-elbow * 0.12, 0, 0)
+
+
+## Põe o braço na pose pedida e, se a mão, o pulso, o antebraço ou o cotovelo ficarem
+## dentro do balcão, do tronco, da barriga ou da cabeça, corrige aos poucos até sair:
+## sobe o ombro para sair do balcão ou da frente do corpo, abre o braço para sair do
+## lado do corpo e estica o cotovelo para a mão não entrar no rosto.
+func _solve_arm(i: int) -> void:
+	var fore := fore_l if i == 0 else fore_r
+	var hand := hand_l if i == 0 else hand_r
+	var out := -1.0 if i == 0 else 1.0
+	var sh := _shoulder[i]
+	var el := _elbow[i]
+	var s := global_transform.basis.get_scale().x
+	var torso_inv := torso.global_transform.affine_inverse()
+	var head_c := head.global_transform * HEAD_C
+	for step in 26:
+		_set_arm(i, sh, el)
+		var elbow_p := fore.global_position
+		var wrist := hand.global_position
+		var tip := hand.global_transform * Vector3(0, -0.1, 0)
+		var mid := elbow_p.lerp(wrist, 0.5)
+		var hit := false
+		if table_top > 0.0:
+			for p: Vector3 in [tip, wrist, mid, elbow_p]:
+				if p.z < table_edge_z + 0.03 and p.y < table_top + 0.035 * s:
+					sh.x += 0.03
+					hit = true
+					break
+		if not hit:
+			for p: Vector3 in [wrist, mid, tip]:
+				var q := torso_inv * p
+				var d := (q - _torso_c) / (_torso_r + Vector3.ONE * 0.035)
+				if d.length_squared() < 1.0 or (_belly_r > 0.0 and q.distance_to(_belly_c) < _belly_r + 0.035):
+					if q.z < _torso_c.z - 0.03:
+						sh.x += 0.03 # está na frente do corpo: afasta para a frente
+					else:
+						sh.z += out * 0.04 # está do lado: abre o braço
+					hit = true
+					break
+		if not hit and (tip.distance_to(head_c) < HEAD_R * s * 0.86 or wrist.distance_to(head_c) < HEAD_R * s * 0.86):
+			el -= 0.05
+			hit = el > 0.1
+		if not hit:
+			break
+	_set_arm(i, sh, el)
+
+
+## Capotado, a cabeça deita NO balcão: se o tronco tombou a ponto de ela afundar no
+## tampo, ele volta um pouco até a cabeça só encostar.
+func _rest_head_on_table() -> void:
+	if table_top <= 0.0:
+		return
+	var s := global_transform.basis.get_scale().x
+	for step in 30:
+		var c := head.global_transform * HEAD_C
+		if c.z > table_edge_z + HEAD_R * s * 0.5 or c.y - HEAD_R * s * 0.78 >= table_top:
+			return
+		if absf(torso.rotation.x) < 0.03 and absf(head.rotation.x) < 0.03:
+			return
+		torso.rotation.x = move_toward(torso.rotation.x, 0.0, 0.03)
+		head.rotation.x = move_toward(head.rotation.x, 0.0, 0.015)
+
+
+## Pose dos braços: rotação de cada ombro (x = levantar para a frente, z = abrir/fechar)
+## e quanto cada cotovelo dobra (0 = braço esticado; ~2.3 = mão no ombro).
+func pose_arms(shoulder_l: Vector3, shoulder_r: Vector3, elbow_l: float, elbow_r: float, snap := false) -> void:
+	_shoulder_goal[0] = shoulder_l
+	_shoulder_goal[1] = shoulder_r
+	_elbow_goal[0] = clampf(elbow_l, 0.0, 2.4)
+	_elbow_goal[1] = clampf(elbow_r, 0.0, 2.4)
+	if snap or not _arms_posed:
+		_shoulder[0] = shoulder_l
+		_shoulder[1] = shoulder_r
+		_elbow[0] = _elbow_goal[0]
+		_elbow[1] = _elbow_goal[1]
+		_arms_posed = true
+		if is_inside_tree():
+			_solve_arm(0)
+			_solve_arm(1)
+	_arms_posed = true
 
 
 ## Onde fica o copo/salgado segurado (no lado da palma, em coordenadas da mão).
@@ -185,6 +314,15 @@ func _build_nodes() -> void:
 	lip_low_r = _nodes.lip_low_r
 	if hat:
 		hat_rest_y = hat.position.y
+	_fore_rest = [fore_l.rotation, fore_r.rotation]
+	_hand_rest = [hand_l.rotation, hand_r.rotation]
+	# o tronco como um ovo entre o quadril e os ombros (os ombros dão a largura)
+	var shoulder := arm_r.position
+	_torso_c = Vector3(0, shoulder.y * 0.5, -0.01)
+	_torso_r = Vector3(absf(shoulder.x) * 0.86, shoulder.y * 0.62, 0.135)
+	if belly:
+		_belly_c = belly.position
+		_belly_r = 0.2
 
 
 func _build_meshes() -> void:
@@ -216,10 +354,14 @@ func _region_mat(r: int) -> Material:
 	if _mats.has(r):
 		return _mats[r]
 	var m: Material
-	if r == Role.SKIN:
+	if r == Role.SKIN or r == Role.SKIN_DARK or r == Role.HAIR_SKIN:
+		# pele de uma cor só: as regiões de "pele escura" e "barba rala" do modelo ficavam
+		# como manchas (e não coravam junto com o resto quando o freguês bebia)
 		m = face_mat
 	elif r == Role.NOSE:
 		m = nose_mat
+	elif r >= FIXED_BASE and SKIN_GROUPS.has(_model.fixed[r - FIXED_BASE].group):
+		m = face_mat # tatuagem pintada no modelo: volta a ser pele
 	elif r >= FIXED_BASE:
 		var e: Dictionary = _model.fixed[r - FIXED_BASE]
 		var colors: Array = e.colors
@@ -289,9 +431,15 @@ func _build_face(p: CustomerProfile) -> void:
 		Mats.sphere(look, 0.0045, Vector3(0.006, 0.007, -front - 0.004), Color.WHITE, false)
 		# pálpebra de cima: escondida em cima do olho; desce para piscar
 		var lid := Mats.sphere(head, er * 1.04, ec + Vector3(0, 0.004, -0.002), skin.darkened(0.06), false)
-		lid.scale = Vector3(1.05, 0.2, 0.84)
+		# mais saliente que o olho E que a pupila (z 0.98), senão a bolinha preta aparecia
+		# por cima da pálpebra fechada
+		_lid_z = 0.86 if p.body == CustomerProfile.Body.FALANTE else 0.98
+		lid.scale = Vector3(1.05, 0.2, _lid_z)
 		lid.position.y = _eye_y + er * 0.95
 		lid.visible = false
+		lid.material_override = face_mat
+		var lash := Mats.sphere(head, er, ec + Vector3(0, 0, -0.002), INK, false, Vector3(1.0, 0.04, 1.0))
+		lash.visible = false
 		# pálpebra de baixo: escondida; sobe para "apertar" o olho (sorriso, raiva)
 		var low := Mats.sphere(head, er * 1.02, ec + Vector3(0, -er * 0.8, -0.002), skin, false, Vector3(1.05, 0.2, 0.84))
 		low.material_override = face_mat
@@ -301,19 +449,19 @@ func _build_face(p: CustomerProfile) -> void:
 		apple.material_override = face_mat
 		apple.visible = false
 		if p.body == CustomerProfile.Body.FOFOQUEIRA:
-			# cílios postiços + sombra azul
-			for k in 3:
-				var base := ec + Vector3(side * (er * 0.75 + k * 0.01), er * 0.7 - k * 0.014, -er * 0.35)
-				Mats.limb(head, base, base + Vector3(side * 0.025, 0.02 - k * 0.006, -0.005), 0.004, INK)
-			Mats.sphere(head, er * 0.85, ec + Vector3(0, er * 0.75, 0.004), Color(0.45, 0.6, 0.95), false, Vector3(1.3, 0.5, 0.82))
+			# sombra azul: é a própria pálpebra pintada (desce e sobe junto com o olho)
+			_made_up = true
+			lid.material_override = Mats.plastic_mat(Color(0.45, 0.6, 0.95))
 		if i == 0:
 			pupil_l = look
 			lid_l = lid
+			lash_l = lash
 			lower_lid_l = low
 			apple_l = apple
 		else:
 			pupil_r = look
 			lid_r = lid
+			lash_r = lash
 			lower_lid_r = low
 			apple_r = apple
 	# bochechas coradas (aparecem com a bebedeira)
@@ -343,25 +491,6 @@ func _build_face(p: CustomerProfile) -> void:
 
 func _build_extras(p: CustomerProfile) -> void:
 	match p.body:
-		CustomerProfile.Body.VALENTAO:
-			# tatuagem de coração "MÃE" no braço
-			var tat := Node3D.new()
-			tat.position = _anchor("tattoo")
-			arm_r.add_child(tat)
-			var heart := MeshInstance3D.new()
-			heart.mesh = Mats.flat_polygon_mesh(SymbolShapes.polygon(&"heart"), 0.038)
-			heart.material_override = Mats.unshaded(Color(0.75, 0.1, 0.15))
-			heart.rotation.y = PI
-			tat.add_child(heart)
-			var banner := MeshInstance3D.new()
-			banner.mesh = Mats.flat_polygon_mesh(PackedVector2Array([Vector2(-1.2, -0.3), Vector2(1.2, -0.3), Vector2(1.0, 0.0), Vector2(1.2, 0.3), Vector2(-1.2, 0.3), Vector2(-1.0, 0.0)]), 0.03)
-			banner.material_override = Mats.unshaded(Color(0.95, 0.9, 0.75))
-			banner.rotation.y = PI
-			banner.position = Vector3(0, -0.005, -0.001)
-			tat.add_child(banner)
-			var l := Mats.label3d(tat, "MÃE", Vector3(0, -0.005, -0.002), 24, Color(0.15, 0.2, 0.45), 0)
-			l.pixel_size = 0.0011
-			l.rotation.y = PI
 		CustomerProfile.Body.FOFOQUEIRA:
 			# leque na mão esquerda
 			prop = Node3D.new()
@@ -400,7 +529,10 @@ static func load_model(id: String, dir := DATA_DIR) -> Dictionary:
 	var raw := FileAccess.get_file_as_bytes(dir + id + ".bin")
 	assert(not raw.is_empty(), "Modelo de freguês ausente: rode tools/bake_customers.py")
 	var r := _Reader.new(raw.decompress_dynamic(-1, FileAccess.COMPRESSION_GZIP))
-	assert(r.bytes(4).get_string_from_ascii() == "PGC1")
+	# A leitura fica fora do assert: build de lançamento remove o assert inteiro, e sem
+	# ela o leitor não avança os 4 bytes do cabeçalho.
+	var magic := r.bytes(4).get_string_from_ascii()
+	assert(magic == "PGC1", "Modelo de freguês em formato desconhecido: %s" % id)
 	var model := {"nodes": [], "anchors": {}, "fixed": [], "parts": []}
 	for i in r.u16():
 		var n := {"name": r.str8(), "parent": r.s16(), "bone": r.u8() == 1}
@@ -501,9 +633,12 @@ class _Reader:
 
 ## Aplica as cores e a "cara" da embriaguez (0..1).
 func apply_drunk_look(f: float, flush: float) -> void:
-	cheek_mat.albedo_color.a = clampf(f * 0.9 + flush * 0.5, 0.0, 0.85)
-	nose_mat.albedo_color = _base_skin.lerp(Color(0.95, 0.25, 0.25), clampf(f * 1.1, 0.0, 1.0))
-	face_mat.albedo_color = _base_skin.lerp(Color(0.9, 0.3, 0.25), clampf(flush * 0.6, 0.0, 0.6))
+	var skin_now := _base_skin.lerp(Color(0.9, 0.3, 0.25), clampf(flush * 0.4, 0.0, 0.4))
+	face_mat.albedo_color = skin_now
+	# bochecha e nariz coram a partir da cor da própria pele (um rosado, não uma mancha)
+	var blush := skin_now.lerp(Color(1.0, 0.32, 0.36), 0.75)
+	cheek_mat.albedo_color = Color(blush.r, blush.g, blush.b, clampf(f * 0.5 + flush * 0.3, 0.0, 0.5))
+	nose_mat.albedo_color = skin_now.lerp(Color(0.95, 0.25, 0.25), clampf(f * 0.8, 0.0, 0.8))
 
 
 ## Expressão do rosto (0..1 cada). Só visual: quem decide o humor é o CustomerController.
@@ -531,14 +666,34 @@ func set_eyelids(lid: float) -> void:
 	var base := lid + _x_angry * 0.22
 	var sides := [clampf(base + _x_drunk * 0.14, 0.0, 1.0), clampf(base - _x_drunk * 0.06, 0.0, 1.0)]
 	var lids: Array[MeshInstance3D] = [lid_l, lid_r]
+	var lashes: Array[MeshInstance3D] = [lash_l, lash_r]
 	for i in 2:
 		var l := lids[i]
 		var v: float = sides[i]
+		if _made_up:
+			v = maxf(v, 0.2) # a sombra fica sempre um pouco à mostra
 		l.visible = v > 0.04
 		l.scale.y = lerpf(0.2, 1.25, v)
 		l.position.y = lerpf(_eye_y + EYE_R * 0.95, _eye_y + 0.004, v)
-		# bravo: pálpebra inclinada para dentro (olhar de raiva)
-		l.rotation.z = (-1.0 if i == 0 else 1.0) * _x_angry * 0.35
+		# bravo: pálpebra um pouco inclinada para dentro (olhar de raiva); fechando o olho
+		# ela endireita, senão sobrava uma fresta de olho de um lado
+		l.rotation.z = (-1.0 if i == 0 else 1.0) * _x_angry * 0.2 * (1.0 - v)
+		# cílios: um risco escuro na beirada da pálpebra, NA superfície dela (largura e
+		# saliência saem do corte da pálpebra e do olho naquela altura, para o risco não
+		# passar do olho nem ficar solto). Só aparece com o olho bem fechado (ou sempre,
+		# em quem usa delineado).
+		var half := EYE_R * 1.04 * l.scale.y
+		var edge := l.position.y - half
+		var y := maxf(edge + half * 0.12, _eye_y - EYE_R * 0.42)
+		var lid_cut := sqrt(maxf(0.0, 1.0 - pow((y - l.position.y) / half, 2.0)))
+		var eye_cut := sqrt(maxf(0.0, 1.0 - pow((y - _eye_y) / (EYE_R * 1.12), 2.0)))
+		var lash := lashes[i]
+		lash.visible = (v > 0.6 or _made_up) and lid_cut > 0.05
+		lash.position.y = y
+		lash.rotation.z = l.rotation.z
+		lash.scale = Vector3(maxf(eye_cut, 1.09 * lid_cut) * 1.02, 0.04, maxf(0.78 * eye_cut, (_lid_z + 0.01) * 1.04 * lid_cut) * 1.01)
+		# a pupila some quando a pálpebra passa por ela (garantia: nunca fica por cima)
+		(pupil_l if i == 0 else pupil_r).visible = edge > _eye_y - EYE_R * 0.3
 
 
 func set_brows(angle: float, raise: float) -> void:

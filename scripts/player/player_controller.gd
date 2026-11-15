@@ -104,6 +104,11 @@ func _update_view(delta: float) -> void:
 	var shake_off := Vector3(sin(_shake_t * 1.7) * 0.05 * s, sin(_shake_t * 2.3) * 0.04 * s, 0)
 	camera.position = Vector3(0, eye_height, 0) + bob + shake_off
 	camera.rotation.z = sin(_shake_t * 1.1) * 0.03 * s
+	if ShiftPerks.flag(&"wobble"):
+		# garrafa do azar "Ressaca do Dono": o bar roda devagar
+		var w := _shake_t / 32.0
+		camera.rotation.z += sin(w * 1.3) * 0.07
+		camera.position += Vector3(sin(w * 0.9) * 0.05, sin(w * 1.7) * 0.02, 0.0)
 	hands.update_motion(delta, hspeed, _bob_t)
 
 

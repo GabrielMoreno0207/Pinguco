@@ -4,29 +4,27 @@ extends Interactable
 ## Fora do expediente o jogador leva garrafas de um lugar para outro; o arranjo é salvo
 ## no BarProgress e recriado no próximo turno.
 
-var id: StringName
+const SCENE := "res://scenes/interactables/bottle_slot.tscn"
+
+@export var id: StringName
 ## Nome do móvel para o prompt ("geladeira", "prateleira", "bancada").
-var area_name := ""
+@export var area_name := ""
 var occupant: BottleDispenser
 
 var _marker: Node3D
 var _player: PlayerController
 
 
-static func create(slot_id: StringName, area: String) -> BottleSlot:
-	var s := BottleSlot.new()
-	s.id = slot_id
-	s.area_name = area
-	s.name = "Slot_%s" % slot_id
-	s._marker = Node3D.new()
-	s._marker.name = "Marker"
-	s._marker.visible = false
-	s.add_child(s._marker)
-	Mats.torus(s._marker, 0.065, 0.085, Vector3(0, 0.008, 0), UiTheme.MUSTARD)
-	Mats.cylinder(s._marker, 0.065, 0.004, Vector3(0, 0.004, 0), UiTheme.MUSTARD.darkened(0.3), false)
-	s.highlight_root = s._marker
-	s.setup_shape(Vector3(0.2, 0.45, 0.2), Vector3(0, 0.2, 0))
-	return s
+func _ready() -> void:
+	_marker = get_node("Marker") as Node3D
+	_marker.visible = false
+	highlight_root = _marker
+	# garrafa que já vem da cena em cima deste lugar
+	for c in get_children():
+		if c is BottleDispenser and occupant == null:
+			occupant = c
+			c.slot = self
+			collision_layer = 0
 
 
 func place(d: BottleDispenser) -> void:

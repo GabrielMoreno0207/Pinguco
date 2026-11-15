@@ -4,6 +4,10 @@ extends Interactable
 ## Pegar = levar a garrafa na mão; ela volta sozinha depois de servir.
 ## Fora do expediente dá para trocar duas garrafas de lugar (ou usar um BottleSlot vazio).
 
+const SCENE_DIR := "res://scenes/bottles/"
+
+## Qual bebida é (id do BeverageDatabase). A cena de cada garrafa já vem com o seu.
+@export var beverage_id: StringName
 var beverage: BeverageData
 ## Lugar onde a garrafa mora agora (é o nó pai).
 var slot: BottleSlot
@@ -11,18 +15,30 @@ var model: Node3D
 var _home_scale := Vector3.ONE
 
 
+## A garrafa de uma bebida: a cena pronta de scenes/bottles/ ou, para bebida nova que
+## ainda não tem cena, uma montada na hora com o modelo dela.
 static func create(bev: BeverageData) -> BottleDispenser:
+	var path := SCENE_DIR + String(bev.id) + ".tscn"
+	if ResourceLoader.exists(path):
+		return (load(path) as PackedScene).instantiate() as BottleDispenser
 	var d := BottleDispenser.new()
-	d.beverage = bev
+	d.beverage_id = bev.id
 	d.name = "Dispenser_%s" % bev.id
-	d.model = BeverageModels.build_container(bev)
-	d.add_child(d.model)
-	d.highlight_root = d.model
+	var m := BeverageModels.build_container(bev)
+	m.name = "Model"
+	d.add_child(m)
 	d.setup_shape(Vector3(0.2, 0.45, 0.2), Vector3(0, 0.2, 0))
 	# plaquinha com o nome logo abaixo
 	var tag := Mats.label3d(d, bev.display_name.to_upper(), Vector3(0, -0.035, 0.12), 22, UiTheme.PAPER, 6)
 	tag.pixel_size = 0.0015
 	return d
+
+
+func _ready() -> void:
+	beverage = BeverageDatabase.get_beverage(beverage_id)
+	model = get_node("Model") as Node3D
+	highlight_root = model
+	_home_scale = model.scale
 
 
 func get_prompt(player: PlayerController) -> String:

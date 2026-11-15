@@ -166,8 +166,7 @@ func _run() -> void:
 		rig.leg_l.rotation.x = 1.25
 		rig.leg_r.rotation.x = 1.25
 		rig.set_knees(1.3, 1.3)
-		rig.arm_l.rotation = Vector3(1.05, 0, -0.08)
-		rig.arm_r.rotation = Vector3(1.05, 0, 0.08)
+		rig.pose_arms(Vector3(0.63, 0, -0.08), Vector3(0.63, 0, 0.08), 0.84, 0.84, true)
 		rig.position.y = 0.32
 		rig.apply_drunk_look(1.0, 0.6)
 		rig.set_eyelids(0.6)
@@ -175,6 +174,39 @@ func _run() -> void:
 	cam.position = Vector3(1.8, 1.7, 3.6)
 	cam.look_at(Vector3(0, 1.1, 0))
 	await _shot("gallery_people_drunk")
+	# olhos: meio fechados e fechados (a piscada passa por aqui)
+	for rig: CustomerRig in people.get_children():
+		rig.apply_drunk_look(0.0, 0.0)
+		rig.set_expression(0.0, 0.0, 0.0)
+		rig.set_eyelids(0.5)
+		rig.set_mouth(0.0, 0.2)
+	cam.position = Vector3(0.0, 1.9, 3.3)
+	cam.look_at(Vector3(0, 1.75, 0))
+	await _shot("gallery_olhos_meio")
+	for rig: CustomerRig in people.get_children():
+		rig.set_eyelids(1.0)
+	await _shot("gallery_olhos_fechados")
+	for combo: Array in [["bravo", 0.0, 1.0, 0.0, 0.0], ["bravo_meio", 0.0, 1.0, 0.0, 0.5], ["bebado", 0.0, 0.0, 1.0, 0.45],
+			["bebado_bravo", 0.0, 0.8, 1.0, 0.7], ["feliz", 1.0, 0.0, 0.0, 0.0]]:
+		for rig: CustomerRig in people.get_children():
+			rig.set_expression(combo[1], combo[2], combo[3])
+			rig.set_eyelids(combo[4])
+			rig.set_brows(combo[2] * 0.45, 0.0)
+			rig.set_mouth(0.0, combo[1] - combo[2] * 0.6)
+		await _shot("gallery_olhos_%s" % combo[0])
+	for rig: CustomerRig in people.get_children():
+		rig.set_expression(0.0, 0.0, 0.0)
+		rig.set_brows(0.0, 0.0)
+	# braços: bebendo (cotovelo dobrado, copo na boca) e um gesto de braço levantado
+	for rig: CustomerRig in people.get_children():
+		rig.set_eyelids(0.0)
+		rig.pose_arms(Vector3(0.63, 0, -0.08), Vector3(1.1, 0.55, -0.1), 0.84, 2.0, true)
+	cam.position = Vector3(2.6, 1.6, 3.2)
+	cam.look_at(Vector3(0, 1.3, 0))
+	await _shot("gallery_bracos_bebendo")
+	for rig: CustomerRig in people.get_children():
+		rig.pose_arms(Vector3(0.9, 0, 0.9), Vector3(1.74, 0, 0.3), 1.2, 2.1, true)
+	await _shot("gallery_bracos_gesto")
 	var hr: CustomerRig = people.get_child(0)
 	cam.position = hr.hand_r.global_position + Vector3(0.25, 0.15, 0.35)
 	cam.look_at(hr.hand_r.global_position)

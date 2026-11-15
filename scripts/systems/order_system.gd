@@ -46,7 +46,7 @@ func create_order(customer: CustomerController, bev_id: StringName, patience: fl
 	o.stage = customer.stage()
 	var composed := DrunkennessSystem.compose_order(customer.profile, bev, o.stage, customer.last_beverage, rng)
 	o.text = composed.text
-	o.clues = composed.clues
+	o.clues = _perk_clues(composed.clues)
 	o.patience_total = patience
 	o.patience_left = patience
 	_orders[customer.get_instance_id()] = o
@@ -64,10 +64,34 @@ func change_order(customer: CustomerController, new_bev: StringName) -> Order:
 	o.stage = customer.stage()
 	var composed := DrunkennessSystem.compose_order(customer.profile, bev, o.stage, &"", rng)
 	o.text = "Não, pera... " + composed.text
-	o.clues = composed.clues
+	o.clues = _perk_clues(composed.clues)
 	o.patience_left = minf(o.patience_left + 6.0, o.patience_total)
 	order_changed.emit(o)
 	return o
+
+
+## Garrafas do expediente: "Olho de Lince" mostra as três pistas sempre; "Óculos
+## Embaçado" some com uma (nunca com a última).
+func _perk_clues(clues: Dictionary) -> Dictionary:
+	if ShiftPerks.flag(&"full_clues"):
+		return {"color": true, "letter": true, "symbol": true}
+	if ShiftPerks.flag(&"fewer_clues"):
+		var on: Array = []
+		for k: String in ["color", "symbol", "letter"]:
+			if clues.get(k, false):
+				on.append(k)
+		if on.size() > 1:
+			clues[on[0]] = false
+	return clues
+
+
+## Quantos pedidos abertos são desta bebida.
+func count_of(bev_id: StringName) -> int:
+	var n := 0
+	for o: Order in _orders.values():
+		if o.beverage_id == bev_id:
+			n += 1
+	return n
 
 
 func get_order(customer: Node) -> Order:
@@ -107,6 +131,7 @@ func complete(customer: CustomerController) -> int:
 	var speed_tip := int(round(o.patience_fraction() * 4.0)) if o.expired_count == 0 else 0
 	var drunk_tip := o.stage # bêbado é generoso
 	var total := BarProgress.price_of(bev) + customer.profile.tip + speed_tip + drunk_tip + BarProgress.ambience_tip()
+	total = maxi(roundi(total * ShiftPerks.mult(&"price")), 1)
 	order_closed.emit(o, true)
 	return total
 

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/parede.gdshader" id="1_8vrov"]
+
+[resource]
+resource_name = "parede_rooftop"
+render_priority = 0
+shader = ExtResource("1_8vrov")
+shader_parameter/tile_a = Color(0.2, 0.2, 0.24, 1)
+shader_parameter/tile_b = Color(0.14, 0.14, 0.17, 1)
+shader_parameter/paint = Color(0.16, 0.15, 0.22, 1)
+shader_parameter/stripe = Color(0.95, 0.3, 0.7, 1)
+shader_parameter/tile_top = 1.2
+shader_parameter/tile_size = null
+shader_parameter/grime = 0.6

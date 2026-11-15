@@ -1,0 +1,3027 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/bar.gd" id="1_jmg4l"]
+[ext_resource type="Material" path="res://assets/materials/ceu_rooftop.tres" id="2_bjmdi"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/rooftop_room.glb" id="3_cgq5q"]
+[ext_resource type="PackedScene" path="res://assets/models/bar/rooftop_pergola.glb" id="4_aqyl8"]
+[ext_resource type="PackedScene" path="res://assets/models/bar/glass_rail.glb" id="5_n0ndj"]
+[ext_resource type="PackedScene" path="res://assets/models/bar/elevator_hut.glb" id="6_7bedu"]
+[ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="7_eubqs"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/city_ground.glb" id="8_cu3ja"]
+[ext_resource type="Shader" path="res://assets/shaders/predio.gdshader" id="9_wim76"]
+[ext_resource type="PackedScene" path="res://assets/models/outside/tower_a.glb" id="10_t620y"]
+[ext_resource type="PackedScene" path="res://assets/models/outside/tower_b.glb" id="11_3j41e"]
+[ext_resource type="PackedScene" path="res://assets/models/outside/tower_c.glb" id="12_hyatd"]
+[ext_resource type="PackedScene" path="res://assets/models/outside/water_tank.glb" id="13_rvj03"]
+[ext_resource type="PackedScene" path="res://assets/models/outside/ac_unit.glb" id="14_r4ya5"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/counter_cabinet.glb" id="15_hgakv"]
+[ext_resource type="PackedScene" path="res://assets/models/bar/rooftop_counter.glb" id="16_6b32u"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/prep_station.tscn" id="17_118fj"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/snack_case.glb" id="18_lq8mm"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/snack_tray_coxinha.tscn" id="19_vtxtv"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/snack_tray_pastel.tscn" id="20_vxcs6"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/back_counter.glb" id="21_5d2pf"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/shelves.glb" id="22_t8gif"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/sink.tscn" id="23_tga5w"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/glass_stack.tscn" id="24_el5w7"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/bottle_slot.tscn" id="25_ybocn"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/caipirinha.tscn" id="26_4hkr8"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/batida.tscn" id="27_m5crl"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/quentao.tscn" id="28_whel4"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/gin.tscn" id="29_vobj7"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/mixer.glb" id="30_wismr"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/lime_board.glb" id="31_1wib2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/cash_register.tscn" id="32_7epva"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/pinga.tscn" id="33_rtgjq"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/vinho.tscn" id="34_ww38l"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/whisky.tscn" id="35_6k1x1"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/tequila.tscn" id="36_1fso8"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/jurubeba.tscn" id="37_bauet"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/deco_bottles.glb" id="38_um3dn"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/radio.glb" id="39_6e8n1"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/trophy.glb" id="40_ewtg6"]
+[ext_resource type="PackedScene" path="res://assets/models/props/cervejeira.glb" id="41_f35nj"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/cerveja.tscn" id="42_b6yai"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/refrigerante.tscn" id="43_c32o3"]
+[ext_resource type="PackedScene" path="res://scenes/bottles/agua.tscn" id="44_3cefa"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/cerveja.glb" id="45_6rlqg"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/refrigerante.glb" id="46_k184c"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/agua.glb" id="47_hoxv8"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/menu_board.glb" id="48_psmxd"]
+[ext_resource type="PackedScene" path="res://assets/models/bar/bistro_table.glb" id="49_20xax"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/glass.glb" id="50_tudqb"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/garnish_agua.glb" id="51_sn4fk"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/garnish_cerveja.glb" id="52_jdk00"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/garnish_caipirinha.glb" id="53_23462"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/garnish_refrigerante.glb" id="54_7350u"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/garnish_tequila.glb" id="55_jlfkp"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/garnish_whisky.glb" id="56_k4aks"]
+[ext_resource type="PackedScene" path="res://assets/models/bar/dj_booth.glb" id="57_006wx"]
+[ext_resource type="Script" path="res://scripts/world/spinner.gd" id="58_jqef8"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/dj_disc.glb" id="59_hvpkr"]
+[ext_resource type="PackedScene" path="res://assets/models/bar/lounge_sofa.glb" id="60_fx7do"]
+[ext_resource type="PackedScene" path="res://assets/models/bar/planter.glb" id="61_hhddf"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/sign_board.glb" id="62_wrxc0"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/wire.glb" id="63_plans"]
+[ext_resource type="PackedScene" path="res://assets/models/props/tv_crt.glb" id="64_wdqla"]
+[ext_resource type="Material" path="res://assets/materials/tv_tubo.tres" id="65_q8f8k"]
+[ext_resource type="PackedScene" path="res://assets/models/props/tv_flat.glb" id="66_0a6i8"]
+[ext_resource type="Material" path="res://assets/materials/tv_tela.tres" id="67_ecq4w"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/poster_3.glb" id="68_piihd"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/poster_2.glb" id="69_yhmqj"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/calendar.glb" id="70_m2ygf"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/wall_clock.glb" id="71_7v0v6"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/clock_hand_hour.glb" id="72_g2ra2"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/clock_hand_minute.glb" id="73_67g4f"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/bead_curtain.glb" id="74_8mkiu"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/pendant_lamp.glb" id="75_q7ibe"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/party_spot.glb" id="76_i8qwm"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/fan_body.glb" id="77_l0kls"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/fan_blades.glb" id="78_0epjp"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/string_lights.glb" id="79_xv6r7"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/neon_tube.glb" id="80_fbbnr"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/potted_plant.glb" id="81_c7kic"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/picture_frame.glb" id="82_e5rup"]
+[ext_resource type="PackedScene" path="res://assets/models/props/jukebox.glb" id="83_bi54y"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/neon_board.glb" id="84_4lx3q"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/tablecloth.glb" id="85_bvf78"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/bulb_lamp.glb" id="86_whsl8"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/tube_lamp.glb" id="87_u0e0j"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/stool.glb" id="88_us0ed"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/stool_padded.glb" id="89_swnbv"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/napkin_holder.glb" id="90_3wmcw"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/peanut_bowl.glb" id="91_5wyw3"]
+
+[sub_resource type="Sky" id="Sky_anwts"]
+sky_material = ExtResource("2_bjmdi")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_y77dy"]
+background_mode = 2
+sky = SubResource("Sky_anwts")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.55, 0.85, 1)
+ambient_light_energy = 0.32
+tonemap_mode = 2
+tonemap_exposure = 0.9
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.08
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.2, 0.16, 0.32, 1)
+fog_density = 0.006
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.18
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t3qx1"]
+size = Vector3(12, 0.2, 11.799999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8gf8r"]
+size = Vector3(12, 3.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5a3cd"]
+size = Vector3(0.2, 3.2, 2.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8vcnq"]
+size = Vector3(0.2, 3.2, 2.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2hrqj"]
+size = Vector3(0.3, 1.2, 8.799999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8t21f"]
+size = Vector3(0.3, 1.2, 8.799999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vqp8a"]
+size = Vector3(8, 1.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k3mb0"]
+size = Vector3(2, 1.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y6qwe"]
+size = Vector3(0.2, 3, 2.6999998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8lv7i"]
+size = Vector3(0.2, 3, 2.6999998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pyfaa"]
+size = Vector3(2, 3, 0.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nuw8d"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.3, 0.32, 0.42, 1)
+shader_parameter/seed = 124.0
+shader_parameter/lit_ratio = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xarr"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.36, 0.3, 0.34, 1)
+shader_parameter/seed = 127.10000000000001
+shader_parameter/lit_ratio = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8d7ms"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.26, 0.3, 0.32, 1)
+shader_parameter/seed = 130.20000000000002
+shader_parameter/lit_ratio = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1nsui"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/seed = 133.3
+shader_parameter/lit_ratio = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d0ha8"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.24, 0.24, 0.32, 1)
+shader_parameter/seed = 136.4
+shader_parameter/lit_ratio = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3gdlh"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.3, 0.32, 0.42, 1)
+shader_parameter/seed = 0.0
+shader_parameter/lit_ratio = 0.3198307
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jt7fd"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.36, 0.3, 0.34, 1)
+shader_parameter/seed = 7.3
+shader_parameter/lit_ratio = 0.54392886
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gu3wo"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.26, 0.3, 0.32, 1)
+shader_parameter/seed = 14.6
+shader_parameter/lit_ratio = 0.41753727
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o1l4f"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/seed = 21.9
+shader_parameter/lit_ratio = 0.54171526
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m1vbv"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.24, 0.24, 0.32, 1)
+shader_parameter/seed = 29.2
+shader_parameter/lit_ratio = 0.3063644
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ni47"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.3, 0.32, 0.42, 1)
+shader_parameter/seed = 36.5
+shader_parameter/lit_ratio = 0.32092634
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ghab4"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.36, 0.3, 0.34, 1)
+shader_parameter/seed = 43.8
+shader_parameter/lit_ratio = 0.4693756
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bkvyl"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.26, 0.3, 0.32, 1)
+shader_parameter/seed = 51.1
+shader_parameter/lit_ratio = 0.32876012
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v5mle"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/seed = 58.4
+shader_parameter/lit_ratio = 0.43079543
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_26ifi"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.24, 0.24, 0.32, 1)
+shader_parameter/seed = 65.7
+shader_parameter/lit_ratio = 0.49987704
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x1re6"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.3, 0.32, 0.42, 1)
+shader_parameter/seed = 73.0
+shader_parameter/lit_ratio = 0.40000984
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5mvrq"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.36, 0.3, 0.34, 1)
+shader_parameter/seed = 80.3
+shader_parameter/lit_ratio = 0.4658321
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ybobv"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.26, 0.3, 0.32, 1)
+shader_parameter/seed = 87.6
+shader_parameter/lit_ratio = 0.39076126
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3kfu1"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/seed = 94.89999999999999
+shader_parameter/lit_ratio = 0.4945302
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mwiu3"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.24, 0.24, 0.32, 1)
+shader_parameter/seed = 102.2
+shader_parameter/lit_ratio = 0.46233973
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_36gek"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.3, 0.32, 0.42, 1)
+shader_parameter/seed = 109.5
+shader_parameter/lit_ratio = 0.5701592
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ycy0"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.36, 0.3, 0.34, 1)
+shader_parameter/seed = 116.8
+shader_parameter/lit_ratio = 0.59682494
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_04u8m"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.26, 0.3, 0.32, 1)
+shader_parameter/seed = 124.1
+shader_parameter/lit_ratio = 0.36528665
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xh272"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/seed = 131.4
+shader_parameter/lit_ratio = 0.33456564
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_exyln"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.24, 0.24, 0.32, 1)
+shader_parameter/seed = 138.7
+shader_parameter/lit_ratio = 0.38014248
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qqifi"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.3, 0.32, 0.42, 1)
+shader_parameter/seed = 146.0
+shader_parameter/lit_ratio = 0.52592015
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a5ikg"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.36, 0.3, 0.34, 1)
+shader_parameter/seed = 153.29999999999998
+shader_parameter/lit_ratio = 0.43340194
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1mihw"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.26, 0.3, 0.32, 1)
+shader_parameter/seed = 160.6
+shader_parameter/lit_ratio = 0.31307024
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7qbyx"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/seed = 167.9
+shader_parameter/lit_ratio = 0.32916987
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8aoio"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.24, 0.24, 0.32, 1)
+shader_parameter/seed = 175.2
+shader_parameter/lit_ratio = 0.5252867
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ime76"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.3, 0.32, 0.42, 1)
+shader_parameter/seed = 182.5
+shader_parameter/lit_ratio = 0.53893846
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u7cde"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.36, 0.3, 0.34, 1)
+shader_parameter/seed = 189.79999999999998
+shader_parameter/lit_ratio = 0.47714904
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ghckv"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.26, 0.3, 0.32, 1)
+shader_parameter/seed = 197.1
+shader_parameter/lit_ratio = 0.5532682
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g0f4u"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/seed = 204.4
+shader_parameter/lit_ratio = 0.36655146
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qlsvf"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.24, 0.24, 0.32, 1)
+shader_parameter/seed = 211.7
+shader_parameter/lit_ratio = 0.5234556
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vc6my"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.3, 0.32, 0.42, 1)
+shader_parameter/seed = 219.0
+shader_parameter/lit_ratio = 0.5488312
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0dd32"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.36, 0.3, 0.34, 1)
+shader_parameter/seed = 226.29999999999998
+shader_parameter/lit_ratio = 0.34743175
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5w32o"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.26, 0.3, 0.32, 1)
+shader_parameter/seed = 233.6
+shader_parameter/lit_ratio = 0.47654253
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_guauk"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/seed = 240.9
+shader_parameter/lit_ratio = 0.5961237
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ha5s3"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.24, 0.24, 0.32, 1)
+shader_parameter/seed = 248.2
+shader_parameter/lit_ratio = 0.50937676
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qhhxt"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.3, 0.32, 0.42, 1)
+shader_parameter/seed = 255.5
+shader_parameter/lit_ratio = 0.4107145
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4urup"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.36, 0.3, 0.34, 1)
+shader_parameter/seed = 262.8
+shader_parameter/lit_ratio = 0.49217302
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_owssg"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.26, 0.3, 0.32, 1)
+shader_parameter/seed = 270.09999999999997
+shader_parameter/lit_ratio = 0.33188698
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uopj7"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.4, 0.36, 0.3, 1)
+shader_parameter/seed = 277.4
+shader_parameter/lit_ratio = 0.31121764
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_duw7v"]
+render_priority = 0
+shader = ExtResource("9_wim76")
+shader_parameter/wall = Color(0.24, 0.24, 0.32, 1)
+shader_parameter/seed = 284.7
+shader_parameter/lit_ratio = 0.48846772
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_luc4w"]
+size = Vector3(7.9, 1.05, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o0bmw"]
+resource_name = "contorno"
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.12, 0.07, 0.05, 1)
+grow = true
+grow_amount = 0.012
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sir5x"]
+resource_name = "toon_29262B_r80_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.16078432, 0.14901961, 0.16862746, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f8alx"]
+resource_name = "toon_805C3D_r80_e000_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.5019608, 0.36078432, 0.23921569, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1m66e"]
+size = Vector3(6.7, 0.95, 0.66)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y2jir"]
+resource_name = "toon_805C3D_r80_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.5019608, 0.36078432, 0.23921569, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vt06"]
+resource_name = "toon_29262B_r80_e000_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.16078432, 0.14901961, 0.16862746, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6o7r7"]
+size = Vector3(1.1, 2, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dx8bp"]
+size = Vector3(1.1, 2, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6x7k2"]
+resource_name = "toon_1F1F24_r50_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.12156863, 0.12156863, 0.14117648, 1)
+roughness = 0.5
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqwo1"]
+resource_name = "toon_313135_r50_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.19215687, 0.19215687, 0.20784314, 1)
+roughness = 0.5
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_re5kh"]
+resource_name = "toon_111114_r60_e000_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.06666667, 0.06666667, 0.078431375, 1)
+roughness = 0.6
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5e3ac"]
+resource_name = "glass_6BACFF_a32_o0"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.41960785, 0.6745098, 1, 0.32)
+metallic_specular = 1.0
+roughness = 0.05
+rim_enabled = true
+rim = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8pgj3"]
+resource_name = "glass_94BFFF_a50_o0"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.5803922, 0.7490196, 1, 0.5)
+metallic_specular = 1.0
+roughness = 0.05
+rim_enabled = true
+rim = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r33t0"]
+resource_name = "toon_B80F29_r15_e025_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.72156864, 0.05882353, 0.16078432, 1)
+roughness = 0.15
+emission_enabled = true
+emission = Color(0.72156864, 0.05882353, 0.16078432, 1)
+emission_energy_multiplier = 0.25
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ui6f"]
+resource_name = "toon_CC5265_r10_e035_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.8, 0.32156864, 0.39607844, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.8, 0.32156864, 0.39607844, 1)
+emission_energy_multiplier = 0.35
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j457l"]
+size = Vector3(0.7, 1.1, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bjxu3"]
+resource_name = "toon_FFC729_r15_e025_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(1, 0.78039217, 0.16078432, 1)
+roughness = 0.15
+emission_enabled = true
+emission = Color(1, 0.78039217, 0.16078432, 1)
+emission_energy_multiplier = 0.25
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbipc"]
+resource_name = "toon_FFD765_r10_e035_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(1, 0.84313726, 0.39607844, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(1, 0.84313726, 0.39607844, 1)
+emission_energy_multiplier = 0.35
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sxr7w"]
+resource_name = "toon_73D933_r15_e025_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.4509804, 0.8509804, 0.2, 1)
+roughness = 0.15
+emission_enabled = true
+emission = Color(0.4509804, 0.8509804, 0.2, 1)
+emission_energy_multiplier = 0.25
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l58da"]
+resource_name = "toon_9AE36C_r10_e035_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.6039216, 0.8901961, 0.42352942, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.6039216, 0.8901961, 0.42352942, 1)
+emission_energy_multiplier = 0.35
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_enw73"]
+size = Vector3(0.7, 1.1, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0uryc"]
+resource_name = "toon_4D2612_r15_e025_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.3019608, 0.14901961, 0.07058824, 1)
+roughness = 0.15
+emission_enabled = true
+emission = Color(0.3019608, 0.14901961, 0.07058824, 1)
+emission_energy_multiplier = 0.25
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgpqs"]
+resource_name = "toon_7E6354_r10_e035_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.49411765, 0.3882353, 0.32941177, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.49411765, 0.3882353, 0.32941177, 1)
+emission_energy_multiplier = 0.35
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oj6g4"]
+resource_name = "glass_E3EBA6_a32_o0"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.8901961, 0.92156863, 0.6509804, 0.32)
+metallic_specular = 1.0
+roughness = 0.05
+rim_enabled = true
+rim = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ub2u1"]
+resource_name = "glass_FAF4B3_a50_o0"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.98039216, 0.95686275, 0.7019608, 0.5)
+metallic_specular = 1.0
+roughness = 0.05
+rim_enabled = true
+rim = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j8l1f"]
+size = Vector3(0.7, 1.1, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rm8gf"]
+resource_name = "toon_A86621_r15_e025_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.65882355, 0.4, 0.12941177, 1)
+roughness = 0.15
+emission_enabled = true
+emission = Color(0.65882355, 0.4, 0.12941177, 1)
+emission_energy_multiplier = 0.25
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5uph"]
+resource_name = "toon_C1915F_r10_e035_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.75686276, 0.5686275, 0.37254903, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.75686276, 0.5686275, 0.37254903, 1)
+emission_energy_multiplier = 0.35
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3nm3a"]
+resource_name = "toon_80338C_r15_e025_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.5019608, 0.2, 0.54901963, 1)
+roughness = 0.15
+emission_enabled = true
+emission = Color(0.5019608, 0.2, 0.54901963, 1)
+emission_energy_multiplier = 0.25
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p8dd6"]
+resource_name = "toon_A36CAC_r10_e035_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.6392157, 0.42352942, 0.6745098, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.6392157, 0.42352942, 0.6745098, 1)
+emission_energy_multiplier = 0.35
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u6xd7"]
+size = Vector3(0.7, 1.1, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_btp38"]
+size = Vector3(3, 1.2, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ku3f"]
+size = Vector3(0.8, 0.8, 2.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cauyi"]
+resource_name = "toon_0D0A17_r80_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.050980393, 0.039215688, 0.09019608, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_h6acn"]
+size = Vector2(0.5, 0.38)
+
+[sub_resource type="QuadMesh" id="QuadMesh_pgo6o"]
+size = Vector2(1.5, 0.86)
+
+[sub_resource type="QuadMesh" id="QuadMesh_282ri"]
+size = Vector2(1.2, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4m28"]
+resource_name = "toon_1F1A33_r80_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.12156863, 0.101960786, 0.2, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mncem"]
+resource_name = "toon_F24DA6_r80_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.9490196, 0.3019608, 0.6509804, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g5y1m"]
+resource_name = "toon_FFD933_r80_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(1, 0.8509804, 0.2, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8rbfv"]
+resource_name = "toon_4DE6FF_r80_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.3019608, 0.9019608, 1, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w30dq"]
+resource_name = "toon_F2F2E6_r80_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.9490196, 0.9490196, 0.9019608, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ul8bk"]
+resource_name = "toon_4DD9FF_r50_e400_o0@balada"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.3019608, 0.8509804, 1, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.3019608, 0.8509804, 1, 1)
+emission_energy_multiplier = 4.0
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rumd8"]
+resource_name = "toon_4DE6FF_r50_e400_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.3019608, 0.9019608, 1, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.3019608, 0.9019608, 1, 1)
+emission_energy_multiplier = 4.0
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqgxn"]
+resource_name = "toon_FF9959_r80_e000_o0"
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(1, 0.6, 0.34901962, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qrlko"]
+resource_name = "toon_5B2825_r50_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.35686275, 0.15686275, 0.14509805, 1)
+roughness = 0.5
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tlgwe"]
+size = Vector3(0.9, 1.5, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7pcsr"]
+resource_name = "toon_CE418D_r80_e000_o1"
+next_pass = SubResource("StandardMaterial3D_o0bmw")
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.80784315, 0.25490198, 0.5529412, 1)
+roughness = 0.8
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6
+
+[node name="Bar" type="Node3D" unique_id=1277999933]
+script = ExtResource("1_jmg4l")
+
+[node name="Ambiente_e_Marcadores" type="Node3D" parent="." unique_id=1056306999]
+
+[node name="Ambiente" type="WorldEnvironment" parent="Ambiente_e_Marcadores" unique_id=1386533567]
+environment = SubResource("Environment_y77dy")
+
+[node name="LuzPrincipal" type="DirectionalLight3D" parent="Ambiente_e_Marcadores" unique_id=1567659855]
+transform = Transform3D(-0.9396926, -0.30198592, 0.16056877, 0, 0.4694716, 0.88294756, -0.3420202, 0.8296993, -0.441159, 0, 0, 0)
+visible = false
+light_color = Color(1, 0.8, 0.6, 1)
+light_energy = 0.55
+
+[node name="Jogador" type="Marker3D" parent="Ambiente_e_Marcadores" unique_id=2048108934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -1.1)
+
+[node name="PortaDentro" type="Marker3D" parent="Ambiente_e_Marcadores" unique_id=1828768946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 5.3)
+
+[node name="PortaFora" type="Marker3D" parent="Ambiente_e_Marcadores" unique_id=1778096676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 8)
+
+[node name="Arquitetura" type="Node3D" parent="." unique_id=101987624]
+
+[node name="Sala" parent="Arquitetura" unique_id=894716257 instance=ExtResource("3_cgq5q")]
+
+[node name="Colisao" type="Node3D" parent="Arquitetura" unique_id=1150954391]
+
+[node name="Piso" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=920070721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3.3)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/Piso" unique_id=1690968958]
+shape = SubResource("BoxShape3D_t3qx1")
+
+[node name="ParedeFundo" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=1696361499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -2.6999998)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/ParedeFundo" unique_id=504459511]
+shape = SubResource("BoxShape3D_8gf8r")
+
+[node name="DivisoriaEsq" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=1536521502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 1.6, -1.125)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/DivisoriaEsq" unique_id=724423580]
+shape = SubResource("BoxShape3D_5a3cd")
+
+[node name="DivisoriaDir" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=1233918744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 1.6, -1.125)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/DivisoriaDir" unique_id=446753808]
+shape = SubResource("BoxShape3D_8vcnq")
+
+[node name="GuardaCorpoLado" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=727425137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 0.6, 1.8)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/GuardaCorpoLado" unique_id=694129147]
+shape = SubResource("BoxShape3D_2hrqj")
+
+[node name="GuardaCorpoLado2" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=1562739310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0.6, 1.8)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/GuardaCorpoLado2" unique_id=1166365501]
+shape = SubResource("BoxShape3D_8t21f")
+
+[node name="GuardaCorpoFrente" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=1767195215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0.6, 6.25)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/GuardaCorpoFrente" unique_id=101904944]
+shape = SubResource("BoxShape3D_vqp8a")
+
+[node name="GuardaCorpoFrente2" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=1832779405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0.6, 6.25)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/GuardaCorpoFrente2" unique_id=685682996]
+shape = SubResource("BoxShape3D_k3mb0")
+
+[node name="HallLado" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=1732940482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.5, 7.5499997)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/HallLado" unique_id=1779492073]
+shape = SubResource("BoxShape3D_y6qwe")
+
+[node name="HallLado2" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=1429903499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 1.5, 7.5499997)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/HallLado2" unique_id=1745729215]
+shape = SubResource("BoxShape3D_8lv7i")
+
+[node name="HallFundo" type="StaticBody3D" parent="Arquitetura/Colisao" unique_id=851061930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 9)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Arquitetura/Colisao/HallFundo" unique_id=1027667050]
+shape = SubResource("BoxShape3D_pyfaa")
+
+[node name="Terraco" type="Node3D" parent="Arquitetura" unique_id=1173935385]
+
+[node name="RooftopPergola" parent="Arquitetura/Terraco" unique_id=473328850 instance=ExtResource("4_aqyl8")]
+
+[node name="GuardaCorpo" type="Node3D" parent="Arquitetura/Terraco" unique_id=870575534]
+
+[node name="GlassRail" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1799695361 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, -6.05, 0, -2.05)
+
+[node name="GlassRail2" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1521081751 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, -6.05, 0, -0.95000005)
+
+[node name="GlassRail3" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1241587045 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, -6.05, 0, 0.14999986)
+
+[node name="GlassRail4" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=584730057 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, -6.05, 0, 1.2499998)
+
+[node name="GlassRail5" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=322653404 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, -6.05, 0, 2.35)
+
+[node name="GlassRail6" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1577174979 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, -6.05, 0, 3.4499993)
+
+[node name="GlassRail7" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1928517958 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, -6.05, 0, 4.5499997)
+
+[node name="GlassRail8" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=97347171 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, -6.05, 0, 5.649999)
+
+[node name="GlassRail9" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=641755812 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, 6.05, 0, -2.05)
+
+[node name="GlassRail10" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=646969459 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, 6.05, 0, -0.95000005)
+
+[node name="GlassRail11" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1796863815 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, 6.05, 0, 0.14999986)
+
+[node name="GlassRail12" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=343877390 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, 6.05, 0, 1.2499998)
+
+[node name="GlassRail13" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=495464624 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, 6.05, 0, 2.35)
+
+[node name="GlassRail14" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1383871125 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, 6.05, 0, 3.4499993)
+
+[node name="GlassRail15" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1221220093 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, 6.05, 0, 4.5499997)
+
+[node name="GlassRail16" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=88342306 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(-4.8082523e-08, 0, -1, 0, 1, 0, 1.0999999, 0, -4.371139e-08, 6.05, 0, 5.649999)
+
+[node name="GlassRail17" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=365344144 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(1.1214286, 0, 0, 0, 1, 0, 0, 0, 1, -5.489286, 0, 6.25)
+
+[node name="GlassRail18" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=248395867 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(1.1214286, 0, 0, 0, 1, 0, 0, 0, 1, -4.367857, 0, 6.25)
+
+[node name="GlassRail19" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=302933799 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(1.1214286, 0, 0, 0, 1, 0, 0, 0, 1, -3.2464285, 0, 6.25)
+
+[node name="GlassRail20" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1447496703 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(1.1214286, 0, 0, 0, 1, 0, 0, 0, 1, -2.125, 0, 6.25)
+
+[node name="GlassRail21" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=441647154 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(1.1214286, 0, 0, 0, 1, 0, 0, 0, 1, -1.0035715, 0, 6.25)
+
+[node name="GlassRail22" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=1248199502 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(1.1214286, 0, 0, 0, 1, 0, 0, 0, 1, 0.11785698, 0, 6.25)
+
+[node name="GlassRail23" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=390140476 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(1.1214286, 0, 0, 0, 1, 0, 0, 0, 1, 1.2392855, 0, 6.25)
+
+[node name="GlassRail24" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=982008989 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(0.9250002, 0, 0, 0, 1, 0, 0, 0, 1, 4.6625, 0, 6.25)
+
+[node name="GlassRail25" parent="Arquitetura/Terraco/GuardaCorpo" unique_id=327602774 instance=ExtResource("5_n0ndj")]
+transform = Transform3D(0.9250002, 0, 0, 0, 1, 0, 0, 0, 1, 5.5875, 0, 6.25)
+
+[node name="ElevatorHut" parent="Arquitetura/Terraco" unique_id=1145687988 instance=ExtResource("6_7bedu")]
+
+[node name="Texto" type="Label3D" parent="Arquitetura/Terraco" unique_id=311995911]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 3.42, 6.1299996)
+pixel_size = 0.0022
+double_sided = false
+modulate = Color(0.6, 1.5, 1.8, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "ELEVADOR"
+font = ExtResource("7_eubqs")
+font_size = 60
+outline_size = 8
+
+[node name="LuzElevador" type="OmniLight3D" parent="Arquitetura/Terraco" unique_id=573349033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.6, 7.5499997)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 0.8
+omni_range = 3.0
+
+[node name="LaFora" type="Node3D" parent="." unique_id=857683224]
+
+[node name="ChaoEVizinhos" parent="LaFora" unique_id=86145245 instance=ExtResource("8_cu3ja")]
+
+[node name="building_1" parent="LaFora/ChaoEVizinhos" index="0" unique_id=60781021]
+material_override = SubResource("ShaderMaterial_nuw8d")
+
+[node name="building_2" parent="LaFora/ChaoEVizinhos" index="1" unique_id=1983689066]
+material_override = SubResource("ShaderMaterial_0xarr")
+
+[node name="building_3" parent="LaFora/ChaoEVizinhos" index="2" unique_id=250781599]
+material_override = SubResource("ShaderMaterial_8d7ms")
+
+[node name="building_4" parent="LaFora/ChaoEVizinhos" index="3" unique_id=1869754215]
+material_override = SubResource("ShaderMaterial_1nsui")
+
+[node name="building_5" parent="LaFora/ChaoEVizinhos" index="4" unique_id=1736354074]
+material_override = SubResource("ShaderMaterial_d0ha8")
+
+[node name="Torres" type="Node3D" parent="LaFora" unique_id=1113696502]
+
+[node name="Torre" parent="LaFora/Torres" unique_id=334837175 instance=ExtResource("10_t620y")]
+transform = Transform3D(0.7852774, 0, -0.4048882, 0, 2.0565848, 0, 0.4048882, 0, 0.7852774, 3.620336, -45, 34.89921)
+
+[node name="facade" parent="LaFora/Torres/Torre" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_3gdlh")
+
+[node name="Torre2" parent="LaFora/Torres" unique_id=1932314447 instance=ExtResource("11_3j41e")]
+transform = Transform3D(-0.5674665, 0, 0.6266741, 0, 2.101758, 0, -0.6266741, 0, -0.5674665, 19.01605, -45, 37.542835)
+
+[node name="facade" parent="LaFora/Torres/Torre2" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_jt7fd")
+
+[node name="Torre3" parent="LaFora/Torres" unique_id=1654976852 instance=ExtResource("12_hyatd")]
+transform = Transform3D(0.8608845, 0, -0.2539924, 0, 1.2378874, 0, 0.2539924, 0, 0.8608845, 39.0142, -45, 17.266594)
+
+[node name="facade" parent="LaFora/Torres/Torre3" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_gu3wo")
+
+[node name="Torre4" parent="LaFora/Torres" unique_id=501135029 instance=ExtResource("10_t620y")]
+transform = Transform3D(0.7773737, 0, -0.09146316, 0, 1.8313394, 0, 0.09146316, 0, 0.7773737, 30.355564, -45, -9.313054)
+
+[node name="facade" parent="LaFora/Torres/Torre4" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_o1l4f")
+
+[node name="Torre5" parent="LaFora/Torres" unique_id=703481700 instance=ExtResource("11_3j41e")]
+transform = Transform3D(-1.0363016, 0, -0.50982505, 0, 1.2226994, 0, 0.50982505, 0, -1.0363016, 18.917255, -45, -26.295366)
+
+[node name="facade" parent="LaFora/Torres/Torre5" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_m1vbv")
+
+[node name="Torre6" parent="LaFora/Torres" unique_id=1914912522 instance=ExtResource("12_hyatd")]
+transform = Transform3D(-0.9918696, 0, -0.14166911, 0, 1.668432, 0, 0.14166911, 0, -0.9918696, -0.64759505, -45, -33.365105)
+
+[node name="facade" parent="LaFora/Torres/Torre6" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_6ni47")
+
+[node name="Torre7" parent="LaFora/Torres" unique_id=1917129715 instance=ExtResource("10_t620y")]
+transform = Transform3D(0.7960106, 0, 0.40274167, 0, 1.5334514, 0, -0.40274167, 0, 0.7960106, -27.027096, -45, -31.943483)
+
+[node name="facade" parent="LaFora/Torres/Torre7" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_ghab4")
+
+[node name="Torre8" parent="LaFora/Torres" unique_id=1158586743 instance=ExtResource("11_3j41e")]
+transform = Transform3D(0.68338776, 0, 0.5081701, 0, 1.9081165, 0, -0.5081701, 0, 0.68338776, -32.179684, -45, -6.48914)
+
+[node name="facade" parent="LaFora/Torres/Torre8" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_bkvyl")
+
+[node name="Torre9" parent="LaFora/Torres" unique_id=1893219423 instance=ExtResource("12_hyatd")]
+transform = Transform3D(-0.34497792, 0, 1.0481235, 0, 1.5119445, 0, -1.0481235, 0, -0.34497792, -32.017555, -45, 14.334002)
+
+[node name="facade" parent="LaFora/Torres/Torre9" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_v5mle")
+
+[node name="Torre10" parent="LaFora/Torres" unique_id=1011210940 instance=ExtResource("10_t620y")]
+transform = Transform3D(0.7478914, 0, -0.43874717, 0, 2.01595, 0, 0.43874717, 0, 0.7478914, -21.281668, -45, 33.793793)
+
+[node name="facade" parent="LaFora/Torres/Torre10" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_26ifi")
+
+[node name="Torre11" parent="LaFora/Torres" unique_id=548994001 instance=ExtResource("11_3j41e")]
+transform = Transform3D(0.9533446, 0, 0.44238922, 0, 2.2570713, 0, -0.44238922, 0, 0.9533446, 1.570375, -45, 59.6705)
+
+[node name="facade" parent="LaFora/Torres/Torre11" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_x1re6")
+
+[node name="Torre12" parent="LaFora/Torres" unique_id=706826176 instance=ExtResource("12_hyatd")]
+transform = Transform3D(0.54329365, 0, 0.517973, 0, 2.1208398, 0, -0.517973, 0, 0.54329365, 23.827682, -45, 54.14341)
+
+[node name="facade" parent="LaFora/Torres/Torre12" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_5mvrq")
+
+[node name="Torre13" parent="LaFora/Torres" unique_id=311205539 instance=ExtResource("10_t620y")]
+transform = Transform3D(0.9806592, 0, 0.13790588, 0, 1.2426075, 0, -0.13790588, 0, 0.9806592, 47.937504, -45, 37.883106)
+
+[node name="facade" parent="LaFora/Torres/Torre13" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_ybobv")
+
+[node name="Torre14" parent="LaFora/Torres" unique_id=471524980 instance=ExtResource("11_3j41e")]
+transform = Transform3D(0.099309534, 0, -1.2236671, 0, 1.3117725, 0, 1.2236671, 0, 0.099309534, 59.82597, -45, 11.932556)
+
+[node name="facade" parent="LaFora/Torres/Torre14" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_3kfu1")
+
+[node name="Torre15" parent="LaFora/Torres" unique_id=63215993 instance=ExtResource("12_hyatd")]
+transform = Transform3D(0.5150307, 0, -0.67447066, 0, 1.6197865, 0, 0.67447066, 0, 0.5150307, 61.119106, -45, -13.204981)
+
+[node name="facade" parent="LaFora/Torres/Torre15" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_mwiu3")
+
+[node name="Torre16" parent="LaFora/Torres" unique_id=1234510585 instance=ExtResource("10_t620y")]
+transform = Transform3D(0.49436852, 0, 0.6087171, 0, 1.5559443, 0, -0.6087171, 0, 0.49436852, 45.419773, -45, -43.05269)
+
+[node name="facade" parent="LaFora/Torres/Torre16" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_36gek")
+
+[node name="Torre17" parent="LaFora/Torres" unique_id=828936143 instance=ExtResource("11_3j41e")]
+transform = Transform3D(-0.75323665, 0, 0.2502644, 0, 1.7182896, 0, -0.2502644, 0, -0.75323665, 24.219727, -45, -52.540684)
+
+[node name="facade" parent="LaFora/Torres/Torre17" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_0ycy0")
+
+[node name="Torre18" parent="LaFora/Torres" unique_id=950215373 instance=ExtResource("12_hyatd")]
+transform = Transform3D(0.6746125, 0, 0.8798741, 0, 1.4863994, 0, -0.8798741, 0, 0.6746125, -5.7889085, -45, -58.99897)
+
+[node name="facade" parent="LaFora/Torres/Torre18" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_04u8m")
+
+[node name="Torre19" parent="LaFora/Torres" unique_id=1166872147 instance=ExtResource("10_t620y")]
+transform = Transform3D(0.8335895, 0, 0.42357028, 0, 1.6333791, 0, -0.42357028, 0, 0.8335895, -22.494015, -45, -50.08339)
+
+[node name="facade" parent="LaFora/Torres/Torre19" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_xh272")
+
+[node name="Torre20" parent="LaFora/Torres" unique_id=1942692358 instance=ExtResource("11_3j41e")]
+transform = Transform3D(0.07113878, 0, -1.0715585, 0, 1.6950479, 0, 1.0715585, 0, 0.07113878, -50.733585, -45, -39.227776)
+
+[node name="facade" parent="LaFora/Torres/Torre20" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_exyln")
+
+[node name="Torre21" parent="LaFora/Torres" unique_id=2110096655 instance=ExtResource("12_hyatd")]
+transform = Transform3D(1.135803, 0, 0.32176295, 0, 1.981278, 0, -0.32176295, 0, 1.135803, -63.87774, -45, -15.862735)
+
+[node name="facade" parent="LaFora/Torres/Torre21" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_qqifi")
+
+[node name="Torre22" parent="LaFora/Torres" unique_id=1868961482 instance=ExtResource("10_t620y")]
+transform = Transform3D(-0.5685358, 0, 0.88683593, 0, 1.2420628, 0, -0.88683593, 0, -0.5685358, -65.493805, -45, 16.503721)
+
+[node name="facade" parent="LaFora/Torres/Torre22" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_a5ikg")
+
+[node name="Torre23" parent="LaFora/Torres" unique_id=1163696956 instance=ExtResource("11_3j41e")]
+transform = Transform3D(-0.1286556, 0, 0.990596, 0, 1.4703526, 0, -0.990596, 0, -0.1286556, -51.564983, -45, 38.02938)
+
+[node name="facade" parent="LaFora/Torres/Torre23" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_1mihw")
+
+[node name="Torre24" parent="LaFora/Torres" unique_id=171402773 instance=ExtResource("12_hyatd")]
+transform = Transform3D(0.7289017, 0, -0.7885179, 0, 1.4151804, 0, 0.7885179, 0, 0.7289017, -30.738302, -45, 55.201103)
+
+[node name="facade" parent="LaFora/Torres/Torre24" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_7qbyx")
+
+[node name="Torre25" parent="LaFora/Torres" unique_id=1912010043 instance=ExtResource("10_t620y")]
+transform = Transform3D(-0.7587245, 0, 0.038585097, 0, 1.6633896, 0, -0.038585097, 0, -0.7587245, -5.3860035, -45, 101.45358)
+
+[node name="facade" parent="LaFora/Torres/Torre25" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_8aoio")
+
+[node name="Torre26" parent="LaFora/Torres" unique_id=1698611254 instance=ExtResource("11_3j41e")]
+transform = Transform3D(-0.55789334, 0, 0.60199744, 0, 2.0567155, 0, -0.60199744, 0, -0.55789334, 31.309572, -45, 87.43214)
+
+[node name="facade" parent="LaFora/Torres/Torre26" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_ime76")
+
+[node name="Torre27" parent="LaFora/Torres" unique_id=1102955064 instance=ExtResource("12_hyatd")]
+transform = Transform3D(0.7905004, 0, -0.7419643, 0, 1.241838, 0, 0.7419643, 0, 0.7905004, 67.58941, -45, 63.41747)
+
+[node name="facade" parent="LaFora/Torres/Torre27" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_u7cde")
+
+[node name="Torre28" parent="LaFora/Torres" unique_id=556645229 instance=ExtResource("10_t620y")]
+transform = Transform3D(-0.6028335, 0, 0.8063843, 0, 2.2740226, 0, -0.8063843, 0, -0.6028335, 93.02882, -45, 36.822506)
+
+[node name="facade" parent="LaFora/Torres/Torre28" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_ghckv")
+
+[node name="Torre29" parent="LaFora/Torres" unique_id=723832612 instance=ExtResource("11_3j41e")]
+transform = Transform3D(-0.8880196, 0, 0.4818609, 0, 1.9988804, 0, -0.4818609, 0, -0.8880196, 100.742966, -45, -4.3662868)
+
+[node name="facade" parent="LaFora/Torres/Torre29" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_g0f4u")
+
+[node name="Torre30" parent="LaFora/Torres" unique_id=70152295 instance=ExtResource("12_hyatd")]
+transform = Transform3D(-0.89828223, 0, -0.19298321, 0, 1.3262345, 0, 0.19298321, 0, -0.89828223, 87.47498, -45, -42.833344)
+
+[node name="facade" parent="LaFora/Torres/Torre30" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_qlsvf")
+
+[node name="Torre31" parent="LaFora/Torres" unique_id=1805471589 instance=ExtResource("10_t620y")]
+transform = Transform3D(-0.65035534, 0, 0.73888177, 0, 1.4613428, 0, -0.73888177, 0, -0.65035534, 67.144424, -45, -58.031948)
+
+[node name="facade" parent="LaFora/Torres/Torre31" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_vc6my")
+
+[node name="Torre32" parent="LaFora/Torres" unique_id=954475261 instance=ExtResource("11_3j41e")]
+transform = Transform3D(-0.5567555, 0, -0.93768185, 0, 2.1043184, 0, 0.93768185, 0, -0.5567555, 38.256634, -45, -83.10448)
+
+[node name="facade" parent="LaFora/Torres/Torre32" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_0dd32")
+
+[node name="Torre33" parent="LaFora/Torres" unique_id=1220608752 instance=ExtResource("12_hyatd")]
+transform = Transform3D(-0.2789339, 0, 0.7453098, 0, 1.6379575, 0, -0.7453098, 0, -0.2789339, -10.919614, -45, -96.57626)
+
+[node name="facade" parent="LaFora/Torres/Torre33" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_5w32o")
+
+[node name="Torre34" parent="LaFora/Torres" unique_id=58672645 instance=ExtResource("10_t620y")]
+transform = Transform3D(0.9587078, 0, -0.39716655, 0, 1.6654875, 0, 0.39716655, 0, 0.9587078, -27.122139, -45, -92.737366)
+
+[node name="facade" parent="LaFora/Torres/Torre34" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_guauk")
+
+[node name="Torre35" parent="LaFora/Torres" unique_id=488214075 instance=ExtResource("11_3j41e")]
+transform = Transform3D(-0.62005186, 0, 0.75374174, 0, 1.6340986, 0, -0.75374174, 0, -0.62005186, -66.60576, -45, -67.148964)
+
+[node name="facade" parent="LaFora/Torres/Torre35" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_ha5s3")
+
+[node name="Torre36" parent="LaFora/Torres" unique_id=1658457928 instance=ExtResource("12_hyatd")]
+transform = Transform3D(-0.80055845, 0, 0.31500438, 0, 1.6070491, 0, -0.31500438, 0, -0.80055845, -86.11415, -45, -25.907856)
+
+[node name="facade" parent="LaFora/Torres/Torre36" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_qhhxt")
+
+[node name="Torre37" parent="LaFora/Torres" unique_id=732549613 instance=ExtResource("10_t620y")]
+transform = Transform3D(1.0014703, 0, 0.7282958, 0, 1.6533326, 0, -0.7282958, 0, 1.0014703, -90.61404, -45, 3.154157)
+
+[node name="facade" parent="LaFora/Torres/Torre37" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_4urup")
+
+[node name="Torre38" parent="LaFora/Torres" unique_id=1875396636 instance=ExtResource("11_3j41e")]
+transform = Transform3D(1.1949635, 0, 0.064854845, 0, 2.2085013, 0, -0.064854845, 0, 1.1949635, -84.59836, -45, 34.44486)
+
+[node name="facade" parent="LaFora/Torres/Torre38" index="2" unique_id=1898928020]
+material_override = SubResource("ShaderMaterial_owssg")
+
+[node name="Torre39" parent="LaFora/Torres" unique_id=1226445151 instance=ExtResource("12_hyatd")]
+transform = Transform3D(0.9039596, 0, -0.4442272, 0, 1.5418797, 0, 0.4442272, 0, 0.9039596, -62.96446, -45, 68.70037)
+
+[node name="facade" parent="LaFora/Torres/Torre39" index="2" unique_id=278954029]
+material_override = SubResource("ShaderMaterial_uopj7")
+
+[node name="Torre40" parent="LaFora/Torres" unique_id=1360056607 instance=ExtResource("10_t620y")]
+transform = Transform3D(1.0691305, 0, 0.29053235, 0, 1.682823, 0, -0.29053235, 0, 1.0691305, -44.11254, -45, 87.07685)
+
+[node name="facade" parent="LaFora/Torres/Torre40" index="2" unique_id=1814562497]
+material_override = SubResource("ShaderMaterial_duw7v")
+
+[node name="Telhados" type="Node3D" parent="LaFora" unique_id=1938701137]
+
+[node name="WaterTank" parent="LaFora/Telhados" unique_id=1299483422 instance=ExtResource("13_rvj03")]
+transform = Transform3D(0.96178895, 0, 0.273792, 0, 1, 0, -0.273792, 0, 0.96178895, -18.5, -6, 4.4)
+
+[node name="AcUnit" parent="LaFora/Telhados" unique_id=1461358021 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, -6, -1.2)
+
+[node name="AcUnit2" parent="LaFora/Telhados" unique_id=6527534 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4, -6, -1.2)
+
+[node name="AcUnit3" parent="LaFora/Telhados" unique_id=194477829 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, -6, -1.2)
+
+[node name="WaterTank2" parent="LaFora/Telhados" unique_id=462378601 instance=ExtResource("13_rvj03")]
+transform = Transform3D(0.72373635, 0, 0.6900766, 0, 1, 0, -0.6900766, 0, 0.72373635, 12.25, -9, 6.7)
+
+[node name="AcUnit4" parent="LaFora/Telhados" unique_id=560556114 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -9, 0.4000001)
+
+[node name="AcUnit5" parent="LaFora/Telhados" unique_id=1280760736 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7, -9, 0.4000001)
+
+[node name="AcUnit6" parent="LaFora/Telhados" unique_id=1278456779 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.9, -9, 0.4000001)
+
+[node name="WaterTank3" parent="LaFora/Telhados" unique_id=1174394407 instance=ExtResource("13_rvj03")]
+transform = Transform3D(0.9581072, 0, 0.28640988, 0, 1, 0, -0.28640988, 0, 0.9581072, -6.5, -12, 22.1)
+
+[node name="AcUnit7" parent="LaFora/Telhados" unique_id=1031956992 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -12, 17.2)
+
+[node name="AcUnit8" parent="LaFora/Telhados" unique_id=1819803021 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -12, 17.2)
+
+[node name="AcUnit9" parent="LaFora/Telhados" unique_id=260592373 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -12, 17.2)
+
+[node name="WaterTank4" parent="LaFora/Telhados" unique_id=1692133023 instance=ExtResource("13_rvj03")]
+transform = Transform3D(0.3702891, 0, 0.9289166, 0, 1, 0, -0.9289166, 0, 0.3702891, -17.5, -4, -10.2)
+
+[node name="AcUnit10" parent="LaFora/Telhados" unique_id=126528221 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, -4, -14.4)
+
+[node name="AcUnit11" parent="LaFora/Telhados" unique_id=2135036956 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.4, -4, -14.4)
+
+[node name="AcUnit12" parent="LaFora/Telhados" unique_id=234679851 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, -4, -14.4)
+
+[node name="WaterTank5" parent="LaFora/Telhados" unique_id=1323105682 instance=ExtResource("13_rvj03")]
+transform = Transform3D(0.72477406, 0, 0.6889866, 0, 1, 0, -0.6889866, 0, 0.72477406, 11.5, -7, -9.2)
+
+[node name="AcUnit13" parent="LaFora/Telhados" unique_id=513421944 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, -7, -13.4)
+
+[node name="AcUnit14" parent="LaFora/Telhados" unique_id=292111320 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, -7, -13.4)
+
+[node name="AcUnit15" parent="LaFora/Telhados" unique_id=1420267489 instance=ExtResource("14_r4ya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, -7, -13.4)
+
+[node name="Balcao" type="Node3D" parent="." unique_id=267534681]
+
+[node name="ColisaoBalcao" type="StaticBody3D" parent="Balcao" unique_id=985596508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Balcao/ColisaoBalcao" unique_id=125523091]
+shape = SubResource("BoxShape3D_luc4w")
+
+[node name="CounterCabinet" parent="Balcao" unique_id=1370301684 instance=ExtResource("15_hgakv")]
+
+[node name="body" parent="Balcao/CounterCabinet" index="0" unique_id=1331277767]
+material_override = SubResource("StandardMaterial3D_sir5x")
+
+[node name="door" parent="Balcao/CounterCabinet" index="1" unique_id=344502465]
+material_override = SubResource("StandardMaterial3D_f8alx")
+
+[node name="RooftopCounter" parent="Balcao" unique_id=1611312529 instance=ExtResource("16_6b32u")]
+
+[node name="PrepStation0" parent="Balcao" unique_id=452156300 instance=ExtResource("17_118fj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.09, -0.17)
+
+[node name="PrepStation1" parent="Balcao" unique_id=1933225829 instance=ExtResource("17_118fj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09, -0.17)
+
+[node name="PrepStation2" parent="Balcao" unique_id=737406346 instance=ExtResource("17_118fj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.09, -0.17)
+
+[node name="Estufa" type="Node3D" parent="Balcao" unique_id=1383536295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 1.09, 0.05)
+
+[node name="SnackCase" parent="Balcao/Estufa" unique_id=1518290513 instance=ExtResource("18_lq8mm")]
+
+[node name="Snack_coxinha" parent="Balcao/Estufa" unique_id=262579335 instance=ExtResource("19_vtxtv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.04, 0)
+
+[node name="Snack_pastel" parent="Balcao/Estufa" unique_id=417185584 instance=ExtResource("20_vxcs6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.04, 0)
+
+[node name="Texto" type="Label3D" parent="Balcao/Estufa" unique_id=598360596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.28)
+pixel_size = 0.0016
+double_sided = false
+modulate = Color(0.86, 0.2, 0.2, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "SALGADOS"
+font = ExtResource("7_eubqs")
+font_size = 30
+outline_size = 6
+
+[node name="Bancada" type="Node3D" parent="." unique_id=912356954]
+
+[node name="ColisaoBancada" type="StaticBody3D" parent="Bancada" unique_id=748692419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.475, -2.27)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Bancada/ColisaoBancada" unique_id=2082590518]
+shape = SubResource("BoxShape3D_1m66e")
+
+[node name="BackCounter" parent="Bancada" unique_id=1826673971 instance=ExtResource("21_5d2pf")]
+
+[node name="body" parent="Bancada/BackCounter" index="0" unique_id=822453051]
+material_override = SubResource("StandardMaterial3D_sir5x")
+
+[node name="door" parent="Bancada/BackCounter" index="1" unique_id=764480389]
+material_override = SubResource("StandardMaterial3D_f8alx")
+
+[node name="Shelves" parent="Bancada" unique_id=1070067311 instance=ExtResource("22_t8gif")]
+
+[node name="board" parent="Bancada/Shelves" index="0" unique_id=1832110604]
+material_override = SubResource("StandardMaterial3D_y2jir")
+
+[node name="bracket" parent="Bancada/Shelves" index="1" unique_id=412775161]
+material_override = SubResource("StandardMaterial3D_5vt06")
+
+[node name="Sink" parent="Bancada" unique_id=11255661 instance=ExtResource("23_tga5w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.35, 1, -2.22)
+
+[node name="GlassStack" parent="Bancada" unique_id=2091849303 instance=ExtResource("24_el5w7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 1, -2.15)
+
+[node name="GlassStack2" parent="Bancada" unique_id=1839866700 instance=ExtResource("24_el5w7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 1, -2.15)
+
+[node name="Slot_counter_0" parent="Bancada" unique_id=2007387742 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1, -2.17)
+id = &"counter_0"
+area_name = "bancada"
+
+[node name="Dispenser_caipirinha" parent="Bancada/Slot_counter_0" unique_id=1485888825 instance=ExtResource("26_4hkr8")]
+
+[node name="Slot_counter_1" parent="Bancada" unique_id=270598612 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 1, -2.17)
+id = &"counter_1"
+area_name = "bancada"
+
+[node name="Dispenser_batida" parent="Bancada/Slot_counter_1" unique_id=1563685868 instance=ExtResource("27_m5crl")]
+
+[node name="Slot_counter_2" parent="Bancada" unique_id=390004964 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 1, -2.17)
+id = &"counter_2"
+area_name = "bancada"
+
+[node name="Dispenser_quentao" parent="Bancada/Slot_counter_2" unique_id=1913635530 instance=ExtResource("28_whel4")]
+
+[node name="Slot_counter_3" parent="Bancada" unique_id=538692981 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51, 1, -2.17)
+id = &"counter_3"
+area_name = "bancada"
+
+[node name="Dispenser_gin" parent="Bancada/Slot_counter_3" unique_id=1614213016 instance=ExtResource("29_vobj7")]
+
+[node name="Slot_counter_4" parent="Bancada" unique_id=1233110858 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93, 1, -2.17)
+id = &"counter_4"
+area_name = "bancada"
+
+[node name="Slot_counter_5" parent="Bancada" unique_id=2138852040 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1, -2.17)
+id = &"counter_5"
+area_name = "bancada"
+
+[node name="Mixer" parent="Bancada" unique_id=604571759 instance=ExtResource("30_wismr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 1, -2.32)
+
+[node name="LimeBoard" parent="Bancada" unique_id=523842198 instance=ExtResource("31_1wib2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1, -2.22)
+
+[node name="CashRegister" parent="Bancada" unique_id=197554635 instance=ExtResource("32_7epva")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.42, 1, -2.32)
+
+[node name="Slot_shelf_0" parent="Bancada" unique_id=1846028340 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.44, -2.45)
+id = &"shelf_0"
+area_name = "prateleira"
+
+[node name="Dispenser_pinga" parent="Bancada/Slot_shelf_0" unique_id=373864624 instance=ExtResource("33_rtgjq")]
+
+[node name="Slot_shelf_1" parent="Bancada" unique_id=1581216281 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.44, -2.45)
+id = &"shelf_1"
+area_name = "prateleira"
+
+[node name="Dispenser_vinho" parent="Bancada/Slot_shelf_1" unique_id=665361045 instance=ExtResource("34_ww38l")]
+
+[node name="Slot_shelf_2" parent="Bancada" unique_id=193703338 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.44, -2.45)
+id = &"shelf_2"
+area_name = "prateleira"
+
+[node name="Dispenser_whisky" parent="Bancada/Slot_shelf_2" unique_id=1791631427 instance=ExtResource("35_6k1x1")]
+
+[node name="Slot_shelf_3" parent="Bancada" unique_id=1112196983 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.44, -2.45)
+id = &"shelf_3"
+area_name = "prateleira"
+
+[node name="Dispenser_tequila" parent="Bancada/Slot_shelf_3" unique_id=1862902340 instance=ExtResource("36_1fso8")]
+
+[node name="Slot_shelf_4" parent="Bancada" unique_id=1169512432 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, -2.45)
+id = &"shelf_4"
+area_name = "prateleira"
+
+[node name="Dispenser_jurubeba" parent="Bancada/Slot_shelf_4" unique_id=710704665 instance=ExtResource("37_bauet")]
+
+[node name="Slot_shelf_5" parent="Bancada" unique_id=606419782 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.44, -2.45)
+id = &"shelf_5"
+area_name = "prateleira"
+
+[node name="Slot_shelf_6" parent="Bancada" unique_id=1132406418 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 1.44, -2.45)
+id = &"shelf_6"
+area_name = "prateleira"
+
+[node name="Slot_shelf_7" parent="Bancada" unique_id=940573239 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 1.44, -2.45)
+id = &"shelf_7"
+area_name = "prateleira"
+
+[node name="DecoBottles" parent="Bancada" unique_id=1081631158 instance=ExtResource("38_um3dn")]
+
+[node name="Radio" parent="Bancada" unique_id=1516320677 instance=ExtResource("39_6e8n1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.91, -2.45)
+
+[node name="Trophy" parent="Bancada" unique_id=272412032 instance=ExtResource("40_ewtg6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.91, -2.45)
+
+[node name="Geladeira" type="Node3D" parent="." unique_id=748608403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0, -2.25)
+
+[node name="ColisaoFundo" type="StaticBody3D" parent="Geladeira" unique_id=1911642322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.225)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Geladeira/ColisaoFundo" unique_id=680751522]
+shape = SubResource("BoxShape3D_6o7r7")
+
+[node name="ColisaoPorta" type="StaticBody3D" parent="Geladeira" unique_id=264458285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.4)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Geladeira/ColisaoPorta" unique_id=1772966312]
+shape = SubResource("BoxShape3D_dx8bp")
+
+[node name="Cervejeira" parent="Geladeira" unique_id=1708240294 instance=ExtResource("41_f35nj")]
+
+[node name="body" parent="Geladeira/Cervejeira" index="0" unique_id=851560674]
+material_override = SubResource("StandardMaterial3D_6x7k2")
+
+[node name="header" parent="Geladeira/Cervejeira" index="4" unique_id=1853751752]
+material_override = SubResource("StandardMaterial3D_dqwo1")
+
+[node name="vent" parent="Geladeira/Cervejeira" index="8" unique_id=935488084]
+material_override = SubResource("StandardMaterial3D_re5kh")
+
+[node name="Placa" type="Label3D" parent="Geladeira" unique_id=1745121776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.16, 0.345)
+pixel_size = 0.0022
+double_sided = false
+modulate = Color(1, 0.98, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "GELADA"
+font = ExtResource("7_eubqs")
+font_size = 70
+outline_size = 10
+
+[node name="LuzInterna" type="OmniLight3D" parent="Geladeira" unique_id=844951106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.1)
+light_color = Color(0.75, 0.9, 1, 1)
+light_energy = 0.8
+omni_range = 1.4
+
+[node name="Slot_fridge_0" parent="Geladeira" unique_id=689994119 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 1.03, 0.12)
+id = &"fridge_0"
+area_name = "geladeira"
+
+[node name="Dispenser_cerveja" parent="Geladeira/Slot_fridge_0" unique_id=1975840792 instance=ExtResource("42_b6yai")]
+
+[node name="Slot_fridge_1" parent="Geladeira" unique_id=1906127026 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 0.12)
+id = &"fridge_1"
+area_name = "geladeira"
+
+[node name="Dispenser_refrigerante" parent="Geladeira/Slot_fridge_1" unique_id=909589068 instance=ExtResource("43_c32o3")]
+
+[node name="Slot_fridge_2" parent="Geladeira" unique_id=1138235062 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 1.03, 0.12)
+id = &"fridge_2"
+area_name = "geladeira"
+
+[node name="Dispenser_agua" parent="Geladeira/Slot_fridge_2" unique_id=372737498 instance=ExtResource("44_3cefa")]
+
+[node name="Slot_fridge_3" parent="Geladeira" unique_id=343080164 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 1.45, 0.12)
+id = &"fridge_3"
+area_name = "geladeira"
+
+[node name="Slot_fridge_4" parent="Geladeira" unique_id=2034543500 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.12)
+id = &"fridge_4"
+area_name = "geladeira"
+
+[node name="Slot_fridge_5" parent="Geladeira" unique_id=8316000 instance=ExtResource("25_ybocn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 1.45, 0.12)
+id = &"fridge_5"
+area_name = "geladeira"
+
+[node name="Estoque" type="Node3D" parent="Geladeira" unique_id=143805285]
+
+[node name="Cerveja" parent="Geladeira/Estoque" unique_id=2022964104 instance=ExtResource("45_6rlqg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 0.61, -0.05)
+
+[node name="Cerveja2" parent="Geladeira/Estoque" unique_id=147622179 instance=ExtResource("45_6rlqg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0.61, -0.1)
+
+[node name="Refrigerante" parent="Geladeira/Estoque" unique_id=1598275639 instance=ExtResource("46_k184c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.61, -0.05)
+
+[node name="Refrigerante2" parent="Geladeira/Estoque" unique_id=155523150 instance=ExtResource("46_k184c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.61, -0.1)
+
+[node name="Agua" parent="Geladeira/Estoque" unique_id=1184338303 instance=ExtResource("47_hoxv8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.61, -0.05)
+
+[node name="Agua2" parent="Geladeira/Estoque" unique_id=1283006051 instance=ExtResource("47_hoxv8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, 0.61, -0.1)
+
+[node name="Cardapio" type="Node3D" parent="." unique_id=1463180868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 2.55, -2.56)
+
+[node name="Lousa" parent="Cardapio" unique_id=1389616659 instance=ExtResource("48_psmxd")]
+
+[node name="frame" parent="Cardapio/Lousa" index="1" unique_id=680345777]
+material_override = SubResource("StandardMaterial3D_sir5x")
+
+[node name="Titulo" type="Label3D" parent="Cardapio" unique_id=1221271419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.035)
+pixel_size = 0.0018
+double_sided = false
+modulate = Color(1, 0.76, 0.18, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "CARDÁPIO"
+font = ExtResource("7_eubqs")
+font_size = 64
+outline_size = 0
+
+[node name="Item_cerveja" type="Label3D" parent="Cardapio" unique_id=1920803578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3399999, 0.15, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "C  Cerveja  R$18"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_pinga" type="Label3D" parent="Cardapio" unique_id=799782352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58000004, 0.15, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "P  Pinga  R$13"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_vinho" type="Label3D" parent="Cardapio" unique_id=1078557850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.15, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "V  Vinho  R$26"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_caipirinha" type="Label3D" parent="Cardapio" unique_id=60342690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 0.15, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "K  Caipirinha  R$31"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_batida" type="Label3D" parent="Cardapio" unique_id=1789833720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3399999, 0, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "B  Batida  R$26"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_refrigerante" type="Label3D" parent="Cardapio" unique_id=718487478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58000004, 0, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "R  Refrigerante  R$11"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_quentao" type="Label3D" parent="Cardapio" unique_id=2143448934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "Q  Quentão  R$22"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_whisky" type="Label3D" parent="Cardapio" unique_id=217847919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 0, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "W  Whisky  R$40"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_tequila" type="Label3D" parent="Cardapio" unique_id=1831731913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3399999, -0.15, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "T  Tequila  R$31"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_gin" type="Label3D" parent="Cardapio" unique_id=1469452069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58000004, -0.15, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "G  Gin Tônica  R$35"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_jurubeba" type="Label3D" parent="Cardapio" unique_id=949985036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, -0.15, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "J  Jurubeba  R$15"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_agua" type="Label3D" parent="Cardapio" unique_id=996574694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, -0.15, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "A  Água  R$7"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_coxinha" type="Label3D" parent="Cardapio" unique_id=1559225339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3399999, -0.3, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(1, 0.8, 0.5, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "X  Coxinha  R$15"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Item_pastel" type="Label3D" parent="Cardapio" unique_id=1485728867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58000004, -0.3, 0.035)
+pixel_size = 0.0013
+double_sided = false
+modulate = Color(1, 0.8, 0.5, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "L  Pastel  R$13"
+font = ExtResource("7_eubqs")
+font_size = 34
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Salao" type="Node3D" parent="." unique_id=1763413621]
+
+[node name="MesaAlta" type="Node3D" parent="Salao" unique_id=773184472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0, 1.9)
+
+[node name="BistroTable" parent="Salao/MesaAlta" unique_id=1486140744 instance=ExtResource("49_20xax")]
+
+[node name="Copo" parent="Salao/MesaAlta" unique_id=469419950 instance=ExtResource("50_tudqb")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1.08, 0.05)
+
+[node name="liquid" parent="Salao/MesaAlta/Copo" index="1" unique_id=1216881465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_5e3ac")
+
+[node name="surface" parent="Salao/MesaAlta/Copo" index="2" unique_id=1755587470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_8pgj3")
+
+[node name="Guarnicao" parent="Salao/MesaAlta" unique_id=1147249119 instance=ExtResource("51_sn4fk")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1.08, 0.05)
+
+[node name="Copo2" parent="Salao/MesaAlta" unique_id=1879942968 instance=ExtResource("50_tudqb")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.12, 1.08, -0.07)
+
+[node name="liquid" parent="Salao/MesaAlta/Copo2" index="1" unique_id=1216881465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_r33t0")
+
+[node name="surface" parent="Salao/MesaAlta/Copo2" index="2" unique_id=1755587470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_2ui6f")
+
+[node name="Colisao" type="StaticBody3D" parent="Salao/MesaAlta" unique_id=1363791055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/MesaAlta/Colisao" unique_id=495610191]
+shape = SubResource("BoxShape3D_j457l")
+
+[node name="MesaAlta2" type="Node3D" parent="Salao" unique_id=2043722322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, 4.7)
+
+[node name="BistroTable" parent="Salao/MesaAlta2" unique_id=635232520 instance=ExtResource("49_20xax")]
+
+[node name="Copo" parent="Salao/MesaAlta2" unique_id=1761621979 instance=ExtResource("50_tudqb")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1.08, 0.05)
+
+[node name="liquid" parent="Salao/MesaAlta2/Copo" index="1" unique_id=1216881465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_bjxu3")
+
+[node name="surface" parent="Salao/MesaAlta2/Copo" index="2" unique_id=1755587470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_cbipc")
+
+[node name="Guarnicao" parent="Salao/MesaAlta2" unique_id=1520239654 instance=ExtResource("52_jdk00")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1.08, 0.05)
+
+[node name="Copo2" parent="Salao/MesaAlta2" unique_id=1417462501 instance=ExtResource("50_tudqb")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.12, 1.08, -0.07)
+
+[node name="liquid" parent="Salao/MesaAlta2/Copo2" index="1" unique_id=1216881465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_sxr7w")
+
+[node name="surface" parent="Salao/MesaAlta2/Copo2" index="2" unique_id=1755587470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_l58da")
+
+[node name="Guarnicao2" parent="Salao/MesaAlta2" unique_id=8336583 instance=ExtResource("53_23462")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.12, 1.08, -0.07)
+
+[node name="Colisao" type="StaticBody3D" parent="Salao/MesaAlta2" unique_id=1833374079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/MesaAlta2/Colisao" unique_id=2027267787]
+shape = SubResource("BoxShape3D_enw73")
+
+[node name="MesaAlta3" type="Node3D" parent="Salao" unique_id=249637007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 2.5)
+
+[node name="BistroTable" parent="Salao/MesaAlta3" unique_id=753543129 instance=ExtResource("49_20xax")]
+
+[node name="Copo" parent="Salao/MesaAlta3" unique_id=658364924 instance=ExtResource("50_tudqb")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1.08, 0.05)
+
+[node name="liquid" parent="Salao/MesaAlta3/Copo" index="1" unique_id=1216881465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_0uryc")
+
+[node name="surface" parent="Salao/MesaAlta3/Copo" index="2" unique_id=1755587470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_xgpqs")
+
+[node name="Guarnicao" parent="Salao/MesaAlta3" unique_id=1855846343 instance=ExtResource("54_7350u")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1.08, 0.05)
+
+[node name="Copo2" parent="Salao/MesaAlta3" unique_id=867775010 instance=ExtResource("50_tudqb")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.12, 1.08, -0.07)
+
+[node name="liquid" parent="Salao/MesaAlta3/Copo2" index="1" unique_id=1216881465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_oj6g4")
+
+[node name="surface" parent="Salao/MesaAlta3/Copo2" index="2" unique_id=1755587470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_ub2u1")
+
+[node name="Guarnicao2" parent="Salao/MesaAlta3" unique_id=874581974 instance=ExtResource("55_jlfkp")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.12, 1.08, -0.07)
+
+[node name="Colisao" type="StaticBody3D" parent="Salao/MesaAlta3" unique_id=817222116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/MesaAlta3/Colisao" unique_id=1738483348]
+shape = SubResource("BoxShape3D_j8l1f")
+
+[node name="MesaAlta4" type="Node3D" parent="Salao" unique_id=235298877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 4.6)
+
+[node name="BistroTable" parent="Salao/MesaAlta4" unique_id=203983062 instance=ExtResource("49_20xax")]
+
+[node name="Copo" parent="Salao/MesaAlta4" unique_id=1555052653 instance=ExtResource("50_tudqb")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1.08, 0.05)
+
+[node name="liquid" parent="Salao/MesaAlta4/Copo" index="1" unique_id=1216881465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_rm8gf")
+
+[node name="surface" parent="Salao/MesaAlta4/Copo" index="2" unique_id=1755587470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_v5uph")
+
+[node name="Guarnicao" parent="Salao/MesaAlta4" unique_id=944917453 instance=ExtResource("56_k4aks")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1.08, 0.05)
+
+[node name="Copo2" parent="Salao/MesaAlta4" unique_id=1561804049 instance=ExtResource("50_tudqb")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.12, 1.08, -0.07)
+
+[node name="liquid" parent="Salao/MesaAlta4/Copo2" index="1" unique_id=1216881465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_3nm3a")
+
+[node name="surface" parent="Salao/MesaAlta4/Copo2" index="2" unique_id=1755587470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_p8dd6")
+
+[node name="Colisao" type="StaticBody3D" parent="Salao/MesaAlta4" unique_id=2038688850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/MesaAlta4/Colisao" unique_id=383106305]
+shape = SubResource("BoxShape3D_u6xd7")
+
+[node name="DJ" type="Node3D" parent="Salao" unique_id=1844598592]
+
+[node name="DjBooth" parent="Salao/DJ" unique_id=393988645 instance=ExtResource("57_006wx")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.4, 0, 5.35)
+
+[node name="Disco" type="Node3D" parent="Salao/DJ" unique_id=1252007379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.88, 1.1, 5.35)
+script = ExtResource("58_jqef8")
+speed = 3.5
+
+[node name="DjDisc" parent="Salao/DJ/Disco" unique_id=1613322908 instance=ExtResource("59_hvpkr")]
+
+[node name="Disco2" type="Node3D" parent="Salao/DJ" unique_id=1168864334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.92, 1.1, 5.35)
+script = ExtResource("58_jqef8")
+speed = 3.5
+
+[node name="DjDisc" parent="Salao/DJ/Disco2" unique_id=1784831431 instance=ExtResource("59_hvpkr")]
+
+[node name="Colisao" type="StaticBody3D" parent="Salao/DJ" unique_id=1547124970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.6, 5.35)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/DJ/Colisao" unique_id=1885827848]
+shape = SubResource("BoxShape3D_btp38")
+
+[node name="LuzDJ" type="OmniLight3D" parent="Salao/DJ" unique_id=341102342 groups=["luz_balada"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 2.2, 4.5499997)
+light_color = Color(0.5, 0.6, 1, 1)
+light_energy = 0.9
+omni_range = 4.5
+
+[node name="LoungeSofa" parent="Salao" unique_id=1043494563 instance=ExtResource("60_fx7do")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.45, 0, 3.5)
+
+[node name="ColisaoSofa" type="StaticBody3D" parent="Salao" unique_id=1655838462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 0.4, 3.5)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/ColisaoSofa" unique_id=101255580]
+shape = SubResource("BoxShape3D_6ku3f")
+
+[node name="Planter" parent="Salao" unique_id=281214688 instance=ExtResource("61_hhddf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5, 0, -1.6)
+
+[node name="Planter2" parent="Salao" unique_id=1891164557 instance=ExtResource("61_hhddf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5, 0, -0.8)
+
+[node name="Planter3" parent="Salao" unique_id=1179436525 instance=ExtResource("61_hhddf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 5.82)
+
+[node name="Decoracao" type="Node3D" parent="." unique_id=1902682336]
+
+[node name="Letreiro" type="Node3D" parent="Decoracao" unique_id=1895152769]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2, 2.45, 5.86)
+
+[node name="SignBoard" parent="Decoracao/Letreiro" unique_id=2073586024 instance=ExtResource("62_wrxc0")]
+
+[node name="board" parent="Decoracao/Letreiro/SignBoard" index="0" unique_id=572442012]
+material_override = SubResource("StandardMaterial3D_cauyi")
+
+[node name="Nome" type="Label3D" parent="Decoracao/Letreiro" unique_id=1259457371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.04)
+pixel_size = 0.0028
+double_sided = false
+modulate = Color(1.7, 0.6, 1.4, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "PINGUÇO ROOFTOP"
+font = ExtResource("7_eubqs")
+font_size = 150
+outline_size = 24
+
+[node name="Subtitulo" type="Label3D" parent="Decoracao/Letreiro" unique_id=1032421732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0.04)
+pixel_size = 0.0022
+double_sided = false
+modulate = Color(0.6, 1.5, 1.8, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "DJ toda noite  •  a cidade aos seus pés"
+font = ExtResource("7_eubqs")
+font_size = 60
+outline_size = 10
+
+[node name="Fio" parent="Decoracao" unique_id=148863914 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.2699999, 0, 0, 0, 1, -2.46, 2.9, 5.86)
+
+[node name="Fio2" parent="Decoracao" unique_id=1701727670 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.2699999, 0, 0, 0, 1, 0.059999954, 2.9, 5.86)
+
+[node name="LuzLetreiro" type="OmniLight3D" parent="Decoracao" unique_id=1147260230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 2.4, 5.29)
+light_color = Color(1, 0.6, 0.4, 1)
+light_energy = 0.8
+omni_range = 2.5
+
+[node name="TV_de_tubo" type="Node3D" parent="Decoracao" unique_id=484938209 groups=["reforma"]]
+metadata/upgrade = "tv"
+metadata/min_level = 0
+metadata/max_level = 0
+
+[node name="TV" type="Node3D" parent="Decoracao/TV_de_tubo" unique_id=1271594470]
+transform = Transform3D(-0.7295372, 0, -0.6839411, 0, 1, 0, 0.6839411, 0, -0.7295372, 3, 2.22, 2.2)
+
+[node name="TvCrt" parent="Decoracao/TV_de_tubo/TV" unique_id=430708934 instance=ExtResource("64_wdqla")]
+
+[node name="Tela" type="MeshInstance3D" parent="Decoracao/TV_de_tubo/TV" unique_id=470024957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.003)
+material_override = ExtResource("65_q8f8k")
+mesh = SubResource("QuadMesh_h6acn")
+
+[node name="LuzDaTela" type="OmniLight3D" parent="Decoracao/TV_de_tubo/TV" unique_id=1301669207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+light_color = Color(0.6, 0.95, 0.65, 1)
+light_energy = 0.35
+omni_range = 2.5
+
+[node name="TVs_de_tela_grande" type="Node3D" parent="Decoracao" unique_id=136460920 groups=["reforma"]]
+visible = false
+metadata/upgrade = "tv"
+metadata/min_level = 1
+
+[node name="TV" type="Node3D" parent="Decoracao/TVs_de_tela_grande" unique_id=1317534486]
+transform = Transform3D(-0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, -0.7071068, 3.6, 2.22, 2.6)
+
+[node name="TvFlat" parent="Decoracao/TVs_de_tela_grande/TV" unique_id=2097536387 instance=ExtResource("66_0a6i8")]
+
+[node name="Tela" type="MeshInstance3D" parent="Decoracao/TVs_de_tela_grande/TV" unique_id=2058450161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.003)
+material_override = ExtResource("67_ecq4w")
+mesh = SubResource("QuadMesh_pgo6o")
+
+[node name="LuzDaTela" type="OmniLight3D" parent="Decoracao/TVs_de_tela_grande/TV" unique_id=1507003743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+light_color = Color(0.6, 0.95, 0.65, 1)
+light_energy = 0.35
+omni_range = 2.5
+
+[node name="TV2" type="Node3D" parent="Decoracao/TVs_de_tela_grande" unique_id=1399855125]
+transform = Transform3D(-0.6556867, 0, 0.7550331, 0, 1, 0, -0.7550331, 0, -0.6556867, -3.8, 2.42, 2.3)
+
+[node name="TvFlat" parent="Decoracao/TVs_de_tela_grande/TV2" unique_id=1273886006 instance=ExtResource("66_0a6i8")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Tela" type="MeshInstance3D" parent="Decoracao/TVs_de_tela_grande/TV2" unique_id=1832377124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.003)
+material_override = ExtResource("67_ecq4w")
+mesh = SubResource("QuadMesh_282ri")
+
+[node name="LuzDaTela" type="OmniLight3D" parent="Decoracao/TVs_de_tela_grande/TV2" unique_id=211482596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+light_color = Color(0.6, 0.95, 0.65, 1)
+light_energy = 0.35
+omni_range = 2.5
+
+[node name="Cartaz" type="Node3D" parent="Decoracao" unique_id=533923742]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.78, 1.9, 0.5)
+
+[node name="Poster3" parent="Decoracao/Cartaz" unique_id=2087200226 instance=ExtResource("68_piihd")]
+transform = Transform3D(0.9999928, -0.003800072, 0, 0.003800072, 0.9999928, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="paper" parent="Decoracao/Cartaz/Poster3" index="0" unique_id=1213448435]
+material_override = SubResource("StandardMaterial3D_h4m28")
+
+[node name="Texto" type="Label3D" parent="Decoracao/Cartaz" unique_id=1526283157]
+transform = Transform3D(0.9999928, -0.003800072, 0, 0.003800072, 0.9999928, 0, 0, 0, 1, 0, 0, 0.015)
+pixel_size = 0.0021
+double_sided = false
+modulate = Color(1, 0.4, 0.8, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "DJ
+SEXTA E
+SÁBADO"
+font = ExtResource("7_eubqs")
+font_size = 64
+outline_size = 0
+width = 340.0
+
+[node name="Cartaz2" type="Node3D" parent="Decoracao" unique_id=1440283092]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.78, 1.85, 3.25)
+
+[node name="Poster2" parent="Decoracao/Cartaz2" unique_id=1930721322 instance=ExtResource("69_yhmqj")]
+transform = Transform3D(0.9996311, -0.027160004, 0, 0.027160004, 0.9996311, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="paper" parent="Decoracao/Cartaz2/Poster2" index="0" unique_id=1144171158]
+material_override = SubResource("StandardMaterial3D_mncem")
+
+[node name="Texto" type="Label3D" parent="Decoracao/Cartaz2" unique_id=1355001600]
+transform = Transform3D(0.9996311, -0.027160004, 0, 0.027160004, 0.9996311, 0, 0, 0, 1, 0, 0, 0.015)
+pixel_size = 0.0021
+double_sided = false
+modulate = Color(1, 0.98, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "DRINQUE
+AUTORAL"
+font = ExtResource("7_eubqs")
+font_size = 64
+outline_size = 0
+width = 340.0
+
+[node name="Cartaz3" type="Node3D" parent="Decoracao" unique_id=786544755]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.78, 1.9, 3.25)
+
+[node name="Poster3" parent="Decoracao/Cartaz3" unique_id=492976653 instance=ExtResource("68_piihd")]
+transform = Transform3D(0.99951226, -0.031229772, 0, 0.031229772, 0.99951226, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="paper" parent="Decoracao/Cartaz3/Poster3" index="0" unique_id=1213448435]
+material_override = SubResource("StandardMaterial3D_g5y1m")
+
+[node name="Texto" type="Label3D" parent="Decoracao/Cartaz3" unique_id=1651924869]
+transform = Transform3D(0.99951226, -0.031229772, 0, 0.031229772, 0.99951226, 0, 0, 0, 1, 0, 0, 0.015)
+pixel_size = 0.0021
+double_sided = false
+modulate = Color(0.12, 0.1, 0.2, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "NÃO SE
+DEBRUCE NO
+PARAPEITO"
+font = ExtResource("7_eubqs")
+font_size = 64
+outline_size = 0
+width = 340.0
+
+[node name="Cartaz4" type="Node3D" parent="Decoracao" unique_id=1339654552]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.3, 1.95, 5.86)
+
+[node name="Poster3" parent="Decoracao/Cartaz4" unique_id=1431750939 instance=ExtResource("68_piihd")]
+transform = Transform3D(0.99951476, 0.03114834, 0, -0.03114834, 0.99951476, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="paper" parent="Decoracao/Cartaz4/Poster3" index="0" unique_id=1213448435]
+material_override = SubResource("StandardMaterial3D_8rbfv")
+
+[node name="Texto" type="Label3D" parent="Decoracao/Cartaz4" unique_id=1587446969]
+transform = Transform3D(0.99951476, 0.03114834, 0, -0.03114834, 0.99951476, 0, 0, 0, 1, 0, 0, 0.015)
+pixel_size = 0.0021
+double_sided = false
+modulate = Color(0.12, 0.1, 0.2, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "HAPPY
+HOUR
+18H"
+font = ExtResource("7_eubqs")
+font_size = 64
+outline_size = 0
+width = 340.0
+
+[node name="Cartaz5" type="Node3D" parent="Decoracao" unique_id=1604523800]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.97, 1.95, -1.4)
+
+[node name="Poster3" parent="Decoracao/Cartaz5" unique_id=349001290 instance=ExtResource("68_piihd")]
+transform = Transform3D(0.9995067, -0.03140645, 0, 0.03140645, 0.9995067, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="paper" parent="Decoracao/Cartaz5/Poster3" index="0" unique_id=1213448435]
+material_override = SubResource("StandardMaterial3D_w30dq")
+
+[node name="Texto" type="Label3D" parent="Decoracao/Cartaz5" unique_id=1450091285]
+transform = Transform3D(0.9995067, -0.03140645, 0, 0.03140645, 0.9995067, 0, 0, 0, 1, 0, 0, 0.015)
+pixel_size = 0.0021
+double_sided = false
+modulate = Color(0.5, 0.2, 0.7, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "VISTA
+PRA CIDADE
+GRÁTIS"
+font = ExtResource("7_eubqs")
+font_size = 64
+outline_size = 0
+width = 340.0
+
+[node name="Calendario" type="Node3D" parent="Decoracao" unique_id=1691534516]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.93, 1.75, -1.1)
+
+[node name="Calendar" parent="Decoracao/Calendario" unique_id=625536511 instance=ExtResource("70_m2ygf")]
+
+[node name="Texto" type="Label3D" parent="Decoracao/Calendario" unique_id=533205508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0.01)
+pixel_size = 0.0016
+double_sided = false
+modulate = Color(1, 0.98, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "MERCADINHO
+DA DONA ROSA"
+font = ExtResource("7_eubqs")
+font_size = 26
+outline_size = 0
+
+[node name="Texto2" type="Label3D" parent="Decoracao/Calendario" unique_id=1477466278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+pixel_size = 0.0016
+double_sided = false
+modulate = Color(0.86, 0.2, 0.2, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "OUTUBRO"
+font = ExtResource("7_eubqs")
+font_size = 30
+outline_size = 0
+
+[node name="Relogio" type="Node3D" parent="Decoracao" unique_id=2053592905]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.93, 2.5, -0.9)
+
+[node name="WallClock" parent="Decoracao/Relogio" unique_id=741253709 instance=ExtResource("71_7v0v6")]
+
+[node name="PonteiroHora" parent="Decoracao/Relogio" unique_id=1774998092 groups=["dinamico"] instance=ExtResource("72_g2ra2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+
+[node name="PonteiroMinuto" parent="Decoracao/Relogio" unique_id=1550789128 groups=["dinamico"] instance=ExtResource("73_67g4f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.035)
+
+[node name="BeadCurtain" parent="Decoracao" unique_id=1601683858 instance=ExtResource("74_8mkiu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.97, 0, -1)
+
+[node name="frame" parent="Decoracao/BeadCurtain" index="5" unique_id=884033171]
+material_override = SubResource("StandardMaterial3D_sir5x")
+
+[node name="PlacaCozinha" type="Label3D" parent="Decoracao" unique_id=2037162906]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.8600001, 2.15, -1)
+pixel_size = 0.002
+double_sided = false
+modulate = Color(1, 0.76, 0.18, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "COZINHA"
+font = ExtResource("7_eubqs")
+font_size = 40
+outline_size = 6
+
+[node name="Fio3" parent="Decoracao" unique_id=1922718633 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -4.3, 2.45, 1.9)
+
+[node name="PendantLamp" parent="Decoracao" unique_id=486282136 instance=ExtResource("75_q7ibe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 2.45, 1.9)
+
+[node name="Fio4" parent="Decoracao" unique_id=1063247889 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.71999997, 0, 0, 0, 1, -1.7, 2.45, 4.7)
+
+[node name="PendantLamp2" parent="Decoracao" unique_id=1524234982 instance=ExtResource("75_q7ibe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 2.45, 4.7)
+
+[node name="Fio5" parent="Decoracao" unique_id=558980195 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 5, 2.45, 2.5)
+
+[node name="PendantLamp3" parent="Decoracao" unique_id=369522752 instance=ExtResource("75_q7ibe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.45, 2.5)
+
+[node name="Fio6" parent="Decoracao" unique_id=104270964 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.71999997, 0, 0, 0, 1, 5, 2.45, 4.6)
+
+[node name="PendantLamp4" parent="Decoracao" unique_id=1593990541 instance=ExtResource("75_q7ibe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.45, 4.6)
+
+[node name="LuzesDaBalada" type="Node3D" parent="Decoracao" unique_id=1764840746]
+
+[node name="PartySpot" parent="Decoracao/LuzesDaBalada" unique_id=2073255457 instance=ExtResource("76_i8qwm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.08, 3.25)
+
+[node name="LuzBalada" type="OmniLight3D" parent="Decoracao/LuzesDaBalada" unique_id=2129389 groups=["luz_balada"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.58, 3.25)
+light_color = Color(1, 0.3, 0.7, 1)
+light_energy = 0.55
+
+[node name="PartySpot2" parent="Decoracao/LuzesDaBalada" unique_id=1923158461 instance=ExtResource("76_i8qwm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.08, 3.25)
+
+[node name="lens" parent="Decoracao/LuzesDaBalada/PartySpot2" index="1" unique_id=1305976754]
+material_override = SubResource("StandardMaterial3D_ul8bk")
+
+[node name="LuzBalada2" type="OmniLight3D" parent="Decoracao/LuzesDaBalada" unique_id=214976092 groups=["luz_balada"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.58, 3.25)
+light_color = Color(0.3, 0.85, 1, 1)
+light_energy = 0.55
+
+[node name="PartySpot3" parent="Decoracao/LuzesDaBalada" unique_id=545573185 instance=ExtResource("76_i8qwm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.08, 5.9)
+
+[node name="lens" parent="Decoracao/LuzesDaBalada/PartySpot3" index="1" unique_id=1305976754]
+material_override = SubResource("StandardMaterial3D_ul8bk")
+
+[node name="LuzBalada3" type="OmniLight3D" parent="Decoracao/LuzesDaBalada" unique_id=1980910367 groups=["luz_balada"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.58, 5.9)
+light_color = Color(0.3, 0.85, 1, 1)
+light_energy = 0.55
+
+[node name="PartySpot4" parent="Decoracao/LuzesDaBalada" unique_id=1648667426 instance=ExtResource("76_i8qwm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.08, 5.9)
+
+[node name="LuzBalada4" type="OmniLight3D" parent="Decoracao/LuzesDaBalada" unique_id=774778147 groups=["luz_balada"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.58, 5.9)
+light_color = Color(1, 0.3, 0.7, 1)
+light_energy = 0.55
+
+[node name="Ventilador" type="Node3D" parent="Decoracao" unique_id=74955790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3.2, 3.2)
+
+[node name="FanBody" parent="Decoracao/Ventilador" unique_id=96823280 instance=ExtResource("77_l0kls")]
+
+[node name="Helice" type="Node3D" parent="Decoracao/Ventilador" unique_id=1469717821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, 0)
+script = ExtResource("58_jqef8")
+speed = 7.0
+
+[node name="FanBlades" parent="Decoracao/Ventilador/Helice" unique_id=820913686 instance=ExtResource("78_0epjp")]
+
+[node name="blade" parent="Decoracao/Ventilador/Helice/FanBlades" index="1" unique_id=435168691]
+material_override = SubResource("StandardMaterial3D_y2jir")
+
+[node name="Ventilador2" type="Node3D" parent="Decoracao" unique_id=812267335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.2, 3.6)
+
+[node name="FanBody" parent="Decoracao/Ventilador2" unique_id=660721927 instance=ExtResource("77_l0kls")]
+
+[node name="Helice" type="Node3D" parent="Decoracao/Ventilador2" unique_id=1159070624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, 0)
+script = ExtResource("58_jqef8")
+speed = 7.0
+
+[node name="FanBlades" parent="Decoracao/Ventilador2/Helice" unique_id=1967635515 instance=ExtResource("78_0epjp")]
+
+[node name="blade" parent="Decoracao/Ventilador2/Helice/FanBlades" index="1" unique_id=435168691]
+material_override = SubResource("StandardMaterial3D_y2jir")
+
+[node name="Reformas" type="Node3D" parent="." unique_id=1743697783]
+
+[node name="Iluminacao1_VaralDeLampadas" type="Node3D" parent="Reformas" unique_id=617341583 groups=["reforma"]]
+visible = false
+metadata/upgrade = "luz"
+metadata/min_level = 1
+
+[node name="StringLights" parent="Reformas/Iluminacao1_VaralDeLampadas" unique_id=906782607 instance=ExtResource("79_xv6r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.98, 1.2)
+
+[node name="StringLights2" parent="Reformas/Iluminacao1_VaralDeLampadas" unique_id=1109070771 instance=ExtResource("79_xv6r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.98, 3)
+
+[node name="StringLights3" parent="Reformas/Iluminacao1_VaralDeLampadas" unique_id=123476172 instance=ExtResource("79_xv6r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.98, 4.8)
+
+[node name="Luz" type="OmniLight3D" parent="Reformas/Iluminacao1_VaralDeLampadas" unique_id=1091600574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.6, 3)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 0.6
+
+[node name="Luz2" type="OmniLight3D" parent="Reformas/Iluminacao1_VaralDeLampadas" unique_id=2042855350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.6, 3)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 0.6
+
+[node name="Iluminacao2_Neon" type="Node3D" parent="Reformas" unique_id=872797933 groups=["reforma"]]
+visible = false
+metadata/upgrade = "luz"
+metadata/min_level = 2
+
+[node name="NeonTube" parent="Reformas/Iluminacao2_Neon" unique_id=194162461 instance=ExtResource("80_fbbnr")]
+transform = Transform3D(-2.8849516e-07, 0, 1, 0, 1, 0, -6.6, 0, -4.371139e-08, -5.95, 3, 2.9)
+
+[node name="NeonTube2" parent="Reformas/Iluminacao2_Neon" unique_id=797489342 instance=ExtResource("80_fbbnr")]
+transform = Transform3D(-2.8849516e-07, 0, 1, 0, 1, 0, -6.6, 0, -4.371139e-08, 5.95, 3, 2.9)
+
+[node name="tube" parent="Reformas/Iluminacao2_Neon/NeonTube2" index="0" unique_id=693944555]
+material_override = SubResource("StandardMaterial3D_rumd8")
+
+[node name="NeonTube3" parent="Reformas/Iluminacao2_Neon" unique_id=1124175278 instance=ExtResource("80_fbbnr")]
+transform = Transform3D(7.8, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 3, 5.84)
+
+[node name="Luz" type="OmniLight3D" parent="Reformas/Iluminacao2_Neon" unique_id=1163239811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.8, 3)
+light_color = Color(1, 0.3, 0.7, 1)
+light_energy = 0.7
+omni_range = 4.0
+
+[node name="Luz2" type="OmniLight3D" parent="Reformas/Iluminacao2_Neon" unique_id=962547606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.8, 3)
+light_color = Color(0.3, 0.9, 1, 1)
+light_energy = 0.7
+omni_range = 4.0
+
+[node name="Decoracao1_PlantasEQuadros" type="Node3D" parent="Reformas" unique_id=1981613172 groups=["reforma"]]
+visible = false
+metadata/upgrade = "decoracao"
+metadata/min_level = 1
+
+[node name="PottedPlant" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=1381649825 instance=ExtResource("81_c7kic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 1.3)
+
+[node name="PottedPlant2" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=1501131095 instance=ExtResource("81_c7kic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 5.8)
+
+[node name="PottedPlant3" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=1132835857 instance=ExtResource("81_c7kic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 0.3)
+
+[node name="PictureFrame" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=146355435 instance=ExtResource("82_e5rup")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.78, 2, 6)
+
+[node name="PictureFrame2" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=996105486 instance=ExtResource("82_e5rup")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.78, 2, 6)
+
+[node name="sky" parent="Reformas/Decoracao1_PlantasEQuadros/PictureFrame2" index="2" unique_id=1256026366]
+material_override = SubResource("StandardMaterial3D_hqgxn")
+
+[node name="Decoracao2_Jukebox" type="Node3D" parent="Reformas" unique_id=239022577 groups=["reforma"]]
+visible = false
+metadata/upgrade = "decoracao"
+metadata/min_level = 2
+
+[node name="Jukebox" parent="Reformas/Decoracao2_Jukebox" unique_id=2002682578 instance=ExtResource("83_bi54y")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 5.59)
+
+[node name="body" parent="Reformas/Decoracao2_Jukebox/Jukebox" index="0" unique_id=713256736]
+material_override = SubResource("StandardMaterial3D_qrlko")
+
+[node name="Colisao" type="StaticBody3D" parent="Reformas/Decoracao2_Jukebox" unique_id=231799209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.75, 5.59)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Reformas/Decoracao2_Jukebox/Colisao" unique_id=1494687714]
+shape = SubResource("BoxShape3D_tlgwe")
+
+[node name="Luz" type="OmniLight3D" parent="Reformas/Decoracao2_Jukebox" unique_id=1373359870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 5.09)
+light_color = Color(1, 0.6, 0.35, 1)
+light_energy = 0.7
+omni_range = 2.5
+
+[node name="LetreiroNeon_Aberto" type="Node3D" parent="Reformas" unique_id=1576363260 groups=["reforma"]]
+visible = false
+metadata/upgrade = "neon"
+metadata/min_level = 1
+
+[node name="Placa" type="Node3D" parent="Reformas/LetreiroNeon_Aberto" unique_id=1046091888]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.9, 2.2, 5.85)
+
+[node name="NeonBoard" parent="Reformas/LetreiroNeon_Aberto/Placa" unique_id=1616650072 instance=ExtResource("84_4lx3q")]
+
+[node name="Texto" type="Label3D" parent="Reformas/LetreiroNeon_Aberto/Placa" unique_id=1577487978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
+pixel_size = 0.0022
+double_sided = false
+modulate = Color(2, 0.5, 0.5, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "ABERTO"
+font = ExtResource("7_eubqs")
+font_size = 110
+outline_size = 18
+
+[node name="Fio" parent="Reformas/LetreiroNeon_Aberto" unique_id=205618227 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.75999993, 0, 0, 0, 1, 4.48, 2.41, 5.86)
+
+[node name="Fio2" parent="Reformas/LetreiroNeon_Aberto" unique_id=1816788132 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.75999993, 0, 0, 0, 1, 5.32, 2.41, 5.86)
+
+[node name="Luz" type="OmniLight3D" parent="Reformas/LetreiroNeon_Aberto" unique_id=1742691553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 2.2, 5.7)
+light_color = Color(1, 0.3, 0.3, 1)
+light_energy = 0.6
+omni_range = 2.2
+
+[node name="MobiliaNova_Toalhas" type="Node3D" parent="Reformas" unique_id=2059707158 groups=["reforma"]]
+visible = false
+metadata/upgrade = "mobilia"
+metadata/min_level = 1
+
+[node name="Tablecloth" parent="Reformas/MobiliaNova_Toalhas" unique_id=1678244444 instance=ExtResource("85_bvf78")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, -4.3, 1.08, 1.9)
+
+[node name="Tablecloth2" parent="Reformas/MobiliaNova_Toalhas" unique_id=17247931 instance=ExtResource("85_bvf78")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, -1.7, 1.08, 4.7)
+
+[node name="Tablecloth3" parent="Reformas/MobiliaNova_Toalhas" unique_id=967871409 instance=ExtResource("85_bvf78")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 5, 1.08, 2.5)
+
+[node name="Tablecloth4" parent="Reformas/MobiliaNova_Toalhas" unique_id=2045448281 instance=ExtResource("85_bvf78")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 5, 1.08, 4.6)
+
+[node name="Luzes" type="Node3D" parent="." unique_id=1513671528]
+
+[node name="Lampada" type="Node3D" parent="Luzes" unique_id=720512127]
+
+[node name="Fio" parent="Luzes/Lampada" unique_id=998735985 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.67, 0, 0, 0, 1, -2.6, 2.5, 0.05)
+
+[node name="BulbLamp" parent="Luzes/Lampada" unique_id=9771288 instance=ExtResource("86_whsl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.35, 0.05)
+
+[node name="Luz" type="OmniLight3D" parent="Luzes/Lampada" unique_id=1015074599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.27, 0.05)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 0.9
+shadow_blur = 2.0
+omni_range = 4.2
+omni_attenuation = 0.8
+
+[node name="Lampada2" type="Node3D" parent="Luzes" unique_id=301213566]
+
+[node name="Fio" parent="Luzes/Lampada2" unique_id=1773473326 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.67, 0, 0, 0, 1, 0, 2.5, 0.05)
+
+[node name="BulbLamp" parent="Luzes/Lampada2" unique_id=110158711 instance=ExtResource("86_whsl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0.05)
+
+[node name="Luz" type="OmniLight3D" parent="Luzes/Lampada2" unique_id=1385748309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.27, 0.05)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_blur = 2.0
+omni_range = 4.2
+omni_attenuation = 0.8
+
+[node name="Lampada3" type="Node3D" parent="Luzes" unique_id=257432534]
+
+[node name="Fio" parent="Luzes/Lampada3" unique_id=1850157917 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.67, 0, 0, 0, 1, 2.6, 2.5, 0.05)
+
+[node name="BulbLamp" parent="Luzes/Lampada3" unique_id=320290430 instance=ExtResource("86_whsl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.35, 0.05)
+
+[node name="Luz" type="OmniLight3D" parent="Luzes/Lampada3" unique_id=2107879753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.27, 0.05)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 0.9
+shadow_blur = 2.0
+omni_range = 4.2
+omni_attenuation = 0.8
+
+[node name="Lampada4" type="Node3D" parent="Luzes" unique_id=1567239039]
+
+[node name="Fio" parent="Luzes/Lampada4" unique_id=311833841 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.6199998, 0, 0, 0, 1, -3.4, 2.5500002, 3.5)
+
+[node name="BulbLamp" parent="Luzes/Lampada4" unique_id=1609888383 instance=ExtResource("86_whsl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.4, 3.5)
+
+[node name="Luz" type="OmniLight3D" parent="Luzes/Lampada4" unique_id=97343692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.3200002, 3.5)
+light_color = Color(1, 0.7, 0.45, 1)
+light_energy = 0.8
+shadow_blur = 2.0
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="Lampada5" type="Node3D" parent="Luzes" unique_id=1825283332]
+
+[node name="Fio" parent="Luzes/Lampada5" unique_id=689621299 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.6199998, 0, 0, 0, 1, 3.2, 2.5500002, 3.8)
+
+[node name="BulbLamp" parent="Luzes/Lampada5" unique_id=950855034 instance=ExtResource("86_whsl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.4, 3.8)
+
+[node name="Luz" type="OmniLight3D" parent="Luzes/Lampada5" unique_id=1955319528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.3200002, 3.8)
+light_color = Color(1, 0.7, 0.45, 1)
+light_energy = 0.8
+shadow_blur = 2.0
+omni_range = 4.5
+omni_attenuation = 0.8
+
+[node name="LuminariaDaBancada" type="Node3D" parent="Luzes" unique_id=842327064]
+
+[node name="TubeLamp" parent="Luzes/LuminariaDaBancada" unique_id=382747722 instance=ExtResource("87_u0e0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.08, -1.8)
+
+[node name="Fio" parent="Luzes/LuminariaDaBancada" unique_id=1203257796 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.050000116, 0, 0, 0, 1, -1.672, 3.12, -1.8)
+
+[node name="Fio2" parent="Luzes/LuminariaDaBancada" unique_id=1514925321 instance=ExtResource("63_plans")]
+transform = Transform3D(1, 0, 0, 0, 0.050000116, 0, 0, 0, 1, -0.328, 3.12, -1.8)
+
+[node name="Luz" type="OmniLight3D" parent="Luzes/LuminariaDaBancada" unique_id=199759749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.7, -1.6)
+light_color = Color(0.95, 0.95, 1, 1)
+light_energy = 0.5
+omni_range = 3.2
+
+[node name="Lugares" type="Node3D" parent="." unique_id=1944331099]
+
+[node name="Lugar1" type="Node3D" parent="Lugares" unique_id=1844675373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 0)
+
+[node name="Banqueta" parent="Lugares/Lugar1" unique_id=1849538135 groups=["reforma"] instance=ExtResource("88_us0ed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+metadata/upgrade = "mobilia"
+metadata/min_level = 0
+metadata/max_level = 0
+
+[node name="seat" parent="Lugares/Lugar1/Banqueta" index="2" unique_id=1079820359]
+material_override = SubResource("StandardMaterial3D_mncem")
+
+[node name="BanquetaEstofada" parent="Lugares/Lugar1" unique_id=1703381904 groups=["reforma"] instance=ExtResource("89_swnbv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+visible = false
+metadata/upgrade = "mobilia"
+metadata/min_level = 1
+
+[node name="seat" parent="Lugares/Lugar1/BanquetaEstofada" index="2" unique_id=1068683713]
+material_override = SubResource("StandardMaterial3D_7pcsr")
+
+[node name="NapkinHolder" parent="Lugares/Lugar1" unique_id=294764539 instance=ExtResource("90_3wmcw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.09, 0.3)
+
+[node name="PeanutBowl" parent="Lugares/Lugar1" unique_id=1444314793 instance=ExtResource("91_5wyw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.09, 0.28)
+
+[node name="Lugar2" type="Node3D" parent="Lugares" unique_id=548665885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 0)
+
+[node name="Banqueta" parent="Lugares/Lugar2" unique_id=1620908282 groups=["reforma"] instance=ExtResource("88_us0ed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+metadata/upgrade = "mobilia"
+metadata/min_level = 0
+metadata/max_level = 0
+
+[node name="seat" parent="Lugares/Lugar2/Banqueta" index="2" unique_id=1079820359]
+material_override = SubResource("StandardMaterial3D_mncem")
+
+[node name="BanquetaEstofada" parent="Lugares/Lugar2" unique_id=1767091800 groups=["reforma"] instance=ExtResource("89_swnbv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+visible = false
+metadata/upgrade = "mobilia"
+metadata/min_level = 1
+
+[node name="seat" parent="Lugares/Lugar2/BanquetaEstofada" index="2" unique_id=1068683713]
+material_override = SubResource("StandardMaterial3D_7pcsr")
+
+[node name="NapkinHolder" parent="Lugares/Lugar2" unique_id=762469876 instance=ExtResource("90_3wmcw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.09, 0.3)
+
+[node name="PeanutBowl" parent="Lugares/Lugar2" unique_id=978613230 instance=ExtResource("91_5wyw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.09, 0.28)
+
+[node name="Lugar3" type="Node3D" parent="Lugares" unique_id=212739280]
+
+[node name="Banqueta" parent="Lugares/Lugar3" unique_id=258001621 groups=["reforma"] instance=ExtResource("88_us0ed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+metadata/upgrade = "mobilia"
+metadata/min_level = 0
+metadata/max_level = 0
+
+[node name="seat" parent="Lugares/Lugar3/Banqueta" index="2" unique_id=1079820359]
+material_override = SubResource("StandardMaterial3D_mncem")
+
+[node name="BanquetaEstofada" parent="Lugares/Lugar3" unique_id=1284641666 groups=["reforma"] instance=ExtResource("89_swnbv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+visible = false
+metadata/upgrade = "mobilia"
+metadata/min_level = 1
+
+[node name="seat" parent="Lugares/Lugar3/BanquetaEstofada" index="2" unique_id=1068683713]
+material_override = SubResource("StandardMaterial3D_7pcsr")
+
+[node name="NapkinHolder" parent="Lugares/Lugar3" unique_id=52551253 instance=ExtResource("90_3wmcw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.09, 0.3)
+
+[node name="PeanutBowl" parent="Lugares/Lugar3" unique_id=829553483 instance=ExtResource("91_5wyw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.09, 0.28)
+
+[node name="Lugar4" type="Node3D" parent="Lugares" unique_id=527665740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0)
+
+[node name="Banqueta" parent="Lugares/Lugar4" unique_id=998455720 groups=["reforma"] instance=ExtResource("88_us0ed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+metadata/upgrade = "mobilia"
+metadata/min_level = 0
+metadata/max_level = 0
+
+[node name="seat" parent="Lugares/Lugar4/Banqueta" index="2" unique_id=1079820359]
+material_override = SubResource("StandardMaterial3D_mncem")
+
+[node name="BanquetaEstofada" parent="Lugares/Lugar4" unique_id=288650910 groups=["reforma"] instance=ExtResource("89_swnbv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+visible = false
+metadata/upgrade = "mobilia"
+metadata/min_level = 1
+
+[node name="seat" parent="Lugares/Lugar4/BanquetaEstofada" index="2" unique_id=1068683713]
+material_override = SubResource("StandardMaterial3D_7pcsr")
+
+[node name="NapkinHolder" parent="Lugares/Lugar4" unique_id=1573348563 instance=ExtResource("90_3wmcw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.09, 0.3)
+
+[node name="PeanutBowl" parent="Lugares/Lugar4" unique_id=977620246 instance=ExtResource("91_5wyw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.09, 0.28)
+
+[node name="Lugar5" type="Node3D" parent="Lugares" unique_id=1312991615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 0)
+
+[node name="Banqueta" parent="Lugares/Lugar5" unique_id=943331966 groups=["reforma"] instance=ExtResource("88_us0ed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+metadata/upgrade = "mobilia"
+metadata/min_level = 0
+metadata/max_level = 0
+
+[node name="seat" parent="Lugares/Lugar5/Banqueta" index="2" unique_id=1079820359]
+material_override = SubResource("StandardMaterial3D_mncem")
+
+[node name="BanquetaEstofada" parent="Lugares/Lugar5" unique_id=532916511 groups=["reforma"] instance=ExtResource("89_swnbv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+visible = false
+metadata/upgrade = "mobilia"
+metadata/min_level = 1
+
+[node name="seat" parent="Lugares/Lugar5/BanquetaEstofada" index="2" unique_id=1068683713]
+material_override = SubResource("StandardMaterial3D_7pcsr")
+
+[node name="NapkinHolder" parent="Lugares/Lugar5" unique_id=1292024321 instance=ExtResource("90_3wmcw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.09, 0.3)
+
+[node name="PeanutBowl" parent="Lugares/Lugar5" unique_id=685218215 instance=ExtResource("91_5wyw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.09, 0.28)
+
+[node name="Lugar6" type="Node3D" parent="Lugares" unique_id=1311305098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0)
+visible = false
+
+[node name="Banqueta" parent="Lugares/Lugar6" unique_id=299567549 groups=["reforma"] instance=ExtResource("88_us0ed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+metadata/upgrade = "mobilia"
+metadata/min_level = 0
+metadata/max_level = 0
+
+[node name="seat" parent="Lugares/Lugar6/Banqueta" index="2" unique_id=1079820359]
+material_override = SubResource("StandardMaterial3D_mncem")
+
+[node name="BanquetaEstofada" parent="Lugares/Lugar6" unique_id=206168421 groups=["reforma"] instance=ExtResource("89_swnbv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+visible = false
+metadata/upgrade = "mobilia"
+metadata/min_level = 1
+
+[node name="seat" parent="Lugares/Lugar6/BanquetaEstofada" index="2" unique_id=1068683713]
+material_override = SubResource("StandardMaterial3D_7pcsr")
+
+[node name="NapkinHolder" parent="Lugares/Lugar6" unique_id=1560287966 instance=ExtResource("90_3wmcw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.09, 0.3)
+
+[node name="PeanutBowl" parent="Lugares/Lugar6" unique_id=780219589 instance=ExtResource("91_5wyw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.09, 0.28)
+
+[node name="Lugar7" type="Node3D" parent="Lugares" unique_id=1355488196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0, 0)
+visible = false
+
+[node name="Banqueta" parent="Lugares/Lugar7" unique_id=1332179484 groups=["reforma"] instance=ExtResource("88_us0ed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+metadata/upgrade = "mobilia"
+metadata/min_level = 0
+metadata/max_level = 0
+
+[node name="seat" parent="Lugares/Lugar7/Banqueta" index="2" unique_id=1079820359]
+material_override = SubResource("StandardMaterial3D_mncem")
+
+[node name="BanquetaEstofada" parent="Lugares/Lugar7" unique_id=1655103936 groups=["reforma"] instance=ExtResource("89_swnbv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+visible = false
+metadata/upgrade = "mobilia"
+metadata/min_level = 1
+
+[node name="seat" parent="Lugares/Lugar7/BanquetaEstofada" index="2" unique_id=1068683713]
+material_override = SubResource("StandardMaterial3D_7pcsr")
+
+[node name="NapkinHolder" parent="Lugares/Lugar7" unique_id=1053425242 instance=ExtResource("90_3wmcw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.09, 0.3)
+
+[node name="PeanutBowl" parent="Lugares/Lugar7" unique_id=820330024 instance=ExtResource("91_5wyw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.09, 0.28)
+
+[editable path="LaFora/ChaoEVizinhos"]
+[editable path="LaFora/Torres/Torre"]
+[editable path="LaFora/Torres/Torre2"]
+[editable path="LaFora/Torres/Torre3"]
+[editable path="LaFora/Torres/Torre4"]
+[editable path="LaFora/Torres/Torre5"]
+[editable path="LaFora/Torres/Torre6"]
+[editable path="LaFora/Torres/Torre7"]
+[editable path="LaFora/Torres/Torre8"]
+[editable path="LaFora/Torres/Torre9"]
+[editable path="LaFora/Torres/Torre10"]
+[editable path="LaFora/Torres/Torre11"]
+[editable path="LaFora/Torres/Torre12"]
+[editable path="LaFora/Torres/Torre13"]
+[editable path="LaFora/Torres/Torre14"]
+[editable path="LaFora/Torres/Torre15"]
+[editable path="LaFora/Torres/Torre16"]
+[editable path="LaFora/Torres/Torre17"]
+[editable path="LaFora/Torres/Torre18"]
+[editable path="LaFora/Torres/Torre19"]
+[editable path="LaFora/Torres/Torre20"]
+[editable path="LaFora/Torres/Torre21"]
+[editable path="LaFora/Torres/Torre22"]
+[editable path="LaFora/Torres/Torre23"]
+[editable path="LaFora/Torres/Torre24"]
+[editable path="LaFora/Torres/Torre25"]
+[editable path="LaFora/Torres/Torre26"]
+[editable path="LaFora/Torres/Torre27"]
+[editable path="LaFora/Torres/Torre28"]
+[editable path="LaFora/Torres/Torre29"]
+[editable path="LaFora/Torres/Torre30"]
+[editable path="LaFora/Torres/Torre31"]
+[editable path="LaFora/Torres/Torre32"]
+[editable path="LaFora/Torres/Torre33"]
+[editable path="LaFora/Torres/Torre34"]
+[editable path="LaFora/Torres/Torre35"]
+[editable path="LaFora/Torres/Torre36"]
+[editable path="LaFora/Torres/Torre37"]
+[editable path="LaFora/Torres/Torre38"]
+[editable path="LaFora/Torres/Torre39"]
+[editable path="LaFora/Torres/Torre40"]
+[editable path="Balcao/CounterCabinet"]
+[editable path="Bancada/BackCounter"]
+[editable path="Bancada/Shelves"]
+[editable path="Geladeira/Cervejeira"]
+[editable path="Cardapio/Lousa"]
+[editable path="Salao/MesaAlta/Copo"]
+[editable path="Salao/MesaAlta/Copo2"]
+[editable path="Salao/MesaAlta2/Copo"]
+[editable path="Salao/MesaAlta2/Copo2"]
+[editable path="Salao/MesaAlta3/Copo"]
+[editable path="Salao/MesaAlta3/Copo2"]
+[editable path="Salao/MesaAlta4/Copo"]
+[editable path="Salao/MesaAlta4/Copo2"]
+[editable path="Decoracao/Letreiro/SignBoard"]
+[editable path="Decoracao/Cartaz/Poster3"]
+[editable path="Decoracao/Cartaz2/Poster2"]
+[editable path="Decoracao/Cartaz3/Poster3"]
+[editable path="Decoracao/Cartaz4/Poster3"]
+[editable path="Decoracao/Cartaz5/Poster3"]
+[editable path="Decoracao/BeadCurtain"]
+[editable path="Decoracao/LuzesDaBalada/PartySpot2"]
+[editable path="Decoracao/LuzesDaBalada/PartySpot3"]
+[editable path="Decoracao/Ventilador/Helice/FanBlades"]
+[editable path="Decoracao/Ventilador2/Helice/FanBlades"]
+[editable path="Reformas/Iluminacao2_Neon/NeonTube2"]
+[editable path="Reformas/Decoracao1_PlantasEQuadros/PictureFrame2"]
+[editable path="Reformas/Decoracao2_Jukebox/Jukebox"]
+[editable path="Lugares/Lugar1/Banqueta"]
+[editable path="Lugares/Lugar1/BanquetaEstofada"]
+[editable path="Lugares/Lugar2/Banqueta"]
+[editable path="Lugares/Lugar2/BanquetaEstofada"]
+[editable path="Lugares/Lugar3/Banqueta"]
+[editable path="Lugares/Lugar3/BanquetaEstofada"]
+[editable path="Lugares/Lugar4/Banqueta"]
+[editable path="Lugares/Lugar4/BanquetaEstofada"]
+[editable path="Lugares/Lugar5/Banqueta"]
+[editable path="Lugares/Lugar5/BanquetaEstofada"]
+[editable path="Lugares/Lugar6/Banqueta"]
+[editable path="Lugares/Lugar6/BanquetaEstofada"]
+[editable path="Lugares/Lugar7/Banqueta"]
+[editable path="Lugares/Lugar7/BanquetaEstofada"]

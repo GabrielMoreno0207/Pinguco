@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/parede.gdshader" id="1_m0g6q"]
+
+[resource]
+resource_name = "parede_rooftop_nova"
+render_priority = 0
+shader = ExtResource("1_m0g6q")
+shader_parameter/tile_a = Color(0.28, 0.26, 0.34, 1)
+shader_parameter/tile_b = Color(0.2, 0.18, 0.26, 1)
+shader_parameter/paint = Color(0.12, 0.2, 0.3, 1)
+shader_parameter/stripe = Color(0.3, 0.9, 1, 1)
+shader_parameter/tile_top = 1.2
+shader_parameter/tile_size = null
+shader_parameter/grime = 0.0

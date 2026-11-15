@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/glass_stack.gd" id="1_dgd1h"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/glass_stack.glb" id="2_cddcr"]
+[ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="3_50prn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cqfs2"]
+size = Vector3(0.36, 0.26, 0.36)
+
+[node name="GlassStack" type="Area3D" unique_id=2091849303]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_dgd1h")
+
+[node name="Visual" parent="." unique_id=1189717433 instance=ExtResource("2_cddcr")]
+
+[node name="Texto" type="Label3D" parent="." unique_id=113336154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+pixel_size = 0.0015
+billboard = 1
+double_sided = false
+modulate = Color(1, 0.76, 0.18, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "COPOS"
+font = ExtResource("3_50prn")
+font_size = 26
+outline_size = 6
+
+[node name="Forma" type="CollisionShape3D" parent="." unique_id=781278201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("BoxShape3D_cqfs2")

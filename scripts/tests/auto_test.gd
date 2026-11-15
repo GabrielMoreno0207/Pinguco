@@ -44,7 +44,7 @@ func shot(file: String) -> void:
 func _run() -> void:
 	print("=== PINGUÇO AUTOTEST ===  renderer: ", RenderingServer.get_current_rendering_method())
 	var player: PlayerController = main.player
-	var bar: BarBuilder = main.bar
+	var bar: Bar = main.bar
 	var spawner: CustomerSpawner = main.spawner
 	var orders: OrderSystem = main.order_system
 
@@ -114,8 +114,9 @@ func _run() -> void:
 		_aim_at(player, Vector3(3.35, 1.15, -2.2))
 		await wait(0.3)
 		await shot("03d_fridge")
-		player.global_position = Vector3(3.3, 0.05, 0.9)
-		_aim_at(player, Vector3(5.2, 2.3, 1.4))
+		# a TV tem que aparecer para quem está atendendo, sem precisar virar o corpo
+		player.global_position = Vector3(0.0, 0.05, -1.0)
+		_aim_at(player, Vector3(0.8, 1.75, 2.2))
 		await wait(0.3)
 		await shot("03e_tv")
 		player.global_position = Vector3(2.6, 0.05, -1.0)
@@ -142,6 +143,8 @@ func _run() -> void:
 	_aim_at(player, tiozao.head_position() + Vector3(0, -0.3, 0))
 	await wait(0.4)
 	await shot("04_orders")
+	await _side_shot("04b_lado", Vector3(-0.8, 1.2, 0.6))
+	await _side_shot("04b_lado_frente", Vector3(-0.8, 1.2, 0.6), Vector3(-0.9, 0.5, -1.7))
 	print("  FPS=", Engine.get_frames_per_second(), " draw_calls=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " objs=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME))
 
 	# ---------------------------------------------------------------- fluxo de preparo pelo raycast
@@ -196,6 +199,8 @@ func _run() -> void:
 	check(valentao.drunk_level == 0.0, "embriaguez é individual (Valentão ainda 0)")
 	await wait(0.8)
 	await shot("06_drinking")
+	await _side_shot("06b_lado", tiozao.global_position + Vector3(0, 1.25, -0.3))
+	await _side_shot("06b_lado_frente", tiozao.global_position + Vector3(0, 1.25, -0.3), Vector3(-0.9, 0.5, -1.7))
 
 	# ---------------------------------------------------------------- pedido atrasado
 	var vo := orders.get_order(valentao)
@@ -262,6 +267,8 @@ func _run() -> void:
 	_aim_at(player, tiozao.head_position() + Vector3(0, -0.5, 0))
 	await wait(1.2)
 	await shot("08_passed_out")
+	await _side_shot("08b_lado", tiozao.global_position + Vector3(0, 1.15, -0.3))
+	await _side_shot("08b_lado_frente", tiozao.global_position + Vector3(0, 1.15, -0.3), Vector3(-0.9, 0.5, -1.7))
 	var seat := tiozao.seat
 	Engine.time_scale = 4.0
 	await _wait_for(func() -> bool: return seat.occupant != tiozao, 20.0)
@@ -287,6 +294,68 @@ func _run() -> void:
 				if st == 0 and not r.text.to_lower().contains(b.display_name.to_lower()):
 					all_ok = false
 	check(all_ok, "pedidos sóbrios são claros e todo pedido mantém ao menos uma pista visual")
+
+	# ---------------------------------------------------------------- garrafas do expediente
+	var perks: ShiftPerks = main.perks
+	var options := perks.offer()
+	await wait(1.2)
+	check(GameManager.state == GameManager.State.PERK and options.size() == 3 and get_tree().paused,
+		"três garrafas aparecem e o expediente para")
+	await shot("08b_garrafas")
+	# O sorteio comum pode trazer o absinto (5%); aqui pega uma garrafa comum, porque
+	# o absinto é exercitado logo abaixo e não entra no sorteio com a hora dele ligada.
+	var plain_i := 0
+	for i in options.size():
+		if not options[i].get("rare", false):
+			plain_i = i
+			break
+	perks.pick(plain_i)
+	check(GameManager.is_playing() and ShiftPerks.active.size() == 1,
+		"pegar uma garrafa aplica o efeito e o expediente continua (%s)" % options[plain_i].name)
+	check(not BeverageDatabase.ids().has(&"absinto") and BeverageDatabase.get_beverage(&"absinto") != null,
+		"absinto existe mas fica fora do cardápio")
+	perks.offer(true)
+	await wait(1.6)
+	await shot("08c_garrafa_rara")
+	var rare_i := -1
+	for i in perks.pending.size():
+		if perks.pending[i].get("rare", false):
+			rare_i = i
+	check(rare_i >= 0, "a garrafa rara de absinto entra no sorteio")
+	perks.pick(rare_i)
+	await wait(0.5)
+	await shot("08d_absinto")
+	check(ShiftPerks.absinto_on() and perks.absinto_bottle != null, "absinto: a garrafa aparece no balcão")
+	Engine.time_scale = 4.0
+	await _wait_for(func() -> bool: return is_instance_valid(newcomer) and orders.has_order(newcomer), 30.0)
+	Engine.time_scale = 1.0
+	check(orders.has_order(newcomer) and orders.get_order(newcomer).beverage_id == &"absinto", "na hora do absinto o freguês pede absinto")
+	_aim_at(player, perks.absinto_bottle.global_position + Vector3(0, 0.2, 0))
+	await wait(0.4)
+	await shot("08e_absinto_garrafa")
+	var passed_before: int = GameManager.stats.passed_out
+	var money_before: int = GameManager.stats.money
+	player.set_held(HeldItem.glass(BeverageDatabase.get_beverage(&"absinto")))
+	await wait(0.3)
+	await shot("08f_absinto_copo")
+	newcomer.receive(player)
+	Engine.time_scale = 4.0
+	await _wait_for(func() -> bool: return GameManager.stats.passed_out > passed_before, 15.0)
+	Engine.time_scale = 1.0
+	check(GameManager.stats.passed_out > passed_before, "uma dose de absinto capota o freguês")
+	check(GameManager.stats.money - money_before >= ShiftPerks.ABSINTO_BONUS + 30, "capote de absinto rende extra (R$ %d)" % (GameManager.stats.money - money_before))
+	ShiftPerks.absinto_left = 0.01
+	await wait(0.5)
+	# A garrafa fica enquanto alguém ainda espera absinto; se outro freguês pediu
+	# durante a hora, o teste aguarda esse pedido fechar em vez de falhar.
+	var still_waiting := orders.count_of(&"absinto")
+	if still_waiting > 0:
+		print("  dbg: %d freguês(es) ainda esperando absinto; garrafa presente=%s" % [still_waiting, perks.absinto_bottle != null])
+		check(perks.absinto_bottle != null, "a garrafa de absinto fica enquanto alguém espera a dose")
+		Engine.time_scale = 4.0
+		await _wait_for(func() -> bool: return perks.absinto_bottle == null, 30.0)
+		Engine.time_scale = 1.0
+	check(perks.absinto_bottle == null, "passada a hora, a garrafa de absinto some")
 
 	# ---------------------------------------------------------------- fim de turno
 	main.shift.time_left = 0.2
@@ -390,16 +459,11 @@ func _run() -> void:
 	w.free()
 	r.free()
 
-	# a jukebox troca o rádio do boteco pelo phonk; sem ela a faixa padrão vale em qualquer tela
-	main.bar.has_jukebox = false
-	main._update_music()
-	check(AudioManager.music_name() == "music", "sem jukebox toca o rádio do boteco")
+	# a jukebox é só decoração: com ou sem ela toca o rádio do boteco
 	main.bar.has_jukebox = true
 	main._update_music()
-	check(AudioManager.music_name() == "music_jukebox", "com jukebox toca o phonk")
+	check(AudioManager.music_name() == "music", "com jukebox continua tocando o rádio do boteco")
 	main.bar.has_jukebox = false
-	main._update_music()
-	check(AudioManager.music_name() == "music", "tirar a jukebox devolve o rádio")
 
 	# desafio próprio de cada ponto (BarChallenge)
 	var ch: BarChallenge = main.challenge
@@ -422,8 +486,9 @@ func _run() -> void:
 	# monta cada ponto, sem e com todas as reformas, e confere que o bar fica jogável
 	main.bar.visible = false
 	# só um WorldEnvironment vale por vez: tira o do bar principal enquanto testa os outros
-	var main_env: WorldEnvironment = main.bar.find_children("*", "WorldEnvironment", false, false)[0]
-	main.bar.remove_child(main_env)
+	var main_env: WorldEnvironment = main.bar.find_children("*", "WorldEnvironment", true, false)[0]
+	var env_parent := main_env.get_parent()
+	env_parent.remove_child(main_env)
 	for loc_id: StringName in BarLocations.ORDER:
 		for full in [false, true]:
 			BarProgress.location = loc_id
@@ -432,9 +497,9 @@ func _run() -> void:
 				for u: Dictionary in BarProgress.UPGRADES:
 					BarProgress.levels[u.id] = BarProgress.max_level(u.id)
 			BarProgress.layout = {}
-			var b := BarBuilder.new()
+			var b := Bar.load_location(loc_id)
 			main.world.add_child(b)
-			b.build()
+			b.setup()
 			var ok := b.dispensers.size() == BeverageDatabase.drinks().size() and b.seats.size() == BarProgress.seat_count() \
 				and b.cash_register != null and b.prep_stations.size() == 3
 			check(ok, "%s %s: monta com %d banquetas e todas as garrafas" % [loc_id, "reformado" if full else "original", b.seats.size()])
@@ -445,10 +510,31 @@ func _run() -> void:
 				_aim_at(player, Vector3(0, 1.4, 4.5))
 				await wait(0.4)
 				await shot("12_%s_%s" % [loc_id, "full" if full else "base"])
+			if full:
+				# a garrafa de absinto cabe no balcão deste ponto, ao alcance do barman
+				var absinto := ShiftPerks.make_bottle(b)
+				player.global_position = b.player_spawn
+				var on_counter := false
+				for ps: PrepStation in b.prep_stations:
+					on_counter = on_counter or absf(ps.position.y - absinto.position.y) < 0.05
+				var reach := Vector2(absinto.position.x - player.global_position.x, absinto.position.z - player.global_position.z).length()
+				check(on_counter and reach < 2.0, "%s: garrafa de absinto no balcão, ao alcance (%.1f m)" % [loc_id, reach])
+				if shots:
+					_aim_at(player, absinto.global_position + Vector3(0, 0.2, 0))
+					await wait(0.8)
+					await shot("13_absinto_%s" % loc_id)
 			b.queue_free()
 			await get_tree().process_frame
 	main.bar.visible = true
-	main.bar.add_child(main_env)
+	env_parent.add_child(main_env)
+	if shots:
+		# a rua do boteco (casas, carros, calçada) vista da porta
+		for view: Array in [["a", Vector3(3.0, 0.05, 8.2), Vector3(-9.0, 2.5, 18.0)], ["b", Vector3(3.0, 0.05, 8.2), Vector3(14.0, 2.0, 18.0)],
+				["c", Vector3(-2.0, 0.05, 12.0), Vector3(6.0, 0.6, 10.0)]]:
+			player.global_position = view[1]
+			_aim_at(player, view[2])
+			await wait(0.4)
+			await shot("14_rua_%s" % view[0])
 
 	print("=== RESULTADO: %d ok, %d falhas ===" % [passes, failures.size()])
 	for f in failures:
@@ -456,6 +542,24 @@ func _run() -> void:
 	print("AUTOTEST " + ("PASS" if failures.is_empty() else "FAIL"))
 	Engine.time_scale = 1.0
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+
+## Foto de fora do balcão (lado dos fregueses), para conferir poses e contatos.
+func _side_shot(file: String, target: Vector3, offset := Vector3(1.3, 0.35, 1.5)) -> void:
+	if not shots:
+		return
+	var cam := Camera3D.new()
+	cam.fov = 55.0
+	main.world.add_child(cam)
+	cam.global_position = target + offset
+	cam.look_at(target)
+	var before := get_viewport().get_camera_3d()
+	cam.make_current()
+	await wait(0.15)
+	await shot(file)
+	if before:
+		before.make_current()
+	cam.queue_free()
 
 
 func _send_interact(down: bool) -> void:
@@ -466,11 +570,14 @@ func _send_interact(down: bool) -> void:
 
 
 func _press_interact() -> void:
-	var ev := InputEventAction.new()
-	ev.action = &"interact"
-	ev.pressed = true
-	Input.parse_input_event(ev)
-	await get_tree().physics_frame
+	# Se a janela perde o foco, o Godot solta todas as teclas e o aperto se perde antes
+	# de o jogo ler; nesse caso o teste aperta de novo.
+	for attempt in 3:
+		_send_interact(true)
+		await get_tree().physics_frame
+		if Input.is_action_pressed("interact"):
+			break
+		print("  dbg: E solto pelo SO antes de o jogo ler, apertando de novo")
 	await get_tree().physics_frame
 	var up := InputEventAction.new()
 	up.action = &"interact"

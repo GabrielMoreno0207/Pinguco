@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/parede.gdshader" id="1_61a1v"]
+
+[resource]
+resource_name = "parede_praia_nova"
+render_priority = 0
+shader = ExtResource("1_61a1v")
+shader_parameter/tile_a = Color(1, 0.97, 0.9, 1)
+shader_parameter/tile_b = Color(1, 0.55, 0.42, 1)
+shader_parameter/paint = Color(0.6, 0.9, 0.92, 1)
+shader_parameter/stripe = Color(1, 0.75, 0.25, 1)
+shader_parameter/tile_top = 1.1
+shader_parameter/tile_size = null
+shader_parameter/grime = 0.0

@@ -24,7 +24,7 @@ ROOT = r"C:/Pinguco"
 sys.path.insert(0, os.path.join(ROOT, "tools", "blender"))
 import common
 importlib.reload(common)
-from common import (lathe, loft, join, export_glb, preview_material, clear_scene, TAU,
+from common import (lathe, loft, join, export_glb, clear_scene, TAU, T, TX, GL, FL, EXT, dark, light,
                     G, gtube, mesh, ring_y, gbox, gcyl, gsphere, grot)
 
 OUT = os.path.join(ROOT, "assets", "models", "outside")
@@ -389,28 +389,68 @@ def ac_unit():
     return [box, fan]
 
 
-# =================================================================== montagem
-
-PREVIEW = {
-    "wall": (0.95, 0.75, 0.45), "trim": (0.95, 0.93, 0.85), "roof": (0.75, 0.3, 0.18), "window": (1.0, 0.8, 0.45),
-    "window_dark": (0.2, 0.25, 0.35), "frame": (0.25, 0.22, 0.22), "door": (0.5, 0.28, 0.15), "steel": (0.6, 0.62, 0.66),
-    "awning": (0.85, 0.2, 0.2), "sign": (0.15, 0.4, 0.75), "tank": (0.2, 0.45, 0.85), "gate": (0.9, 0.85, 0.7),
-    "body": (0.9, 0.3, 0.25), "glass": (0.6, 0.8, 0.95), "tire": (0.1, 0.1, 0.1), "hub": (0.8, 0.8, 0.82),
-    "chrome": (0.8, 0.8, 0.82), "headlight": (1.0, 0.95, 0.7), "taillight": (0.9, 0.15, 0.1), "pole": (0.7, 0.7, 0.68),
-    "arm": (0.45, 0.45, 0.48), "insulator": (0.4, 0.6, 0.45), "transformer": (0.5, 0.52, 0.55), "lamp": (1.0, 0.85, 0.5),
-    "trunk": (0.45, 0.3, 0.2), "leaves": (0.25, 0.55, 0.22), "curb": (0.7, 0.7, 0.68), "bench": (0.55, 0.35, 0.2),
-    "panel": (0.95, 0.9, 0.6), "shell": (1.0, 0.55, 0.1), "phone": (0.25, 0.25, 0.3), "wood": (0.6, 0.42, 0.25),
-    "cabin": (0.95, 0.3, 0.2), "flag": (0.95, 0.85, 0.2), "hull": (0.2, 0.5, 0.75), "stripe": (0.95, 0.3, 0.2),
-    "canopy": (1.0, 0.45, 0.3), "canopy2": (0.98, 0.97, 0.92), "chair": (0.9, 0.9, 0.9), "fabric": (0.2, 0.6, 0.75),
-    "rock": (0.5, 0.48, 0.45), "facade": (0.3, 0.32, 0.42), "detail": (0.5, 0.5, 0.55), "beacon": (1.0, 0.15, 0.1),
-    "legs": (0.4, 0.4, 0.42), "box": (0.85, 0.85, 0.82), "fan": (0.3, 0.3, 0.32),
-}
-
 MODELS = {
     "house_sobrado": house_sobrado, "house_terrea": house_terrea, "shop_padaria": shop_padaria,
     "shop_lanchonete": shop_lanchonete, "car": car, "power_pole": power_pole, "tree": tree, "bus_stop": bus_stop,
     "orelhao": orelhao, "lifeguard_tower": lifeguard_tower, "boat": boat, "beach_umbrella": beach_umbrella, "rock": rock,
     "tower_a": tower_a, "tower_b": tower_b, "tower_c": tower_c, "water_tank": water_tank, "ac_unit": ac_unit,
+}
+
+
+# ------------------------------------------------------------------- materiais
+# Cada modelo sai com a cor "padrão" dele. Onde o jogo quer outra cor (as casas da rua, os
+# carros, os guarda-sóis), a cena do Godot troca o material daquela peça na instância.
+
+def house_paint(wall, accent=(1.0, 1.0, 1.0)):
+    return {"wall": TX("reboco", wall), "trim": T((0.95, 0.93, 0.86), True, 0.8), "roof": TX("telha", (0.78, 0.33, 0.2)),
+            "window": T((1.0, 0.82, 0.48), False, 0.5, 1.6), "window_dark": T((0.16, 0.2, 0.3), False, 0.3),
+            "frame": T((0.22, 0.2, 0.2), True, 0.6), "door": TX("madeira", (0.5, 0.3, 0.16)),
+            "steel": TX("portao", (0.58, 0.6, 0.64)), "awning": T(accent, True, 0.7), "sign": T(accent, True, 0.7),
+            "tank": T((0.25, 0.5, 0.88), True, 0.6), "gate": TX("portao", dark(wall, 0.15))}
+
+
+def car_paint(color):
+    return {"body": TX("lataria", color), "roof": TX("lataria", light(color, 0.15)),
+            "glass": T((0.35, 0.5, 0.65), True, 0.2), "tire": T((0.1, 0.1, 0.1), True, 0.9),
+            "hub": T((0.82, 0.82, 0.85), False, 0.3), "chrome": T((0.82, 0.82, 0.85), True, 0.3),
+            "headlight": T((1.0, 0.95, 0.75), False, 0.5, 2.0), "taillight": T((0.95, 0.15, 0.1), False, 0.5, 1.0)}
+
+
+def umbrella_paint(color):
+    return {"canopy": T(color, True, 0.7), "canopy2": T((0.98, 0.97, 0.92), True, 0.7),
+            "pole": T((0.9, 0.9, 0.88), True, 0.5), "chair": T((0.9, 0.9, 0.92), True, 0.4),
+            "fabric": T(dark(color, 0.1), True, 0.8)}
+
+
+TOWER = {"facade": EXT("predio", (0.3, 0.32, 0.42)), "roof": T((0.22, 0.22, 0.26), True, 0.9),
+         "detail": T((0.45, 0.45, 0.5), True, 0.5), "beacon": T((1.0, 0.15, 0.1), False, 0.5, 4.0)}
+
+PAINT = {
+    "house_sobrado": house_paint((0.55, 0.78, 0.6)),
+    "house_terrea": house_paint((0.98, 0.62, 0.5)),
+    "shop_padaria": house_paint((0.98, 0.88, 0.62), (0.85, 0.2, 0.2)),
+    "shop_lanchonete": house_paint((0.62, 0.75, 0.95), (0.95, 0.75, 0.2)),
+    "car": car_paint((0.95, 0.35, 0.25)),
+    "power_pole": {"pole": T((0.72, 0.72, 0.7), True, 0.9), "arm": T((0.42, 0.42, 0.45), True, 0.6),
+                   "insulator": T((0.45, 0.65, 0.5), False, 0.4), "transformer": T((0.5, 0.52, 0.56), True, 0.5),
+                   "lamp": T((1.0, 0.85, 0.55), False, 0.5, 3.0)},
+    "tree": {"trunk": TX("casca", (0.45, 0.3, 0.2)), "leaves": TX("folhagem", (0.28, 0.58, 0.25)),
+             "curb": T((0.72, 0.72, 0.7), True, 0.9)},
+    "bus_stop": {"frame": T((0.3, 0.32, 0.36), True, 0.5), "roof": T((0.25, 0.45, 0.75), True, 0.6),
+                 "bench": TX("madeira", (0.6, 0.38, 0.2)), "panel": T((1.0, 0.92, 0.65), False, 0.5, 1.4),
+                 "glass": GL((0.8, 0.95, 1.0), 0.2)},
+    "orelhao": {"shell": T((1.0, 0.55, 0.12), True, 0.6), "pole": T((0.5, 0.5, 0.52), True, 0.5),
+                "phone": T((0.2, 0.22, 0.26), True, 0.5)},
+    "lifeguard_tower": {"wood": TX("madeira", (0.62, 0.45, 0.28)), "cabin": T((0.95, 0.3, 0.2), True, 0.7),
+                        "roof": T((0.98, 0.95, 0.88), True, 0.7), "pole": T((0.85, 0.85, 0.85), True, 0.5),
+                        "flag": T((0.95, 0.85, 0.2), True, 0.7)},
+    "boat": {"hull": T((0.2, 0.52, 0.78), True, 0.6), "stripe": T((0.98, 0.35, 0.22), True, 0.6),
+             "wood": TX("madeira", (0.6, 0.42, 0.25))},
+    "beach_umbrella": umbrella_paint((1.0, 0.45, 0.3)),
+    "rock": {"rock": T((0.5, 0.47, 0.44), True, 0.9)},
+    "tower_a": TOWER, "tower_b": TOWER, "tower_c": TOWER,
+    "water_tank": {"tank": T((0.25, 0.5, 0.85), True, 0.6), "legs": T((0.35, 0.35, 0.38), True, 0.5)},
+    "ac_unit": {"box": T((0.86, 0.86, 0.84), True, 0.6), "fan": T((0.25, 0.25, 0.28), True, 0.5)},
 }
 
 GROUPS = {
@@ -423,31 +463,16 @@ WIDTH = {"house_sobrado": 7, "house_terrea": 6.5, "shop_padaria": 7.5, "shop_lan
          "tower_a": 12, "tower_b": 16, "tower_c": 12, "water_tank": 2.5, "ac_unit": 1.5}
 
 
-def _paint(objs):
-    for o in objs:
-        key = o.name.split(".")[0].split("__")[-1]
-        if key in PREVIEW:
-            alpha = 0.35 if key == "glass" else 1.0
-            emit = 2.0 if key in ("window", "lamp", "beacon", "headlight", "panel") else 0.0
-            preview_material(o, PREVIEW[key], alpha, 0.0, 0.6, emit)
-
-
-def build_all():
-    files = []
-    for name, fn in MODELS.items():
-        clear_scene()
-        objs = export_glb(os.path.join(OUT, name + ".glb"), fn())
-        _paint(objs)
-        common.save_copy(os.path.join(BLEND_DIR, name + ".blend"))
-        files.append(name)
+def build_all(only=None):
+    files = common.build_models(MODELS, PAINT, OUT, BLEND_DIR, only)
+    if only:
+        return files
     for group, names in GROUPS.items():
         clear_scene()
         x = 0.0
         for n in names:
             x += WIDTH[n] / 2
-            objs = common.bake(MODELS[n]())
-            _paint(objs)
-            for o in objs:
+            for o in common.built(MODELS, PAINT, n):
                 o.name = "%s__%s" % (n, o.name)
                 o.location = G(x, 0, 0)
             x += WIDTH[n] / 2
@@ -457,4 +482,5 @@ def build_all():
     return files
 
 
-result = build_all()
+if not globals().get("PINGUCO_NO_BUILD"):
+    result = build_all(globals().get("PINGUCO_ONLY"))

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/bottle_dispenser.gd" id="1_ke00m"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/refrigerante.glb" id="2_4modv"]
+[ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="3_5ph8i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rwjqt"]
+size = Vector3(0.2, 0.45, 0.2)
+
+[node name="Dispenser_refrigerante" type="Area3D" unique_id=909589068]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_ke00m")
+beverage_id = &"refrigerante"
+
+[node name="Model" parent="." unique_id=1598275639 instance=ExtResource("2_4modv")]
+
+[node name="Forma" type="CollisionShape3D" parent="." unique_id=959772617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_rwjqt")
+
+[node name="Tag" type="Label3D" parent="." unique_id=878686821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035, 0.12)
+pixel_size = 0.0015
+double_sided = false
+modulate = Color(1, 0.98, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "REFRIGERANTE"
+font = ExtResource("3_5ph8i")
+font_size = 22
+outline_size = 6

@@ -23,7 +23,7 @@ var id: StringName = &""
 ## Liga/desliga os eventos automáticos (o autoteste dispara na mão).
 var enabled := true
 var clock := 0.0
-var bar: BarBuilder
+var bar: Bar
 ## Intensidade da luz de balada (0 = luz normal, 1 = drop no talo).
 var party := 0.0
 var _next_event := 0.0

@@ -1,16 +1,20 @@
 extends Node
-## Cena principal: monta o mundo, conecta os sistemas e controla o fluxo
+## Cena principal: põe o bar do ponto atual no mundo, conecta os sistemas e controla o fluxo
 ## abertura/menu → turno → pausa → resultados → bar fechado (caixa, caderninho, arrumação).
+## O cenário de cada ponto é uma cena (scenes/bars/boteco.tscn, praia.tscn, rooftop.tscn).
+## A main.tscn já traz o boteco em World/Bar para você ver o jogo montado no editor; se o
+## save está em outro ponto, ele é trocado pela cena certa ao rodar.
 ## Comprar reforma ou mudar de ponto vale no próximo carregamento da cena.
 
 var world: Node3D
-var bar: BarBuilder
+var bar: Bar
 var player: PlayerController
 var order_system: OrderSystem
 var shift: ShiftManager
 var spawner: CustomerSpawner
 var hud: HUDController
 var challenge: BarChallenge
+var perks: ShiftPerks
 ## Câmera que passeia pelo bar atrás do menu principal.
 var menu_cam: Camera3D
 var _menu_t := 0.0
@@ -20,22 +24,40 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	randomize()
 	var args := OS.get_cmdline_user_args()
-	if args.has("--autotest") or args.has("--bench"):
+	if args.has("--autotest") or args.has("--bench") or args.has("--trailer"):
 		GameManager.set_meta("autotest", true)
+	if args.has("--trailer"):
+		# o diretor do trailer escolhe o ponto e se ele já está todo reformado
+		for a: String in args:
+			if a.begins_with("--loc="):
+				BarProgress.location = StringName(a.trim_prefix("--loc="))
+		if args.has("--full"):
+			for u: Dictionary in BarProgress.UPGRADES:
+				BarProgress.levels[u.id] = BarProgress.max_level(u.id)
 	if args.has("--gallery"):
 		# vitrine de modelos (garrafas, símbolos e fregueses) para conferir o visual
 		GameManager.set_meta("autotest", true)
+		if has_node("World"):
+			get_node("World").free()
 		add_child(load("res://scripts/tests/gallery.gd").new())
 		return
-	world = Node3D.new()
-	world.name = "World"
+	world = get_node_or_null("World") as Node3D
+	if world == null:
+		world = Node3D.new()
+		world.name = "World"
+		add_child(world)
 	world.process_mode = Node.PROCESS_MODE_PAUSABLE
-	add_child(world)
 
-	bar = BarBuilder.new()
-	bar.name = "Bar"
-	world.add_child(bar)
-	bar.build()
+	# o bar que veio na cena serve se for o do ponto atual; senão entra a cena do ponto
+	bar = world.get_node_or_null("Bar") as Bar
+	if bar == null or bar.scene_file_path != Bar.SCENE_DIR + String(BarProgress.location) + ".tscn":
+		if bar:
+			world.remove_child(bar)
+			bar.free()
+		bar = Bar.load_current()
+		bar.name = "Bar"
+		world.add_child(bar)
+	bar.setup()
 
 	order_system = OrderSystem.new()
 	order_system.name = "OrderSystem"
@@ -61,10 +83,18 @@ func _ready() -> void:
 
 	player = PlayerController.new()
 	player.name = "Player"
-	player.collision_mask = BarBuilder.WORLD_LAYER | BarBuilder.PLAYER_BLOCK_LAYER
+	player.collision_mask = Bar.WORLD_LAYER | Bar.PLAYER_BLOCK_LAYER
 	world.add_child(player)
 	player.global_position = bar.player_spawn
 	player.rotation.y = PI # começa de frente para o balcão/clientes
+
+	perks = ShiftPerks.new()
+	perks.name = "ShiftPerks"
+	perks.shift = shift
+	perks.order_system = order_system
+	perks.bar = bar
+	perks.player = player
+	world.add_child(perks)
 
 	menu_cam = Camera3D.new()
 	menu_cam.name = "MenuCamera"
@@ -91,6 +121,11 @@ func _ready() -> void:
 	bar.cash_register.shop_requested.connect(func() -> void: GameManager.set_state(GameManager.State.SHOP))
 
 	challenge.announced.connect(hud.show_banner)
+	perks.offered.connect(hud.show_perk_offer)
+	perks.picked.connect(hud.on_perk_picked)
+	perks.absinto_started.connect(hud.start_absinto)
+	perks.absinto_ended.connect(hud.end_absinto)
+	hud.perk_chosen.connect(perks.pick)
 	spawner.customer_spawned.connect(hud.add_customer_bubble)
 	shift.shift_ended.connect(_on_shift_ended)
 	shift.tick.connect(func(_s: float, _c: String) -> void: bar.set_clock(lerpf(18.0, 26.0, shift.progress())))
@@ -104,6 +139,8 @@ func _ready() -> void:
 		add_child(t)
 	elif args.has("--bench"):
 		add_child(load("res://scripts/tests/bench.gd").new())
+	elif args.has("--trailer"):
+		add_child(load("res://scripts/tests/trailer.gd").new())
 	elif GameManager.get_meta("skip_menu", false):
 		GameManager.set_meta("skip_menu", false)
 		_start_shift()
@@ -118,16 +155,15 @@ func _ready() -> void:
 	_update_music()
 
 
-## A jukebox é a fonte do phonk: instalada (nível 2 da decoração), ela toma conta do som
-## do bar. Sem ela toca o "rádio" do boteco, que é a faixa padrão em qualquer tela.
+## O "rádio" do boteco é a única faixa, em qualquer tela (a jukebox é só decoração).
 func _update_music() -> void:
-	var jukebox := bar != null and bar.has_jukebox
-	AudioManager.play_music("music_jukebox" if jukebox else "music")
+	AudioManager.play_music("music")
 
 
 func _start_shift() -> void:
 	GameManager.reset_stats()
 	GameManager.set_state(GameManager.State.PLAYING)
+	perks.start()
 	shift.start()
 	spawner.start()
 	var ch: Dictionary = BarProgress.loc().get("challenge", {})

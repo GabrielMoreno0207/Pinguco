@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/tv.gdshader" id="1_cd4pm"]
+
+[resource]
+resource_name = "tv_tubo"
+render_priority = 0
+shader = ExtResource("1_cd4pm")
+shader_parameter/goal = null
+shader_parameter/crt = 1.0
+shader_parameter/aspect = 1.3157894736842106

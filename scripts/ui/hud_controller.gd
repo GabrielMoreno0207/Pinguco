@@ -15,6 +15,8 @@ signal reset_requested
 signal menu_requested
 ## Caderninho → mudar o bar para o próximo ponto.
 signal move_requested
+## O jogador pegou uma das três garrafas do expediente (índice 0..2).
+signal perk_chosen(index: int)
 
 var _root: Control
 var _money: Label
@@ -66,6 +68,9 @@ var _hud_layer: Control
 var _cust_cache := ""
 var _menu_fade: ColorRect
 var _player: PlayerController
+var _perk_screen: PerkScreen
+var _perk_list: VBoxContainer
+var _absinto_fx: AbsintoFx
 
 
 func _ready() -> void:
@@ -83,6 +88,7 @@ func _ready() -> void:
 	_build_held()
 	_build_customer_panel()
 	_build_banner()
+	_build_perks()
 	# corte preto entre os planos da câmera do menu (fica atrás dos botões)
 	_menu_fade = ColorRect.new()
 	_menu_fade.color = Color(0, 0, 0, 0)
@@ -298,6 +304,47 @@ func _build_banner() -> void:
 	_banner_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(_banner_msg)
 	_banner.visible = false
+
+
+## Garrafas do expediente: a lista das que já foram pegas (à esquerda), a animação do
+## absinto e a tela de escolha (ver ShiftPerks, PerkScreen e AbsintoFx).
+func _build_perks() -> void:
+	_absinto_fx = AbsintoFx.new()
+	_hud_layer.add_child(_absinto_fx)
+	_hud_layer.move_child(_absinto_fx, 0)
+	_perk_list = VBoxContainer.new()
+	_perk_list.add_theme_constant_override("separation", 2)
+	_perk_list.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_perk_list.position = Vector2(26, 150)
+	_perk_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud_layer.add_child(_perk_list)
+	_perk_screen = PerkScreen.new()
+	_root.add_child(_perk_screen)
+	_perk_screen.chosen.connect(func(i: int) -> void: perk_chosen.emit(i))
+
+
+func show_perk_offer(options: Array) -> void:
+	_perk_screen.show_offer(options)
+
+
+## A garrafa escolhida entra na lista e o efeito aparece escrito na tela.
+func on_perk_picked(perk: Dictionary) -> void:
+	var rare: bool = perk.get("rare", false)
+	var color := AbsintoFx.NEON if rare else (Color(0.55, 0.95, 0.5) if perk.good else Color(1.0, 0.5, 0.45))
+	var l := UiTheme.outlined(UiTheme.label(("+ " if perk.good else "– ") + String(perk.name), 20, color), UiTheme.INK, 6)
+	_perk_list.add_child(l)
+	if not rare:
+		show_banner(String(perk.name).to_upper(), perk.desc)
+		_banner_title.add_theme_color_override("font_color", UiTheme.GREEN if perk.good else UiTheme.RED)
+		AudioManager.play("correct" if perk.good else "wrong", 1.0, -3.0)
+
+
+func start_absinto(_seconds: float) -> void:
+	_absinto_fx.start()
+
+
+func end_absinto() -> void:
+	_absinto_fx.stop()
 
 
 func _screen_base(bg_alpha := 0.72) -> Control:
@@ -590,6 +637,7 @@ func _build_options_screen() -> void:
 
 ## Faixa grande no topo da tela (freguês capotou, bar novo...).
 func show_banner(title: String, message: String) -> void:
+	_banner_title.add_theme_color_override("font_color", UiTheme.RED)
 	_banner_title.text = title
 	_banner_msg.text = message
 	_banner.visible = true
@@ -745,7 +793,16 @@ func _on_state_changed(state: GameManager.State) -> void:
 	_options_screen.visible = false
 	_results.visible = state == GameManager.State.RESULTS
 	_shop.visible = state == GameManager.State.SHOP
-	_hud_layer.visible = state in [GameManager.State.PLAYING, GameManager.State.PAUSED, GameManager.State.CLOSED]
+	_hud_layer.visible = state in [GameManager.State.PLAYING, GameManager.State.PAUSED, GameManager.State.CLOSED,
+		GameManager.State.PERK]
+	if state != GameManager.State.PERK:
+		_perk_screen.visible = false
+	if state == GameManager.State.PLAYING and ShiftPerks.active.is_empty():
+		# expediente novo: some a lista de garrafas e a animação do absinto do anterior
+		for c in _perk_list.get_children():
+			c.queue_free()
+		if not ShiftPerks.absinto_on():
+			_absinto_fx.stop()
 	_bubbles.visible = state != GameManager.State.MENU
 	_toasts.visible = state != GameManager.State.MENU
 	_closed_note.visible = state == GameManager.State.CLOSED
