@@ -2181,7 +2181,7 @@ metadata/min_level = 0
 metadata/max_level = 0
 
 [node name="TV" type="Node3D" parent="Decoracao/TV_de_tubo" unique_id=1271594470]
-transform = Transform3D(-0.7295372, 0, -0.6839411, 0, 1, 0, 0.6839411, 0, -0.7295372, 3, 2.22, 2.2)
+transform = Transform3D(-0.42261833, 0, -0.90630776, 0, 1, 0, 0.90630776, 0, -0.42261833, 5.48, 2.35, 0.5)
 
 [node name="TvCrt" parent="Decoracao/TV_de_tubo/TV" unique_id=430708934 instance=ExtResource("64_wdqla")]
 
@@ -2202,7 +2202,7 @@ metadata/upgrade = "tv"
 metadata/min_level = 1
 
 [node name="TV" type="Node3D" parent="Decoracao/TVs_de_tela_grande" unique_id=1317534486]
-transform = Transform3D(-0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, -0.7071068, 3.6, 2.22, 2.6)
+transform = Transform3D(-0.42261833, 0, -0.90630776, 0, 1, 0, 0.90630776, 0, -0.42261833, 5.78, 2.3, 0.5)
 
 [node name="TvFlat" parent="Decoracao/TVs_de_tela_grande/TV" unique_id=2097536387 instance=ExtResource("66_0a6i8")]
 
@@ -2218,7 +2218,7 @@ light_energy = 0.35
 omni_range = 2.5
 
 [node name="TV2" type="Node3D" parent="Decoracao/TVs_de_tela_grande" unique_id=1399855125]
-transform = Transform3D(-0.6556867, 0, 0.7550331, 0, 1, 0, -0.7550331, 0, -0.6556867, -3.8, 2.42, 2.3)
+transform = Transform3D(-0.42261833, 0, 0.90630776, 0, 1, 0, -0.90630776, 0, -0.42261833, -5.78, 2.3, 0.5)
 
 [node name="TvFlat" parent="Decoracao/TVs_de_tela_grande/TV2" unique_id=1273886006 instance=ExtResource("66_0a6i8")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)

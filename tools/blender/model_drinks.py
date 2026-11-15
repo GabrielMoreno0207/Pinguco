@@ -21,16 +21,8 @@ ROOT = r"C:/Pinguco"
 sys.path.insert(0, os.path.join(ROOT, "tools", "blender"))
 import common
 importlib.reload(common)
-from common import (lathe, loft, tube, box, join, export_glb, clear_scene, TAU, T, FL, dark, light, painted, Kit,
+from common import (lathe, loft, tube, box, join, export_glb, clear_scene, TAU, T, GL, FL, dark, light, painted, Kit,
                     G, mesh, gbox, gsphere, gcone, gtorus, gflat, gmove)
-
-
-
-def GL(color, alpha=0.35, outline=False, tag="", prio=0):
-    """Aqui todo vidro é peça fechada (garrafa, jarra, copo, gelo, gota): só as faces da
-    frente, para a parede do fundo não manchar a da frente (ver common.GL)."""
-    return common.GL(color, alpha, outline, tag, prio, cull=True)
-
 
 OUT = os.path.join(ROOT, "assets", "models", "drinks")
 BLEND_DIR = os.path.join(ROOT, "art", "blender", "drinks")
@@ -298,16 +290,6 @@ def disc(name, r, h, center, seg=20):
     return gcone(name, r, r, h, (center[0], center[1] - h / 2, center[2]), seg=seg)
 
 
-def ring_band(name, r, h, center, seg=32, r_top=None, thick=0.0006):
-    """Faixa em volta do recipiente: um anel fino e ABERTO (sem tampas), centrado em
-    `center`. Rótulo feito de cilindro cheio deixa as tampas dentro da garrafa, e elas
-    aparecem através do vidro como um disco riscado."""
-    rt = r if r_top is None else r_top
-    o = lathe(name, [(r - thick, 0), (r, 0), (rt, h), (rt - thick, h), (r - thick, 0)], seg=seg, smooth_it=0)
-    o.location = G(center[0], center[1] - h / 2, center[2])
-    return o
-
-
 def rod_at(name, r, h, pos, euler=(0, 0, 0), seg=6, r_top=None):
     """Cilindro centrado em `pos` e girado (canudos, paus de canela, rodelas)."""
     o = gcone(name, r, r if r_top is None else r_top, h, (0, -h / 2, 0), seg=seg)
@@ -386,9 +368,9 @@ def round_label(kit, bev, radius, y, h, band=True, paper=None):
     """Rótulo de garrafa redonda: faixa de papel com listras na cor da bebida, e o
     medalhão e a letra colados na curva."""
     if band:
-        kit.add("label", T(paper or PAPER, False), ring_band("paper", radius, h, (0, y, 0), 32))
+        kit.add("label", T(paper or PAPER, False), disc("paper", radius, h, (0, y, 0), 32))
         for s in (1, -1):
-            kit.add("label_stripe", T(accent(bev), False), ring_band("st", radius + 0.0008, h * 0.12, (0, y + s * h * 0.44, 0), 32, thick=0.0014))
+            kit.add("label_stripe", T(accent(bev), False), disc("st", radius + 0.0008, h * 0.12, (0, y + s * h * 0.44, 0), 32))
     br = min(h * 0.36, radius * 0.46)
     a_badge, a_letter = -0.42, 0.5
     badge(kit, bev, (math.sin(a_badge) * (radius + 0.002), y, math.cos(a_badge) * (radius + 0.002)), br, (0, a_badge, 0))
@@ -400,10 +382,9 @@ def flat_label(kit, bev, pos, size):
     kit.add("label", T(PAPER, False), cube_at("paper", (size[0], size[1], 0.002), pos))
     kit.add("label_stripe", T(accent(bev), False),
             cube_at("st", (size[0], size[1] * 0.12, 0.003), (pos[0], pos[1] + size[1] * 0.42, pos[2])))
-    # medalhão e letra lado a lado, cabendo na largura do rótulo (antes um montava no outro)
-    br = min(size[1] * 0.3, size[0] * 0.21)
-    badge(kit, bev, (pos[0] - size[0] * 0.24, pos[1] - size[1] * 0.03, pos[2] + 0.002), br)
-    letter(kit, bev, (pos[0] + size[0] * 0.24, pos[1] - size[1] * 0.03, pos[2] + 0.003), br)
+    br = size[1] * 0.3
+    badge(kit, bev, (pos[0] - size[0] * 0.2, pos[1] - size[1] * 0.03, pos[2] + 0.002), br)
+    letter(kit, bev, (pos[0] + size[0] * 0.25, pos[1] - size[1] * 0.03, pos[2] + 0.003), br)
 
 
 def stand_sign(kit, bev, pos, s=1.0):
@@ -567,7 +548,7 @@ def _longneck(kit, bev):
     cap = (0.2, 0.45, 0.95) if bev["id"] == "agua" else (0.88, 0.72, 0.2)
     p = _take(kit, longneck(), {"glass": GL(bc, 0.45 if clear else 0.88, True),
                                 "liquid": T(c, False, 0.2) if clear else None, "cap": T(cap, True, 0.3)})
-    kit.add("neck_label", T(dark(c, 0.15), False), ring_band("n", 0.024, 0.03, (0, 0.27, 0), 24, r_top=0.021))
+    kit.add("neck_label", T(dark(c, 0.15), False), gcone("n", 0.024, 0.021, 0.03, (0, 0.255, 0), seg=24))
     round_label(kit, bev, 0.048, 0.095, 0.1)
     shine(kit, p["glass"], 0.15, 0.225)
     if bev["station"] == "fridge":
@@ -619,7 +600,7 @@ def _jar(kit, bev):
             strawberry(kit, (math.cos(a) * 0.04, 0.19, math.sin(a) * 0.04), 0.022)
         kit.add("straw", T((1, 0.3, 0.5), False), rod_at("straw", 0.005, 0.22, (0.03, 0.23, 0.0), (0, 0, -0.3)))
     shine(kit, p["glass"], 0.13, 0.175)
-    round_label(kit, bev, 0.0872, 0.09, 0.07)  # 2 mm de folga do vidro: colado nele, o verso do rótulo treme
+    round_label(kit, bev, 0.086, 0.09, 0.07)
 
 
 def _pot(kit, bev):
@@ -640,7 +621,7 @@ def _can(kit, bev):
     # corpo pintado, pescoço e fundo de alumínio, anel de abrir e a faixa branca de refri
     p = _take(kit, can(), {"can": T(tuple(bev["bottle_color"]), True, 0.3), "metal": T((0.82, 0.82, 0.85), True, 0.25),
                            "tab": T((0.72, 0.72, 0.77), False, 0.25)})
-    kit.add("label", T(PAPER, False), ring_band("band", 0.0418, 0.018, (0, 0.11, 0), 32))
+    kit.add("label", T(PAPER, False), disc("band", 0.0418, 0.018, (0, 0.11, 0), 32))
     round_label(kit, bev, 0.0418, 0.065, 0.06, band=False)
     droplets(kit, 0.0418, 0.02, 0.13)
     shine(kit, p["can"], 0.02, 0.095)
@@ -808,25 +789,12 @@ def snack_tray(bev_id):
 GLASS_TOP = 0.016 + 0.085  # nível do líquido com o copo cheio
 
 
-CUP = GL((0.84, 0.95, 1.0), 0.3)
-
-
-def cup_marks(kit, cup, pos=(0, 0, 0), with_shine=True):
-    """O que faz o copo vazio aparecer em cima do balcão: borda clara, fundo grosso mais
-    opaco e o reflexo do vidro (sem isso ele sumia contra a madeira)."""
-    kit.add("fx_rim", FL((1, 1, 1), 0.8), gtorus("rim", 0.0397, 0.0021, (pos[0], pos[1] + 0.1122, pos[2]), seg=32, tube=6))
-    kit.add("fx_base", GL((0.78, 0.92, 1.0), 0.5, prio=-3), disc("base", 0.029, 0.011, (pos[0], pos[1] + 0.0085, pos[2]), 24))
-    if with_shine:
-        shine(kit, cup, 0.032, 0.082, -0.6)
-
-
 def glass():
     """Copo americano. O líquido ("liquid") nasce na origem: o jogo sobe ele para dentro do
     copo, pinta com a cor da bebida e estica conforme a dose; "surface" é a superfície."""
     kit = Kit()
-    p = _take(kit, copo(), {"cup": CUP, "liquid": T((1, 1, 1), False, 0.2)})
+    _take(kit, copo(), {"cup": GL((0.88, 0.96, 1.0), 0.2), "liquid": T((1, 1, 1), False, 0.2)})
     kit.add("surface", T((1, 1, 1), False, 0.1), disc("surface", 0.0336, 0.002, (0, 0, 0), 32))
-    cup_marks(kit, p["cup"])
     return kit.done()
 
 
@@ -843,8 +811,7 @@ def glass_stack():
                 bpy.data.objects.remove(o, do_unlink=True)
                 continue
             gmove(o, pos)
-            kit.add("cup", CUP, o)
-            cup_marks(kit, o, pos, False)
+            kit.add("cup", GL((0.88, 0.96, 1.0), 0.2), o)
     return kit.done()
 
 

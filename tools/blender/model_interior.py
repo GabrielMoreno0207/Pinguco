@@ -407,8 +407,7 @@ def cash_register():
 def prep_mat():
     """Tapetinho de borracha de bar (área de preparo)."""
     mat = gbox("mat", (0.42, 0.012, 0.3), (0, 0.006, 0), bevel=0.004)
-    # a faixa da frente (z = -0.11) fica lisa: é onde o Godot escreve "PREPARO"
-    ribs = [gbox("r", (0.38, 0.004, 0.018), (0, 0.014, -0.11 + i * 0.055), bevel=0.0015) for i in range(1, 5)]
+    ribs = [gbox("r", (0.38, 0.004, 0.018), (0, 0.014, -0.11 + i * 0.055), bevel=0.0015) for i in range(5)]
     return [painted("mat", mat, T((0.1, 0.32, 0.22), False)), painted("rib", ribs, T((0.15, 0.42, 0.3), False))]
 
 

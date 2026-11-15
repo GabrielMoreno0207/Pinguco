@@ -130,7 +130,7 @@ func _finish_pour(player: PlayerController, bev: BeverageData) -> void:
 
 func _place_glass(bev: BeverageData) -> void:
 	_glass = BeverageModels.build_glass(bev)
-	_glass.position = Vector3(0, 0.016, 0) # em cima das ripas do tapete
+	_glass.position = Vector3(0, 0.012, 0)
 	add_child(_glass)
 	_pop(_glass)
 	if bev:

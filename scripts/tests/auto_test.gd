@@ -114,9 +114,8 @@ func _run() -> void:
 		_aim_at(player, Vector3(3.35, 1.15, -2.2))
 		await wait(0.3)
 		await shot("03d_fridge")
-		# a TV tem que aparecer para quem está atendendo, sem precisar virar o corpo
-		player.global_position = Vector3(0.0, 0.05, -1.0)
-		_aim_at(player, Vector3(0.8, 1.75, 2.2))
+		player.global_position = Vector3(3.3, 0.05, 0.9)
+		_aim_at(player, Vector3(5.2, 2.3, 1.4))
 		await wait(0.3)
 		await shot("03e_tv")
 		player.global_position = Vector3(2.6, 0.05, -1.0)
@@ -459,11 +458,16 @@ func _run() -> void:
 	w.free()
 	r.free()
 
-	# a jukebox é só decoração: com ou sem ela toca o rádio do boteco
+	# a jukebox troca o rádio do boteco pelo phonk; sem ela a faixa padrão vale em qualquer tela
+	main.bar.has_jukebox = false
+	main._update_music()
+	check(AudioManager.music_name() == "music", "sem jukebox toca o rádio do boteco")
 	main.bar.has_jukebox = true
 	main._update_music()
-	check(AudioManager.music_name() == "music", "com jukebox continua tocando o rádio do boteco")
+	check(AudioManager.music_name() == "music_jukebox", "com jukebox toca o phonk")
 	main.bar.has_jukebox = false
+	main._update_music()
+	check(AudioManager.music_name() == "music", "tirar a jukebox devolve o rádio")
 
 	# desafio próprio de cada ponto (BarChallenge)
 	var ch: BarChallenge = main.challenge

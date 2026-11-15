@@ -88,7 +88,7 @@ Também dá para entrar direto pelo menu, em **ARRUMAR O BAR**.
   - **Reformas**: mudam o visual do bar, e cada nível rende +R$ 1 de gorjeta por pedido.
     Pintura nova (some a parede descascada), piso novo, iluminação (varal de lâmpadas, depois
     neon nas paredes), TV de tela grande (troca a TV de tubo e põe uma segunda TV), decoração
-    (plantas e quadros, depois a jukebox iluminada) e mobília nova (banquetas estofadas, toalha e vela
+    (plantas e quadros, depois a jukebox, que passa a tocar phonk no lugar do rádio) e mobília nova (banquetas estofadas, toalha e vela
     nas mesas).
   - **Mudar de ponto**: depois de um tempo o Pinguço pode abrir um bar totalmente novo
     (veja abaixo).
@@ -156,7 +156,7 @@ Outras opções: `-- --low` força o modo leve e `-- --high` força o modo compl
 - **Cenário**: buteco completo com balcão de madeira e azulejo, 4 banquetas, prateleiras,
   geladeira "GELADA" com porta de vidro, bancada com pia, copos, jarras, liquidificador e
   caixa registradora, estufa de salgados, mesas e cadeiras de plástico, sinuca, engradados,
-  TV pendurada do teto passando futebol (virada para o balcão), ventiladores de teto, bandeirinhas, cartazes ("FIADO? SÓ AMANHÃ!"),
+  TV passando futebol, ventiladores de teto, bandeirinhas, cartazes ("FIADO? SÓ AMANHÃ!"),
   flâmula, calendário, relógio de parede que acompanha o turno, porta de enrolar e a rua lá
   fora. Piso de caquinhos vermelhos e azulejos são shaders procedurais.
 - **Jogador**: CharacterBody3D com WASD, mouse, gravidade, colisão, balanço de câmera,
@@ -258,8 +258,9 @@ Outras opções: `-- --low` força o modo leve e `-- --high` força o modo compl
 - **Áudio**: arquitetura de buses (Music, SFX, Voice, Ambience) e registro por nome. Se
   existir `assets/audio/<nome>.ogg|.wav|.mp3`, ele é usado. Já vêm gravados: servir
   (`pour`), caixa registradora (`coin`), sininho da porta (`doorbell`), vidro quebrando
-  (`glass_break`), a música do expediente (`music`, "Noite de Barzinho"), que toca em
-  qualquer tela (créditos em `assets/audio/CREDITS.txt`).
+  (`glass_break`), a música do expediente (`music`, "Noite de Barzinho"), que é a
+  faixa padrão em qualquer tela, e o phonk (`music_jukebox`), que só toca quando a jukebox está
+  instalada — trocadas com crossfade (créditos em `assets/audio/CREDITS.txt`).
   O resto é sintetizado: tilintar de copo, garrafa, acerto, erro, atraso, passos, vozes
   cartunescas em "sílabas" (tom por perfil, arrastadas quando bêbados), risadas, resmungos,
   ronco e burburinho de bar.
@@ -376,15 +377,16 @@ tools/
 - Os fregueses andam em linha reta (sem navmesh) e atravessam outros fregueses quando se
   cruzam.
 - Os sons são sintetizados (placeholders) e as vozes são "blablablá", sem dublagem.
-- Não há opções de acessibilidade (tamanho de texto, modo para daltônicos) nem suporte a
-  controle.
+- Há um único turno/cenário, sem progressão entre noites nem save.
+- Não há opções de sensibilidade do mouse, volume ou acessibilidade na interface (os
+  valores ficam nos `@export` do `PlayerController` e nos buses do `AudioManager`).
 - Na GT 210 o jogo roda a ~24–28 FPS (os bonecos e as garrafas mais detalhados custaram ~2
   FPS). A física ainda é estável, mas o ideal é uma GPU mais
   recente.
 
 ## Próximas melhorias prioritárias
 
-1. Opções que faltam: FOV, reduzir tremida, remapear teclas, controle.
+1. Menu de opções: sensibilidade, FOV, volume por bus, qualidade gráfica, reduzir tremida.
 2. Navegação com desvio entre fregueses e animação de sentar/levantar mais rica.
 3. Áudio real (vozes gravadas, foley) no lugar dos placeholders. A arquitetura já carrega
    por nome.
@@ -414,32 +416,6 @@ leva qualquer freguês a 100% de embriaguez e cada capotado rende um extra.
 - Tela de escolha e animação: `scripts/ui/perk_screen.gd`, `absinto_fx.gd`, `neon_rays.gd`.
 - Modelos (Blender, `tools/blender/model_drinks.py`): `perk_sorte.glb`, `perk_azar.glb`, `absinto.glb`.
 - Para testar: `godot --path . -- --perks` (garrafas logo no começo) ou `-- --absinto` (o absinto sempre vem).
-
-## Trailer e imagens da página da Steam
-
-O jogo grava o próprio trailer: `scripts/tests/trailer.gd` é um diretor que joga sozinho,
-cena por cena (pedido, preparo, entrega, fregueses bêbados, capote, garrafas, absinto,
-caderninho e um passeio por cada ponto), enquanto o Godot grava o filme.
-
-```bash
-# um filme bruto por roteiro (60 qps); não lê nem grava o save. O filme sai no tamanho
-# base do projeto: para 1080p, crie antes um override.cfg (ver o topo de trailer.gd) e
-# apague depois
-godot --path . --write-movie raw/boteco.avi --fixed-fps 60 -- --trailer
-godot --path . --write-movie raw/boteco_full.avi  --fixed-fps 60 -- --trailer --loc=boteco --full
-godot --path . --write-movie raw/praia_full.avi   --fixed-fps 60 -- --trailer --loc=praia --full
-godot --path . --write-movie raw/rooftop_full.avi --fixed-fps 60 -- --trailer --loc=rooftop --full
-
-# corta as cenas, junta e põe a música (precisa de ffmpeg ou do pacote imageio-ffmpeg)
-python tools/trailer/make_trailer.py raw "%APPDATA%/Godot/app_userdata/Pinguço/trailer" marketing/steam/trailer.mp4
-# cápsulas, capa da biblioteca, logo e fundo (precisa de pillow)
-python tools/trailer/make_capsules.py "%APPDATA%/Godot/app_userdata/Pinguço/trailer" marketing/steam/capsulas
-```
-
-O diretor anota em `user://trailer/cuts_<roteiro>.txt` os quadros de cada cena; a ordem e o
-ritmo do trailer ficam na lista `EDIT` de `tools/trailer/make_trailer.py`. As capturas de
-tela (`shot_*.png`, sem legenda) e a arte de capa (`key_*.png`, sem HUD, em 4K) saem na
-mesma pasta. O resultado fica em `marketing/steam/` (fora do jogo exportado).
 
 ## Texturas do cenário de fora
 

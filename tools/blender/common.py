@@ -310,14 +310,11 @@ def T(color, outline=True, rough=0.8, emission=0.0, tag=""):
     return "toon_%s_r%d_e%03d_o%d%s" % (_hex(color), round(rough * 100), round(emission * 100), 1 if outline else 0, _tag(tag))
 
 
-def GL(color, alpha=0.35, outline=False, tag="", prio=0, cull=False):
+def GL(color, alpha=0.35, outline=False, tag="", prio=0):
     """Vidro. prio = ordem de desenho entre transparências: o que fica DENTRO de outro
-    vidro desenha antes (líquido -1, garrafa 0), senão pisca conforme a câmera mexe.
-    cull = só as faces da frente (peças FECHADAS: garrafa, copo, gelo). Com os dois lados,
-    a parede do fundo e a da frente se misturam na ordem dos triângulos e o vidro fica
-    manchado em degraus. Vidraça de uma face só (janela, porta de geladeira) fica sem."""
-    return "glass_%s_a%d_o%d%s%s%s" % (_hex(color), round(alpha * 100), 1 if outline else 0, "_c1" if cull else "",
-                                       "_p%d" % prio if prio else "", _tag(tag))
+    vidro desenha antes (líquido -1, garrafa 0), senão pisca conforme a câmera mexe."""
+    return "glass_%s_a%d_o%d%s%s" % (_hex(color), round(alpha * 100), 1 if outline else 0,
+                                     "_p%d" % prio if prio else "", _tag(tag))
 
 
 def FL(color, alpha=1.0, tag=""):

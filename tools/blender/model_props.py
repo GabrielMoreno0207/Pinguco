@@ -338,7 +338,7 @@ def cervejeira():
 # =================================================================== TVs
 
 def tv_crt():
-    """TV de tubo de boteco numa bandeja pendurada do teto (haste de 1 m acima do centro da tela): caixa gordinha, moldura da
+    """TV de tubo de boteco em cima de um suporte de parede: caixa gordinha, moldura da
     tela, painel com dois botões e alto-falante, antena de orelha de coelho.
     Origem no centro da tela (0,5 x 0,38 m), que olha para +z; o Godot põe a imagem."""
     body = join("body", [gbox("b", (0.76, 0.54, 0.46), (0.06, 0.0, -0.25), bevel=0.05, segments=3),
@@ -359,8 +359,8 @@ def tv_crt():
            gtube("a2", [(0.08, 0.29, -0.25), (0.42, 0.74, -0.22)], 0.012, seg=6, res=2),
            gsphere("t1", 0.025, (-0.3, 0.78, -0.22), seg=8), gsphere("t2", 0.025, (0.42, 0.74, -0.22), seg=8)]
     bracket = [gbox("sh", (0.8, 0.035, 0.56), (0.06, -0.29, -0.27), bevel=0.012),
-               gtube("arm", [(0.06, -0.3, -0.5), (0.06, -0.3, -0.66), (0.06, -0.12, -0.7), (0.06, 1.0, -0.7)], 0.03, seg=8, res=6),
-               gbox("pl", (0.3, 0.04, 0.3), (0.06, 1.0, -0.7), bevel=0.012)]
+               gtube("arm", [(0.06, -0.32, -0.2), (0.06, -0.42, -0.5), (0.06, -0.34, -0.8)], 0.03, seg=8, res=6),
+               gbox("pl", (0.26, 0.3, 0.04), (0.06, -0.3, -0.82), bevel=0.012)]
     return [body, join("bezel", bezel), join("knob", knobs), join("grille", grille), join("antenna", ant),
             join("bracket", bracket)]
 
@@ -377,9 +377,8 @@ def tv_flat():
             gbox("b2", (0.9, 0.5, 0.07), (0, -0.05, -0.08), bevel=0.03)]
     led = gbox("led", (0.03, 0.014, 0.01), (w / 2 - 0.08, -h / 2 - 0.03, 0.026))
     logo = gbox("logo", (0.16, 0.02, 0.01), (0, -h / 2 - 0.03, 0.026), bevel=0.004)
-    # suporte de teto: a haste sobe por trás até 1 m acima do centro da tela
-    bracket = [gtube("arm", [(0, -0.05, -0.1), (0, 0.0, -0.2), (0, 0.3, -0.2), (0, 1.0, -0.2)], 0.03, seg=8, res=6),
-               gbox("pl", (0.3, 0.04, 0.3), (0, 1.0, -0.2), bevel=0.012)]
+    bracket = [gtube("arm", [(0, 0, -0.1), (0.12, 0.0, -0.22), (0, 0, -0.36)], 0.03, seg=8, res=6),
+               gbox("pl", (0.3, 0.3, 0.04), (0, 0, -0.38), bevel=0.012)]
     return [join("frame", frame), join("back", back), led, logo, join("bracket", bracket)]
 
 

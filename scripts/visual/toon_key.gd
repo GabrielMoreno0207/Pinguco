@@ -7,8 +7,7 @@ extends RefCounted
 ##   toon_RRGGBB_r80_e000_o1    cartum: cor, aspereza (0..100), brilho próprio (x100), contorno
 ##   glass_RRGGBB_a35_o0        vidro: cor, opacidade (0..100), contorno; um "_p-1" no fim
 ##                              é a ordem de desenho (o que está DENTRO de outro vidro
-##                              desenha antes: líquido -1, garrafa 0, brilho +1); "_c1" =
-##                              peça fechada (garrafa, copo), só as faces da frente
+##                              desenha antes: líquido -1, garrafa 0, brilho +1)
 ##   flat_RRGGBB_a100           chapado, sem luz (rótulos, símbolos); a < 100 = transparente
 ##   ext_nome                   material pronto em res://assets/materials/nome.tres (shaders)
 ##   tex_reboco_RRGGBB_o1       textura desenhada pelo shader assets/shaders/textura.gdshader
@@ -39,8 +38,8 @@ static func toon(color: Color, outline := true, rough := 0.8, emission := 0.0, t
 	return "toon_%s_r%d_e%03d_o%d%s" % [_hex(color), roundi(rough * 100.0), roundi(emission * 100.0), int(outline), _tag(tag)]
 
 
-static func glass(color: Color, alpha := 0.35, outline := false, tag := "", priority := 0, closed := false) -> String:
-	return "glass_%s_a%d_o%d%s%s%s" % [_hex(color), roundi(alpha * 100.0), int(outline), "_c1" if closed else "",
+static func glass(color: Color, alpha := 0.35, outline := false, tag := "", priority := 0) -> String:
+	return "glass_%s_a%d_o%d%s%s" % [_hex(color), roundi(alpha * 100.0), int(outline),
 		"" if priority == 0 else "_p%d" % priority, _tag(tag)]
 
 
@@ -118,9 +117,7 @@ static func make(key: String, outline_mat: Material = null) -> Material:
 			m.metallic_specular = 1.0
 			m.rim_enabled = true
 			m.rim = 0.8
-			# Peça fechada desenha só a frente: com os dois lados, a parede do fundo e a da
-			# frente se misturam na ordem dos triângulos e o vidro fica manchado em degraus.
-			m.cull_mode = BaseMaterial3D.CULL_BACK if int(opt.get("c", 0.0)) == 1 else BaseMaterial3D.CULL_DISABLED
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
 			# transparências uma dentro da outra (líquido na garrafa) piscam se o motor
 			# escolhe a ordem pela distância: a ordem vem escrita no nome
 			m.render_priority = int(opt.get("p", 0.0))

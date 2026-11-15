@@ -24,16 +24,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	randomize()
 	var args := OS.get_cmdline_user_args()
-	if args.has("--autotest") or args.has("--bench") or args.has("--trailer"):
+	if args.has("--autotest") or args.has("--bench"):
 		GameManager.set_meta("autotest", true)
-	if args.has("--trailer"):
-		# o diretor do trailer escolhe o ponto e se ele já está todo reformado
-		for a: String in args:
-			if a.begins_with("--loc="):
-				BarProgress.location = StringName(a.trim_prefix("--loc="))
-		if args.has("--full"):
-			for u: Dictionary in BarProgress.UPGRADES:
-				BarProgress.levels[u.id] = BarProgress.max_level(u.id)
 	if args.has("--gallery"):
 		# vitrine de modelos (garrafas, símbolos e fregueses) para conferir o visual
 		GameManager.set_meta("autotest", true)
@@ -139,8 +131,6 @@ func _ready() -> void:
 		add_child(t)
 	elif args.has("--bench"):
 		add_child(load("res://scripts/tests/bench.gd").new())
-	elif args.has("--trailer"):
-		add_child(load("res://scripts/tests/trailer.gd").new())
 	elif GameManager.get_meta("skip_menu", false):
 		GameManager.set_meta("skip_menu", false)
 		_start_shift()
@@ -155,9 +145,11 @@ func _ready() -> void:
 	_update_music()
 
 
-## O "rádio" do boteco é a única faixa, em qualquer tela (a jukebox é só decoração).
+## A jukebox é a fonte do phonk: instalada (nível 2 da decoração), ela toma conta do som
+## do bar. Sem ela toca o "rádio" do boteco, que é a faixa padrão em qualquer tela.
 func _update_music() -> void:
-	AudioManager.play_music("music")
+	var jukebox := bar != null and bar.has_jukebox
+	AudioManager.play_music("music_jukebox" if jukebox else "music")
 
 
 func _start_shift() -> void:
