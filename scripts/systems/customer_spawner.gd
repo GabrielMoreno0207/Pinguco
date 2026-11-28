@@ -13,6 +13,8 @@ var door_inside := Vector3.ZERO
 var door_outside := Vector3.ZERO
 var order_system: OrderSystem
 var shift: ShiftManager
+## Para o caminho pela malha de navegação (contornar as mesas).
+var bar: Bar
 var enabled := false
 
 var _timer := 0.0
@@ -60,8 +62,16 @@ func spawn(profile: CustomerProfile = null) -> CustomerController:
 	if profile == null:
 		profile = CustomerDatabase.random_profile(active_profiles)
 	var c := CustomerController.new()
-	var entry: Array[Vector3] = [door_inside, seat.approach, seat.position]
-	var exit: Array[Vector3] = [seat.approach, door_inside, door_outside]
+	var entry: Array[Vector3] = [door_inside]
+	var exit: Array[Vector3] = [seat.approach]
+	if bar:
+		entry.append_array(bar.nav_path(door_inside, seat.approach))
+		exit.append_array(bar.nav_path(seat.approach, door_inside))
+	else:
+		entry.append(seat.approach)
+		exit.append(door_inside)
+	entry.append(seat.position)
+	exit.append(door_outside)
 	c.setup(profile, _unique_name(profile), seat, order_system, entry, exit)
 	seat.occupant = c
 	c.seat_released.connect(_on_seat_released)

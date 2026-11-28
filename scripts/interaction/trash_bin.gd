@@ -12,7 +12,7 @@ func get_prompt(player: PlayerController) -> String:
 		HeldItem.Kind.GLASS, HeldItem.Kind.FOOD:
 			return "Jogar fora"
 		HeldItem.Kind.BOTTLE:
-			return "Devolver %s" % player.held.beverage.display_name
+			return tr("Devolver %s") % player.held.beverage.local_name()
 	return ""
 
 

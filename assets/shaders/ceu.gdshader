@@ -3,7 +3,8 @@ shader_type sky;
 // 0 = bairro, 1 = centro (brilho laranja da cidade no horizonte), 2 = praia.
 uniform int scene = 0;
 
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// hash sem seno: o fract(sin()) perde precisão em algumas placas (NVIDIA/Vulkan) e vira blocos
+float hash(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
 
 void sky() {
 	vec3 d = EYEDIR;

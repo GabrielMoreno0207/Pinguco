@@ -29,6 +29,9 @@ const SEAT_Z := 0.9
 const COUNTER_TOP := 1.09
 const COUNTER_EDGE_Z := 0.38
 const APPROACH_Z := 1.7
+## Raio do freguês na malha de navegação e no desvio entre eles.
+const CUSTOMER_RADIUS := 0.32
+const NAV_CELL := 0.1
 
 var seats: Array[Seat] = []
 var dispensers: Dictionary = {} # bev id -> BottleDispenser
@@ -85,7 +88,10 @@ func setup() -> void:
 	_apply_lights()
 	_start_street()
 	_party_mats.assign(Mats.canonicalize(self).get("balada", []))
+	_build_navigation()
 	merge_static_meshes(self)
+	# o ambiente do cenário só existe agora: aplica nele a qualidade escolhida
+	GameManager.apply_quality.call_deferred()
 
 
 # =================================================================== o que vem do save
@@ -251,7 +257,7 @@ func _update_menu() -> void:
 
 
 static func menu_line(bev: BeverageData, price: int) -> String:
-	return "%s  %s  R$%d" % [bev.letter, bev.display_name, price]
+	return "%s  %s  R$%d" % [bev.letter, bev.local_name(), price]
 
 
 # =================================================================== luzes
@@ -337,6 +343,51 @@ func set_party(tint: Color) -> void:
 		if not m.has_meta("base"):
 			m.set_meta("base", m.emission)
 		m.emission = (m.get_meta("base") as Color).lerp(Color(tint.r, tint.g, tint.b), tint.a)
+
+
+# =================================================================== navegação
+
+## Malha de navegação do salão, feita na hora a partir das colisões (paredes, balcão e
+## mesas): os fregueses contornam as mesas entre a porta e o balcão em vez de atravessar.
+func _build_navigation() -> void:
+	var nm := NavigationMesh.new()
+	nm.cell_size = NAV_CELL
+	nm.cell_height = NAV_CELL
+	nm.agent_radius = CUSTOMER_RADIUS
+	nm.agent_height = 1.6
+	nm.agent_max_climb = 0.2
+	nm.agent_max_slope = 30.0
+	nm.region_min_size = 1.0
+	nm.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
+	nm.geometry_collision_mask = WORLD_LAYER | PLAYER_BLOCK_LAYER
+	# só o pedaço entre o balcão e a porta (a rua lá fora não interessa)
+	var lo := Vector3(-10.0, -0.5, APPROACH_Z - 0.8)
+	var hi := Vector3(10.0, 2.5, door_inside.z + 1.0)
+	nm.filter_baking_aabb = AABB(lo, hi - lo)
+	var src := NavigationMeshSourceGeometryData3D.new()
+	NavigationServer3D.parse_source_geometry_data(nm, src, self)
+	NavigationServer3D.bake_from_source_geometry_data(nm, src)
+	var region := NavigationRegion3D.new()
+	region.name = "Navegacao"
+	region.navigation_mesh = nm
+	add_child(region)
+	var map := get_world_3d().navigation_map
+	NavigationServer3D.map_set_cell_size(map, NAV_CELL)
+	NavigationServer3D.map_set_cell_height(map, NAV_CELL)
+
+
+## Caminho pela malha de navegação de `from` até `to` (pontos no chão). Se a malha não
+## achou caminho, devolve a linha reta.
+func nav_path(from: Vector3, to: Vector3) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	var map := get_world_3d().navigation_map
+	if NavigationServer3D.map_get_iteration_id(map) > 0:
+		var pts := NavigationServer3D.map_get_path(map, from, to, true)
+		if pts.size() >= 2 and Vector2(pts[-1].x - to.x, pts[-1].z - to.z).length() < 0.6:
+			for i in range(1, pts.size() - 1):
+				out.append(Vector3(pts[i].x, 0.0, pts[i].z))
+	out.append(to)
+	return out
 
 
 # =================================================================== otimização

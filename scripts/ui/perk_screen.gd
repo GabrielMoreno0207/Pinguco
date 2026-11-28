@@ -130,7 +130,7 @@ func _card(i: int, perk: Dictionary) -> Control:
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size = Vector2(270, 104)
 	v.add_child(desc)
-	var b := UiTheme.button("PEGAR  [%d]" % (i + 1), 26)
+	var b := UiTheme.button(tr("PEGAR  [%d]") % (i + 1), 26)
 	b.custom_minimum_size = Vector2(220, 52)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(func() -> void: _choose(i))

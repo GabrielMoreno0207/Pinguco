@@ -111,6 +111,6 @@ func _process(_delta: float) -> void:
 	if _big.visible:
 		_big.rotation += sin(Time.get_ticks_msec() * 0.02) * 0.002
 	var left := ShiftPerks.absinto_left
-	_timer.text = "HORA DO ABSINTO!  %ds" % ceili(left) if left > 0.0 else "ÚLTIMAS DOSES DE ABSINTO!"
+	_timer.text = tr("HORA DO ABSINTO!  %ds") % ceili(left) if left > 0.0 else "ÚLTIMAS DOSES DE ABSINTO!"
 	_timer.pivot_offset = _timer.size / 2.0
 	_timer.scale = Vector2.ONE * (1.0 + 0.05 * sin(Time.get_ticks_msec() * 0.008))

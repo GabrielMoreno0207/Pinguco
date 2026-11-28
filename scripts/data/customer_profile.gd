@@ -54,3 +54,12 @@ enum Body { TIOZAO, VALENTAO, FALANTE, FOFOQUEIRA, UNIVERSITARIO, MALANDRO }
 @export var late_lines: PackedStringArray = []
 @export var angry_leave_lines: PackedStringArray = []
 @export var pass_out_messages: PackedStringArray = []
+
+
+## Nome do tipo e jeitão na língua do jogo.
+func local_archetype() -> String:
+	return TranslationServer.translate(archetype)
+
+
+func local_personality() -> String:
+	return TranslationServer.translate(personality)

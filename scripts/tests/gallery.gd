@@ -132,6 +132,17 @@ func _run() -> void:
 	cam.position = Vector3(2.6, 1.6, 3.6)
 	cam.look_at(Vector3(0, 1.0, 0))
 	await _shot("gallery_people_34")
+	# roupa de perto: de frente e de costas (3/4)
+	var ci := 0
+	for rig: CustomerRig in people.get_children():
+		var bp := rig.global_position + Vector3(0, 0.95, 0)
+		cam.position = bp + Vector3(0.35, 0.15, 1.45)
+		cam.look_at(bp)
+		await _shot("gallery_body_%d" % ci)
+		cam.position = bp + Vector3(-0.7, 0.2, -1.25)
+		cam.look_at(bp)
+		await _shot("gallery_body_back_%d" % ci)
+		ci += 1
 	var i := 0
 	for rig: CustomerRig in people.get_children():
 		var hp := rig.head.global_position + Vector3(0, 0.25, 0)

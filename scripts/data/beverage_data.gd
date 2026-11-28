@@ -38,3 +38,12 @@ enum Category { DRINK, FOOD }
 
 func is_food() -> bool:
 	return category == Category.FOOD
+
+
+## Nome na língua do jogo (o display_name é o português, que é a chave da tradução).
+func local_name() -> String:
+	return TranslationServer.translate(display_name)
+
+
+func local_prep_verb() -> String:
+	return TranslationServer.translate(prep_verb)

@@ -9,6 +9,9 @@ signal order_closed(order: Order, success: bool)
 
 enum Result { CORRECT, WRONG_DRINK, NO_ORDER, NOT_SERVED }
 
+## Paciência congelada (primeiro turno guiado): ninguém se irrita enquanto você aprende.
+var frozen := false
+
 
 class Order extends RefCounted:
 	var id: int
@@ -63,7 +66,7 @@ func change_order(customer: CustomerController, new_bev: StringName) -> Order:
 	o.beverage_id = new_bev
 	o.stage = customer.stage()
 	var composed := DrunkennessSystem.compose_order(customer.profile, bev, o.stage, &"", rng)
-	o.text = "Não, pera... " + composed.text
+	o.text = tr("Não, pera... ") + composed.text
 	o.clues = _perk_clues(composed.clues)
 	o.patience_left = minf(o.patience_left + 6.0, o.patience_total)
 	order_changed.emit(o)
@@ -137,7 +140,7 @@ func complete(customer: CustomerController) -> int:
 
 
 func _process(delta: float) -> void:
-	if not GameManager.is_playing():
+	if not GameManager.is_playing() or frozen:
 		return
 	for key in _orders.keys():
 		var o: Order = _orders[key]

@@ -79,6 +79,8 @@ var bank := 0
 var register_cash := 0
 var levels: Dictionary = {} # upgrade id -> nível (vale só para o ponto atual)
 var layout: Dictionary = {} # bev id -> slot id
+## O primeiro turno guiado já foi feito (ou pulado).
+var tutorial_done := false
 
 ## Os testes apontam para outro arquivo para não mexer no save do jogador.
 var save_path := SAVE_PATH
@@ -210,9 +212,9 @@ func move_requirements() -> Array:
 		return []
 	var target := BarLocations.get_location(id)
 	return [
-		{"text": "Chegar ao dia %d (hoje: dia %d)" % [target.min_day, day], "ok": day >= int(target.min_day)},
-		{"text": "%d reformas no bar atual (feitas: %d)" % [target.min_reforms, reform_count()], "ok": reform_count() >= int(target.min_reforms)},
-		{"text": "Saldo de %s (tem: %s)" % [GameManager.format_money(target.cost), GameManager.format_money(bank)], "ok": bank >= int(target.cost)},
+		{"text": tr("Chegar ao dia %d (hoje: dia %d)") % [target.min_day, day], "ok": day >= int(target.min_day)},
+		{"text": tr("%d reformas no bar atual (feitas: %d)") % [target.min_reforms, reform_count()], "ok": reform_count() >= int(target.min_reforms)},
+		{"text": tr("Saldo de %s (tem: %s)") % [GameManager.format_money(target.cost), GameManager.format_money(bank)], "ok": bank >= int(target.cost)},
 	]
 
 
@@ -257,6 +259,12 @@ func reset() -> void:
 	register_cash = 0
 	levels = {}
 	layout = {}
+	tutorial_done = false
+	_commit()
+
+
+func finish_tutorial() -> void:
+	tutorial_done = true
 	_commit()
 
 
@@ -271,6 +279,7 @@ func _commit() -> void:
 		"register_cash": register_cash,
 		"levels": levels,
 		"layout": layout,
+		"tutorial_done": tutorial_done,
 	}
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f == null:
@@ -292,6 +301,8 @@ func _load() -> void:
 	location = loc_id if BarLocations.DATA.has(loc_id) else &"boteco"
 	bank = maxi(int(parsed.get("bank", 0)), 0)
 	register_cash = maxi(int(parsed.get("register_cash", 0)), 0)
+	# saves de antes do tutorial: quem já jogou não precisa dele
+	tutorial_done = bool(parsed.get("tutorial_done", day > 1 or bank > 0 or register_cash > 0))
 	levels = {}
 	for k: String in parsed.get("levels", {}):
 		var id := StringName(k)

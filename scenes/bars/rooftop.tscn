@@ -37,14 +37,12 @@
 [ext_resource type="PackedScene" path="res://scenes/bottles/whisky.tscn" id="35_6k1x1"]
 [ext_resource type="PackedScene" path="res://scenes/bottles/tequila.tscn" id="36_1fso8"]
 [ext_resource type="PackedScene" path="res://scenes/bottles/jurubeba.tscn" id="37_bauet"]
-[ext_resource type="PackedScene" path="res://assets/models/interior/deco_bottles.glb" id="38_um3dn"]
 [ext_resource type="PackedScene" path="res://assets/models/interior/radio.glb" id="39_6e8n1"]
 [ext_resource type="PackedScene" path="res://assets/models/interior/trophy.glb" id="40_ewtg6"]
 [ext_resource type="PackedScene" path="res://assets/models/props/cervejeira.glb" id="41_f35nj"]
 [ext_resource type="PackedScene" path="res://scenes/bottles/cerveja.tscn" id="42_b6yai"]
 [ext_resource type="PackedScene" path="res://scenes/bottles/refrigerante.tscn" id="43_c32o3"]
 [ext_resource type="PackedScene" path="res://scenes/bottles/agua.tscn" id="44_3cefa"]
-[ext_resource type="PackedScene" path="res://assets/models/drinks/cerveja.glb" id="45_6rlqg"]
 [ext_resource type="PackedScene" path="res://assets/models/drinks/refrigerante.glb" id="46_k184c"]
 [ext_resource type="PackedScene" path="res://assets/models/drinks/agua.glb" id="47_hoxv8"]
 [ext_resource type="PackedScene" path="res://assets/models/interior/menu_board.glb" id="48_psmxd"]
@@ -1621,8 +1619,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 1.44, -2.45)
 id = &"shelf_7"
 area_name = "prateleira"
 
-[node name="DecoBottles" parent="Bancada" unique_id=1081631158 instance=ExtResource("38_um3dn")]
-
 [node name="Radio" parent="Bancada" unique_id=1516320677 instance=ExtResource("39_6e8n1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.91, -2.45)
 
@@ -1712,12 +1708,6 @@ id = &"fridge_5"
 area_name = "geladeira"
 
 [node name="Estoque" type="Node3D" parent="Geladeira" unique_id=143805285]
-
-[node name="Cerveja" parent="Geladeira/Estoque" unique_id=2022964104 instance=ExtResource("45_6rlqg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 0.61, -0.05)
-
-[node name="Cerveja2" parent="Geladeira/Estoque" unique_id=147622179 instance=ExtResource("45_6rlqg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0.61, -0.1)
 
 [node name="Refrigerante" parent="Geladeira/Estoque" unique_id=1598275639 instance=ExtResource("46_k184c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.61, -0.05)

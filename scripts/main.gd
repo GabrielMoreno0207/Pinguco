@@ -15,6 +15,8 @@ var spawner: CustomerSpawner
 var hud: HUDController
 var challenge: BarChallenge
 var perks: ShiftPerks
+## Primeiro turno guiado (só existe enquanto roda).
+var tutorial: Tutorial
 ## Câmera que passeia pelo bar atrás do menu principal.
 var menu_cam: Camera3D
 var _menu_t := 0.0
@@ -66,6 +68,7 @@ func _ready() -> void:
 	spawner.door_outside = bar.door_outside
 	spawner.order_system = order_system
 	spawner.shift = shift
+	spawner.bar = bar
 	world.add_child(spawner)
 
 	challenge = BarChallenge.new()
@@ -138,7 +141,7 @@ func _ready() -> void:
 		GameManager.set_meta("enter_closed", false)
 		_close_bar()
 		var loc := BarProgress.loc()
-		hud.show_banner("BAR NOVO!", "%s · %s" % [loc.name, loc.place])
+		hud.show_banner(tr("BAR NOVO!"), "%s · %s" % [tr(loc.name), tr(loc.place)])
 		AudioManager.play("correct")
 	else:
 		GameManager.set_state(GameManager.State.MENU)
@@ -157,10 +160,37 @@ func _start_shift() -> void:
 	GameManager.set_state(GameManager.State.PLAYING)
 	perks.start()
 	shift.start()
+	if not BarProgress.tutorial_done and not GameManager.has_meta("autotest"):
+		_start_tutorial()
+		return
 	spawner.start()
 	var ch: Dictionary = BarProgress.loc().get("challenge", {})
 	if not ch.is_empty() and not GameManager.has_meta("autotest"):
-		hud.show_banner("DESAFIO: " + String(ch.name).to_upper(), ch.desc)
+		hud.show_banner(tr("DESAFIO: ") + tr(String(ch.name)).to_upper(), tr(ch.desc))
+
+
+func _start_tutorial() -> void:
+	tutorial = Tutorial.new()
+	tutorial.name = "Tutorial"
+	tutorial.bar = bar
+	tutorial.player = player
+	tutorial.spawner = spawner
+	tutorial.shift = shift
+	tutorial.order_system = order_system
+	tutorial.challenge = challenge
+	world.add_child(tutorial)
+	hud.tutorial_active = true
+	tutorial.finished.connect(func() -> void:
+		hud.tutorial_active = false
+		var ch: Dictionary = BarProgress.loc().get("challenge", {})
+		if not ch.is_empty():
+			hud.show_banner(tr("DESAFIO: ") + tr(String(ch.name)).to_upper(), tr(ch.desc))
+		tutorial.queue_free()
+		tutorial = null)
+	hud.skip_tutorial_requested.connect(func() -> void:
+		if tutorial:
+			tutorial.skip(), CONNECT_ONE_SHOT)
+	tutorial.start()
 
 
 func _restart() -> void:

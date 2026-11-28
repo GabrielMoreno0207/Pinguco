@@ -100,7 +100,7 @@ class Model:
 
     def part(self, name, node, s, skinned=False, tris=None):
         if tris is None:
-            tris = {'body': 16000, 'head': 10000}.get(name, 1800 if name.startswith('hand') else 400)
+            tris = {'body': 26000, 'head': 10000}.get(name, 1800 if name.startswith('hand') else 400)
         self.parts.append((name, node, s, skinned, tris))
 
     def anchor(self, name, node, pos, normal=(0, 0, -1)):
@@ -135,7 +135,7 @@ def build_skeleton(m):
 
 # ================================================================== corpo
 
-def torso_base(m, s, F, belt=True, hem=True):
+def torso_base(m, s, F, belt=True, hem=True, pockets=True):
     pp = m.pp
     bw, h, dep = pp['bw'], pp['h'], 0.85 * pp['bd']
     wk, ck, hk, sk = pp['waist'], pp['chest'], pp['hip'], pp['sh']
@@ -162,7 +162,7 @@ def torso_base(m, s, F, belt=True, hem=True):
     if hem:
         band(m, s, ft, yb + 0.012, 0.012, 0.004, SHIRT_DARK)
     # bolsos de trás
-    for sd in (-1, 1):
+    for sd in ((-1, 1) if pockets else ()):
         x = sd * 0.09 * bw
         zb = s.surf(ft, (x, -0.02, 0), (0, 0, 1))[2]
         fp = ft.child(rot_y(sd * 0.35), (x, -0.02, zb))
@@ -206,6 +206,42 @@ def chain(m, s, ft, y0, w, drop, r, region, n=15, beads=False):
         cs.tube(F, pts, r, region, join=r * 0.8)
     m.part('chain', 'torso', cs, tris=1400)
     return cs, F, pts
+
+
+# ================================================================== acabamento de roupa
+
+def tucked_folds(m, s, F, yb):
+    """Camisa por dentro da calça: o tecido sobra um pouco em cima do cinto (franzido)
+    e faz vincos em diagonal saindo da cintura."""
+    pp = m.pp
+    ft = F['torso']
+    bw = pp['bw']
+    for sd in (-1, 1):
+        for i, (x0, x1, y1) in enumerate(((0.05, 0.1, 0.2), (0.11, 0.15, 0.16), (0.0, 0.03, 0.15))):
+            a = s.surf(ft, (sd * x0 * bw, yb + 0.032, 0), (0, 0, -1), out=0.004)
+            b = s.surf(ft, (sd * x1 * bw, y1 * pp["h"], 0), (0, 0, -1), out=0.0058)
+            s.tube(ft, [a, b], [0.0075, 0.0065], 0, k=0.006, op="sub")
+        # costas: dois vincos curtos
+        a = s.surf(ft, (sd * 0.06 * bw, yb + 0.032, 0), (0, 0, 1), out=0.004)
+        b = s.surf(ft, (sd * 0.1 * bw, 0.15 * pp["h"], 0), (0, 0, 1), out=0.0058)
+        s.tube(ft, [a, b], [0.0072, 0.0065], 0, k=0.006, op="sub")
+
+
+def belt_loops(m, s, F):
+    """Passantes do cinto, na cor da calça, por cima do cinto."""
+    ft = F['torso']
+    bw = m.pp['bw']
+    for x in (-0.15, -0.06, 0.06, 0.15):
+        for zdir in (-1, 1):
+            if zdir > 0 and abs(x) < 0.1:
+                continue
+            q = s.surf(ft, (x * bw, 0.035, 0), (0, 0, zdir), out=0.003)
+            s.box(ft, q, (0.008, 0.021, 0.004), 0.0035, PANTS, op='hard')
+
+def edge_trim(s, field, region, width=0.009, targets=(SHIRT,)):
+    """Viés nas bordas (decote e cavas): a faixa de roupa que sobrou junto da borda
+    `field` (negativo = fora da roupa) vira `region`."""
+    s.paint(set(targets), lambda P: field(P) - width, region)
 
 
 def arms(m, s, F, sleeve):
@@ -409,7 +445,7 @@ def model_tiozao(m, F):
     pal = m.pal
     s = m.sculpt(0.0045)
     ft = F['torso']
-    torso_base(m, s, F)
+    torso_base(m, s, F, belt=False, hem=False)  # a barriga cobre o cinto
     m.node('belly', 'torso', np.diag([1.0, 0.9, 0.95]), (0, 0.2, -0.1), bone=True)
     s.ell(ft, (0, 0.2, -0.1), (0.25, 0.225, 0.2375), SHIRT, k=0.07, bone='belly')
     arms(m, s, F, 0)
@@ -423,6 +459,7 @@ def model_tiozao(m, F):
         armh = np.maximum(0.37 * h - y, 0.125 * bw - x)
         return np.minimum(neck, armh)
     s.paint({SHIRT}, tank, SKIN, lambda P: tl(P)[:, 1] > 0.3 * h)
+    edge_trim(s, lambda P: np.where(tl(P)[:, 1] > 0.3 * h, tank(P), 1.0), SHIRT_DARK, 0.012)
     # pelinho no peito, mancha de molho na barriga
     chest = [s.surf(ft, (math.cos(a) * 0.035, 0.47 * h + math.sin(a) * 0.02, 0), (0, 0, -1)) for a in np.arange(7) * 2.4]
     s.paint({SKIN}, dots([ft.to_world(p) for p in chest], 0.007), HAIR, lambda P: tl(P)[:, 1] > 0.4 * h)
@@ -448,7 +485,10 @@ def model_tiozao(m, F):
         fl, fk = F['leg_' + sd], F['knee_' + sd]
         s.cone(fl, (0, 0.02, 0), (0, -0.37, 0), 0.1, 0.098, PANTS, k=0.05)
         s.torus(fl, (0, -0.368, 0), 0.094, 0.01, PANTS_DARK, op='hard')
+        # bolso cargo com lapela e a costura de fora da bermuda
         s.box(fl, (side * 0.098, -0.22, 0), (0.008, 0.05, 0.045), 0.006, PANTS_DARK, k=0.004)
+        s.box(fl, (side * 0.104, -0.172, 0), (0.007, 0.012, 0.048), 0.004, PANTS, op='hard')
+
         s.cone(fl, (0, -0.3, 0), (0, -THIGH, 0), 0.056, 0.054, SKIN, k=0.02)
         s.cone(fk, (0, 0, 0), (0, -0.37, 0), 0.052, 0.042, SKIN, k=0.03)
         flipflop(m, s, fk)
@@ -520,12 +560,7 @@ def model_valentao(m, F):
         armh = np.maximum(0.36 * h - y, 0.115 * bw - x)
         return np.minimum(neck, armh)
     s.paint({SHIRT}, tank, SKIN, lambda P: tl(P)[:, 1] > 0.3 * h)
-    # tanquinho marcado na regata
-    for i in range(3):
-        y = (0.15 + i * 0.065) * h
-        s.tube(ft, [s.surf(ft, (x, y, 0), (0, 0, -1)) for x in np.linspace(-0.05 * bw, 0.05 * bw, 4)], 0.004, 0,
-               k=0.006, op='sub')
-    s.tube(ft, [s.surf(ft, (0, y * h, 0), (0, 0, -1)) for y in np.linspace(0.13, 0.31, 4)], 0.004, 0, k=0.006, op='sub')
+    edge_trim(s, lambda P: np.where(tl(P)[:, 1] > 0.3 * h, tank(P), 1.0), SHIRT_LIGHT, 0.011)
     gold = pal.fx('gold', GOLD, rough=0.3)
     cs, cf, pts = chain(m, s, ft, 0.56 * h, 0.11, 0.13, 0.0042, gold, n=19)
     p = pts[len(pts) // 2] + np.array([0, -0.032, -0.005])
@@ -547,6 +582,7 @@ def model_valentao(m, F):
     m.anchor('tattoo', 'arm_r', s.surf(F['arm_r'], (0, -0.13, 0), (0, 0, -1), out=0.002))
     # calça cargo + coturno
     pants_legs(m, s, F)
+    belt_loops(m, s, F)
     for sd, side in (('l', -1), ('r', 1)):
         fl = F['leg_' + sd]
         s.box(fl, (side * 0.082, -0.25, 0), (0.012, 0.055, 0.045), 0.008, PANTS_DARK, k=0.005)
@@ -616,6 +652,7 @@ def model_falante(m, F):
     arms(m, s, F, 1)
     tl = (lambda P: ft.to_local(P))
     open_collar(m, s, ft, h, bw, SHIRT_LIGHT, 0.48 * h)
+    tucked_folds(m, s, F, 0.06)
     # carcela, botões, bolso com caneta
     s.paint({SHIRT}, lambda P: np.abs(tl(P)[:, 0]) - 0.016, SHIRT_DARK,
             lambda P: (tl(P)[:, 2] < 0) & (tl(P)[:, 1] > 0.08) & (tl(P)[:, 1] < 0.47 * h))
@@ -625,6 +662,7 @@ def model_falante(m, F):
         s.ell(ft, p, (0.009, 0.009, 0.005), white, op='hard')
     pk = s.surf(ft, (-0.09 * bw, 0.38 * h, 0), (0, 0, -1))
     s.box(ft, pk, (0.036, 0.042, 0.006), 0.004, SHIRT_DARK, k=0.003)
+    s.box(ft, pk + np.array([0, 0.036, -0.002]), (0.038, 0.009, 0.006), 0.003, SHIRT, op='hard')
     s.cone(ft, pk + np.array([0.018, 0.02, -0.008]), pk + np.array([0.018, 0.07, -0.008]), 0.006, 0.006,
            pal.fx('pen', (0.15, 0.3, 0.8)), op='hard')
     # estampa havaiana: flores e folhas
@@ -653,6 +691,7 @@ def model_falante(m, F):
     s.torus(ff, (0, -0.19, 0), 0.032, 0.009, pal.fx('dark', DARK), op='hard')
     s.box(ff, (0, -0.19, -0.038), (0.014, 0.014, 0.006), 0.003, pal.fx('lcd', (0.55, 0.85, 0.55), emission=0.4), op='hard')
     pants_legs(m, s, F)
+    belt_loops(m, s, F)
     for sd in ('l', 'r'):
         shoe(m, s, F['knee_' + sd], 'dress', (0.35, 0.2, 0.1))
     m.part('body', None, s, True)
@@ -695,7 +734,7 @@ def model_fofoqueira(m, F):
     pal = m.pal
     s = m.sculpt(0.0045)
     ft = F['torso']
-    torso_base(m, s, F, belt=False, hem=False)
+    torso_base(m, s, F, belt=False, hem=False, pockets=False)
     arms(m, s, F, 2)
     for sd in ('l', 'r'):
         s.ell(F['arm_' + sd], (0, -0.05, 0), (0.078, 0.07, 0.078), SHIRT_LIGHT, k=0.02)
@@ -712,8 +751,8 @@ def model_fofoqueira(m, F):
     chain(m, s, ft, 0.55 * h, 0.075, 0.07, 0.0085, pal.fx('pearl', (1.0, 0.98, 0.92), rough=0.25), n=15, beads=True)
     # saia rodada (cós + bolinhas), meia-calça e scarpin
     skirt = PANTS
-    rx = 0.2 * pp['hip'] * bw * 1.06
-    rb = 0.3 * bw * 1.05
+    rx = 0.185 * pp['waist'] * bw + 0.012
+    rb = 0.3 * bw * 0.98
     zs = 0.85
     def skirt_w(P):
         # cintura presa no tronco; a frente da barra acompanha as coxas (metade de cada
@@ -723,15 +762,18 @@ def model_fofoqueira(m, F):
         t = t * t * (3 - 2 * t) * np.clip(0.6 - L[:, 2] / 0.12, 0.15, 1.0)
         sl = np.clip(0.5 - L[:, 0] / 0.12, 0.0, 1.0)
         return {'torso': 1.0 - t, 'leg_l': t * sl, 'leg_r': t * (1.0 - sl)}
-    s.custom(ft, f_capcone((0, -0.125, 0), 0.235, rb, rx, 0.012, zs), (-rb, -0.36, -rb), (rb, 0.11, rb), skirt,
-             op='hard', bone=skirt_w)
+    # godê: cintura justa, quadril e barra rodada (a curva vem da união suave com o quadril)
+    s.custom(ft, f_capcone((0, -0.095, 0), 0.265, rb, rx, 0.012, zs), (-rb, -0.36, -rb), (rb, 0.17, rb), skirt,
+             k=0.05, bone=skirt_w)
     s.paint({skirt}, lambda P: (ft.to_local(P)[:, 1] + 0.33), PANTS_DARK)
-    s.cone(ft, (0, 0.085, 0), (0, 0.13, 0), rx + 0.006, rx + 0.004, PANTS_DARK, op='hard')
+    # o vestido muda de cor (saia) logo abaixo da faixa da cintura
+    s.paint({SHIRT}, lambda P: ft.to_local(P)[:, 1] - 0.15, skirt, lambda P: np.abs(ft.to_local(P)[:, 0]) < 0.25)
+    band(m, s, ft, 0.165, 0.022, 0.004, SHIRT_DARK, rnd=0.008)
     polka = []
     for i in range(16):
         a = i * 1.3
         y = -0.03 - (i % 4) * 0.075
-        rad = rx + (rb - rx) * (0.11 - y) / 0.47
+        rad = rx + (rb - rx) * (0.17 - y) / 0.53 + 0.004
         polka.append(ft.to_world((math.sin(a) * rad, y, -math.cos(a) * rad * zs)))
     s.paint({skirt}, dots(polka, 0.014), pal.fx('polka', (1.0, 0.96, 0.9)))
     for sd in ('l', 'r'):
@@ -807,9 +849,11 @@ def model_universitario(m, F):
     white = pal.fx('white', WHITE)
     for sd in (-1, 1):
         top = s.surf(ft, (sd * 0.035, 0.53 * h, 0), (0, 0, -1), out=0.006)
-        bot = s.surf(ft, (sd * 0.042, 0.4 * h, 0), (0, 0, -1), out=0.007)
-        s.tube(ft, [top, bot], 0.0055, white, op='hard')
-        s.ell(ft, bot + np.array([0, -0.008, 0]), 0.009, white, op='hard')
+        bot = s.surf(ft, (sd * 0.045, 0.43 * h, 0), (0, 0, -1), out=0.007)
+        s.tube(ft, [top, bot], 0.0045, white, op='hard')
+        s.cone(ft, bot, bot + np.array([0, -0.022, -0.001]), 0.0055, 0.0055, pal.fx('aglet', (0.75, 0.75, 0.78)), op='hard')
+        # ilhós do capuz
+        s.torus(ft, top + np.array([0, 0.004, 0.002]), 0.008, 0.0025, pal.fx('aglet', (0.75, 0.75, 0.78)), axis='z', op='hard')
     pk = s.surf(ft, (0, 0.16 * h, 0), (0, 0, -1))
     s.box(ft, pk, (0.12 * bw, 0.055, 0.008), 0.008, SHIRT_DARK, k=0.004)
     m.anchor('ufpz', 'torso', s.surf(ft, (0, 0.37 * h, 0), (0, 0, -1), out=0.003))
@@ -911,6 +955,7 @@ def model_malandro(m, F):
     s.torus(ff, (0, -0.19, 0), 0.034, 0.009, gold, op='hard')
     s.cyl(ff, (0, -0.19, -0.04), 0.018, 0.005, 0.002, pal.fx('watch_face', WHITE), axis='z', op='hard')
     pants_legs(m, s, F)
+    belt_loops(m, s, F)
     for sd in ('l', 'r'):
         shoe(m, s, F['knee_' + sd], 'dress', (0.98, 0.98, 0.96))
     m.part('body', None, s, True)

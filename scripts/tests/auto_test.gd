@@ -58,6 +58,11 @@ func _run() -> void:
 			menu.show_page(page)
 			await wait(1.6 if page == &"splash" else 0.3)
 			await shot("01_menu_%s" % page)
+			if page == &"options":
+				(menu._options_panel._tab_buttons[&"controls"] as Button).button_pressed = true
+				await wait(0.3)
+				await shot("01_menu_options_controles")
+				menu._options_panel.focus_first()
 		menu.show_page(&"main")
 	main._start_shift()
 	spawner.stop() # controlamos os fregueses manualmente
@@ -290,7 +295,7 @@ func _run() -> void:
 				var clue_count := int(r.clues.color) + int(r.clues.letter) + int(r.clues.symbol)
 				if clue_count < 1 or (st <= 1 and clue_count < 3):
 					all_ok = false
-				if st == 0 and not r.text.to_lower().contains(b.display_name.to_lower()):
+				if st == 0 and not r.text.to_lower().contains(b.local_name().to_lower()):
 					all_ok = false
 	check(all_ok, "pedidos sóbrios são claros e todo pedido mantém ao menos uma pista visual")
 
@@ -487,6 +492,88 @@ func _run() -> void:
 	ch.id = &"jogo"
 	check(Settings.quality >= 0 and get_viewport().msaa_3d != Viewport.MSAA_DISABLED, "antisserrilhado ligado por padrão")
 
+	# idioma: inglês troca nomes, frases e dinheiro; português volta ao normal
+	Loc.apply("en")
+	var en_beer := BeverageDatabase.get_beverage(&"cerveja")
+	check(en_beer.local_name() == "Beer" and Loc.t("ABRIR O BAR") == "OPEN THE BAR", "inglês: nomes e menus traduzidos")
+	check(GameManager.format_money(12) == "R$ 12.00", "inglês: dinheiro com ponto")
+	var en_rng := RandomNumberGenerator.new()
+	en_rng.seed = 7
+	var en_order := DrunkennessSystem.compose_order(CustomerDatabase.all()[0], en_beer, 0, &"", en_rng)
+	check(String(en_order.text).contains("a beer"), "inglês: pedido sóbrio em inglês (\"%s\")" % en_order.text)
+	Controls.using_pad = true
+	check(Controls.key_label(&"interact") == "A", "controle: aviso mostra o botão A")
+	Controls.using_pad = false
+	check(Controls.key_label(&"interact") == "E", "teclado: aviso mostra a tecla E")
+	Loc.apply("pt_BR")
+	check(en_beer.local_name() == "Cerveja" and GameManager.format_money(12) == "R$ 12,00", "português de volta")
+
+	# caminho dos fregueses: da porta até cada banqueta sem atravessar mesa nem parede
+	var space: PhysicsDirectSpaceState3D = (main.bar as Bar).get_world_3d().direct_space_state
+	var probe := PhysicsPointQueryParameters3D.new()
+	probe.collision_mask = Bar.WORLD_LAYER | Bar.PLAYER_BLOCK_LAYER
+	probe.collide_with_areas = false
+	var clear_paths := 0
+	var bent_paths := 0
+	for nav_seat: Seat in main.bar.seats:
+		var route: Array = [main.bar.door_inside] + main.bar.nav_path(main.bar.door_inside, nav_seat.approach)
+		bent_paths += 1 if route.size() > 2 else 0
+		var blocked := false
+		for i in route.size() - 1:
+			var a: Vector3 = route[i]
+			var b2: Vector3 = route[i + 1]
+			var n := ceili(a.distance_to(b2) / 0.1)
+			for k in n + 1:
+				probe.position = a.lerp(b2, float(k) / maxf(n, 1)) + Vector3(0, 0.5, 0)
+				if not space.intersect_point(probe, 1).is_empty():
+					blocked = true
+		clear_paths += 0 if blocked else 1
+	check(clear_paths == main.bar.seats.size(), "navegação: porta → banqueta sem atravessar mesa (%d/%d livres, %d com curva)" % [
+		clear_paths, main.bar.seats.size(), bent_paths])
+
+	# entrada em fila: todos os lugares de uma vez, ninguém pode ficar empacado no caminho
+	main.spawner.stop()
+	main.spawner.clear_all()
+	await _wait_for(func() -> bool: return main.spawner.free_seats().size() == main.spawner.seats.size(), 30.0)
+	GameManager.set_state(GameManager.State.PLAYING)
+	var walkers: Array[CustomerController] = []
+	for i in main.spawner.seats.size():
+		var nw: CustomerController = main.spawner.spawn()
+		if nw:
+			walkers.append(nw)
+		await wait(0.5)
+	var last_pos := {}
+	var stall := {}
+	var worst := 0.0
+	var worst_at := Vector3.ZERO
+	var t_walk := 0.0
+	var min_gap := 99.0
+	while t_walk < 25.0:
+		await wait(0.25)
+		t_walk += 0.25
+		var all_sat := true
+		for wk in walkers:
+			if not is_instance_valid(wk) or wk.state != CustomerController.State.ENTERING:
+				continue
+			all_sat = false
+			var pos: Vector3 = wk.global_position
+			if last_pos.has(wk) and pos.distance_to(last_pos[wk]) < 0.08:
+				stall[wk] = stall.get(wk, 0.0) + 0.25
+				if stall[wk] > worst:
+					worst = stall[wk]
+					worst_at = pos
+			else:
+				stall[wk] = 0.0
+			last_pos[wk] = pos
+			for o2 in walkers:
+				if is_instance_valid(o2) and o2 != wk and o2.state == CustomerController.State.ENTERING:
+					min_gap = minf(min_gap, Vector2(pos.x - o2.global_position.x, pos.z - o2.global_position.z).length())
+		if all_sat:
+			break
+	print("     entrada: %.1f s, maior parada %.2f s em %s, menor distância entre dois %.2f m" % [t_walk, worst, worst_at, min_gap])
+	check(min_gap > 0.4, "entrada: um freguês não atravessa o outro (menor distância %.2f m)" % min_gap)
+	check(worst < 0.75 and t_walk < 20.0, "entrada fluida: ninguém para mais de 0,75 s (%.2f s em %s), todos sentam em %.1f s" % [worst, worst_at, t_walk])
+
 	# monta cada ponto, sem e com todas as reformas, e confere que o bar fica jogável
 	main.bar.visible = false
 	# só um WorldEnvironment vale por vez: tira o do bar principal enquanto testa os outros
@@ -539,6 +626,30 @@ func _run() -> void:
 			_aim_at(player, view[2])
 			await wait(0.4)
 			await shot("14_rua_%s" % view[0])
+
+	# primeiro turno guiado: relógio parado, um freguês só pedindo cerveja, e PULAR solta o turno
+	main.spawner.stop()
+	main.spawner.clear_all()
+	GameManager.set_state(GameManager.State.PLAYING)
+	await _wait_for(func() -> bool: return main.spawner.free_seats().size() == main.spawner.seats.size(), 30.0)
+	BarProgress.tutorial_done = false
+	main._start_tutorial()
+	var tut: Tutorial = main.tutorial
+	check(main.shift.hold and orders.frozen and not main.spawner.enabled and not main.challenge.enabled,
+		"tutorial: relógio, paciência, porta e desafio parados")
+	player.global_position = tut._start_pos + Vector3(1.5, 0, 0)
+	player.rotation.y += 1.2
+	await _wait_for(func() -> bool: return tut.customer != null and orders.has_order(tut.customer), 40.0)
+	check(tut.customer != null and orders.has_order(tut.customer) and orders.get_order(tut.customer).beverage_id == &"cerveja",
+		"tutorial: o primeiro freguês pede cerveja")
+	check(tut.step == Tutorial.Step.GLASS and tut._arrow.visible, "tutorial: seta aponta a pilha de copos")
+	if shots:
+		_aim_at(player, bar.glass_stacks[0].global_position + Vector3(0, 0.3, 0))
+		await wait(0.4)
+		await shot("15_tutorial")
+	tut.skip()
+	check(not main.shift.hold and not orders.frozen and main.spawner.enabled and BarProgress.tutorial_done and main.tutorial == null,
+		"tutorial: pular libera o turno normal")
 
 	print("=== RESULTADO: %d ok, %d falhas ===" % [passes, failures.size()])
 	for f in failures:

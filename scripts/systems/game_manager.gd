@@ -30,11 +30,11 @@ func _ready() -> void:
 	reset_stats()
 
 
-## Aplica a qualidade gráfica escolhida nas opções (antisserrilhado e resolução do 3D),
-## na hora. BAIXA = 3D em 60% da resolução, sem filtro. MÉDIA = resolução cheia + MSAA 4x.
-## ALTA = MSAA 4x + supersampling (3D desenhado 1,5x maior e reduzido), que também alisa
-## o que o MSAA não pega: desenhos dos shaders, textos 3D e transparências. (FXAA não
-## existe no renderer de compatibilidade.)
+## Aplica a qualidade gráfica escolhida nas opções, na hora.
+## Compatibilidade (OpenGL, placas antigas): BAIXA = 3D em 60% da resolução; MÉDIA =
+## resolução cheia + MSAA 4x; ALTA = MSAA 4x + supersampling 1,5x.
+## Forward+ (Vulkan/D3D12, padrão): BAIXA = FSR a 77% sem oclusão de ambiente; MÉDIA =
+## MSAA 4x; ALTA = MSAA 4x + SMAA, oclusão e sombras suaves em qualidade alta.
 func apply_quality() -> void:
 	var args := OS.get_cmdline_user_args()
 	low_end = (RenderingServer.get_current_rendering_method() == "gl_compatibility" or args.has("--low")) 		and not args.has("--high")
@@ -43,7 +43,25 @@ func apply_quality() -> void:
 		q = 0
 	var vp := get_viewport()
 	vp.msaa_3d = Viewport.MSAA_DISABLED if q == 0 else Viewport.MSAA_4X
-	vp.scaling_3d_scale = [0.6, 1.0, 1.5][q]
+	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+		vp.scaling_3d_scale = [0.6, 1.0, 1.5][q]
+		return
+	# Forward+ (placas de vídeo atuais): em vez de desenhar 1,5x maior, a ALTA usa SMAA por
+	# cima do MSAA (pega shaders e textos 3D quase de graça); a BAIXA reduz o 3D com FSR.
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if q == 0 else Viewport.SCALING_3D_MODE_BILINEAR
+	vp.scaling_3d_scale = 0.77 if q == 0 else 1.0
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if q == 2 else Viewport.SCREEN_SPACE_AA_DISABLED
+	RenderingServer.environment_set_ssao_quality(RenderingServer.ENV_SSAO_QUALITY_HIGH if q == 2 		else RenderingServer.ENV_SSAO_QUALITY_MEDIUM, q < 2, 0.5, 2, 50.0, 300.0)
+	var soft := RenderingServer.SHADOW_QUALITY_SOFT_HIGH if q == 2 else RenderingServer.SHADOW_QUALITY_SOFT_LOW
+	RenderingServer.directional_soft_shadow_filter_set_quality(soft)
+	RenderingServer.positional_soft_shadow_filter_set_quality(soft)
+	var env := vp.find_world_3d().environment
+	if env:
+		# o que o cenário pediu fica guardado; a BAIXA desliga a oclusão de ambiente
+		if not env.has_meta("ssao_authored"):
+			env.set_meta("ssao_authored", env.ssao_enabled)
+		env.ssao_enabled = bool(env.get_meta("ssao_authored")) and q > 0
 
 
 func reset_stats() -> void:
@@ -117,8 +135,8 @@ func register_correct(amount: int, pos: Vector3) -> void:
 	stats.combo += 1
 	stats.best_combo = maxi(stats.best_combo, stats.combo)
 	stats.money += amount
-	var combo_txt := "" if stats.combo < 3 else "  COMBO x%d" % stats.combo
-	feedback.emit("Na mosca! +R$ %d%s" % [amount, combo_txt], &"good", pos)
+	var combo_txt := "" if stats.combo < 3 else tr("  COMBO x%d") % stats.combo
+	feedback.emit(tr("Na mosca! +R$ %d%s") % [amount, combo_txt], &"good", pos)
 	stats_changed.emit(stats)
 
 
@@ -166,4 +184,4 @@ func register_angry_leave(pos: Vector3) -> void:
 
 
 func format_money(value: int) -> String:
-	return "R$ %d,00" % value
+	return Loc.money(value)

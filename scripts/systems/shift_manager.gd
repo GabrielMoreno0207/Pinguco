@@ -11,6 +11,8 @@ const END_HOUR := 26.0 # 2h da manhã
 
 var time_left := 0.0
 var running := false
+## Relógio parado (primeiro turno guiado): o turno não anda nem acaba por tempo.
+var hold := false
 
 
 func start() -> void:
@@ -39,6 +41,9 @@ func clock_text() -> String:
 
 func _process(delta: float) -> void:
 	if not running or not GameManager.is_playing():
+		return
+	if hold:
+		tick.emit(time_left, clock_text())
 		return
 	time_left = maxf(time_left - delta, 0.0)
 	tick.emit(time_left, clock_text())

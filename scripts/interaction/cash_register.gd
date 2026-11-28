@@ -24,14 +24,14 @@ func _ready() -> void:
 func _refresh() -> void:
 	# no turno mostra a féria correndo; fechado, o que sobrou na gaveta
 	var value: int = GameManager.stats.get("money", 0) if GameManager.is_playing() else BarProgress.register_cash
-	_display.text = "%d,00" % value
+	_display.text = ("%d.00" if Loc.is_en() else "%d,00") % value
 
 
 func get_prompt(_player: PlayerController) -> String:
 	if not GameManager.is_closed():
 		return ""
 	if BarProgress.register_cash > 0:
-		return "Recolher %s da gaveta" % GameManager.format_money(BarProgress.register_cash)
+		return tr("Recolher %s da gaveta") % GameManager.format_money(BarProgress.register_cash)
 	return "Abrir o caderninho de investimentos"
 
 
@@ -45,7 +45,7 @@ func interact(_player: PlayerController) -> void:
 	if BarProgress.register_cash > 0:
 		var got := BarProgress.collect_register()
 		AudioManager.play_at("coin", global_position)
-		GameManager.feedback.emit("+%s pro bolso!" % GameManager.format_money(got), &"good", global_position + Vector3(0, 0.4, 0))
+		GameManager.feedback.emit(tr("+%s pro bolso!") % GameManager.format_money(got), &"good", global_position + Vector3(0, 0.4, 0))
 		# a gaveta é uma peça do modelo: abre para a frente e fecha
 		_drawer.position.z = 0.0
 		var tw := create_tween()

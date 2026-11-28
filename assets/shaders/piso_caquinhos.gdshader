@@ -8,9 +8,11 @@ uniform vec3 grout : source_color = vec3(0.86, 0.82, 0.74);
 uniform float scale = 3.2;
 varying vec3 wpos;
 
+// hash sem seno (o fract(sin()) perde precisão em algumas placas e vira blocos)
 vec2 hash2(vec2 p) {
-	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
-	return fract(sin(p) * 43758.5453);
+	vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.xx + p3.yz) * p3.zy);
 }
 
 void vertex() { wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }

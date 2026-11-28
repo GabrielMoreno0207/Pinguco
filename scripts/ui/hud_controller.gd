@@ -17,6 +17,8 @@ signal menu_requested
 signal move_requested
 ## O jogador pegou uma das três garrafas do expediente (índice 0..2).
 signal perk_chosen(index: int)
+## PULAR TUTORIAL na pausa.
+signal skip_tutorial_requested
 
 var _root: Control
 var _money: Label
@@ -62,7 +64,12 @@ var _closed_title: Label
 var _closed_cash: Label
 var _until: Label
 var _closed_place: Label
+var _prompt_key: Label
+var _discard_help: Label
 var _pause_restart: Button
+var _pause_skip: Button
+## main liga enquanto o primeiro turno guiado está rodando.
+var tutorial_active := false
 var _focused_customer: CustomerController
 var _hud_layer: Control
 var _cust_cache := ""
@@ -214,6 +221,7 @@ func _build_center() -> void:
 	h.add_theme_constant_override("separation", 10)
 	_prompt_panel.add_child(h)
 	var key := UiTheme.label("E", 22, UiTheme.PAPER)
+	_prompt_key = key
 	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	key.custom_minimum_size = Vector2(34, 34)
 	var key_bg := PanelContainer.new()
@@ -254,9 +262,19 @@ func _build_held() -> void:
 	v.add_child(UiTheme.label("Na mão", 15, Color(0.45, 0.3, 0.22), false))
 	_held_label = UiTheme.label("", 24, UiTheme.INK)
 	v.add_child(_held_label)
-	var help := UiTheme.label("Q: descartar", 13, Color(0.5, 0.4, 0.35), false)
-	v.add_child(help)
+	_discard_help = UiTheme.label("", 13, Color(0.5, 0.4, 0.35), false)
+	v.add_child(_discard_help)
 	_held_panel.visible = false
+	_refresh_keys()
+	Controls.device_changed.connect(_refresh_keys)
+	Controls.bindings_changed.connect(_refresh_keys)
+	Settings.changed.connect(_refresh_keys)
+
+
+## Tecla/botão mostrados nos avisos: segue a troca de teclas, o controle e a língua.
+func _refresh_keys() -> void:
+	_prompt_key.text = Controls.key_label(&"interact")
+	_discard_help.text = tr("%s: descartar") % Controls.key_label(&"discard")
 
 
 func _build_customer_panel() -> void:
@@ -331,10 +349,10 @@ func show_perk_offer(options: Array) -> void:
 func on_perk_picked(perk: Dictionary) -> void:
 	var rare: bool = perk.get("rare", false)
 	var color := AbsintoFx.NEON if rare else (Color(0.55, 0.95, 0.5) if perk.good else Color(1.0, 0.5, 0.45))
-	var l := UiTheme.outlined(UiTheme.label(("+ " if perk.good else "– ") + String(perk.name), 20, color), UiTheme.INK, 6)
+	var l := UiTheme.outlined(UiTheme.label(("+ " if perk.good else "– ") + tr(String(perk.name)), 20, color), UiTheme.INK, 6)
 	_perk_list.add_child(l)
 	if not rare:
-		show_banner(String(perk.name).to_upper(), perk.desc)
+		show_banner(tr(String(perk.name)).to_upper(), tr(perk.desc))
 		_banner_title.add_theme_color_override("font_color", UiTheme.GREEN if perk.good else UiTheme.RED)
 		AudioManager.play("correct" if perk.good else "wrong", 1.0, -3.0)
 
@@ -401,6 +419,14 @@ func _build_pause() -> void:
 	resume.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	resume.pressed.connect(func() -> void: resume_requested.emit())
 	v.add_child(resume)
+	_pause_skip = UiTheme.button("PULAR TUTORIAL")
+	_pause_skip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_pause_skip.pressed.connect(func() -> void:
+		AudioManager.play("ui_click")
+		tutorial_active = false
+		skip_tutorial_requested.emit()
+		resume_requested.emit())
+	v.add_child(_pause_skip)
 	_pause_restart = UiTheme.button("RECOMEÇAR TURNO")
 	_pause_restart.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_pause_restart.pressed.connect(func() -> void: restart_requested.emit())
@@ -505,7 +531,7 @@ func _build_shop() -> void:
 
 
 func _refresh_shop() -> void:
-	_shop_bank.text = "Saldo: %s" % GameManager.format_money(BarProgress.bank)
+	_shop_bank.text = tr("Saldo: %s") % GameManager.format_money(BarProgress.bank)
 	for id: StringName in _shop_tabs:
 		_shop_tabs[id].set_pressed_no_signal(id == _shop_tab)
 	for c in _shop_list.get_children():
@@ -586,7 +612,7 @@ func _build_move_tab() -> void:
 	for r: Dictionary in BarProgress.move_requirements():
 		var l := UiTheme.label(("✔  " if r.ok else "✘  ") + r.text, 18, UiTheme.GREEN if r.ok else UiTheme.RED, false)
 		box.add_child(l)
-	var go := UiTheme.button("MUDAR PRA CÁ  (%s)" % GameManager.format_money(next.cost), 24)
+	var go := UiTheme.button(tr("MUDAR PRA CÁ  (%s)") % GameManager.format_money(next.cost), 24)
 	go.custom_minimum_size = Vector2(420, 54)
 	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_style_disabled(go)
@@ -607,15 +633,15 @@ func _location_card(header: String, l: Dictionary, bg: Color) -> PanelContainer:
 	v.add_theme_constant_override("separation", 2)
 	card.add_child(v)
 	v.add_child(UiTheme.label(header, 15, Color(0.45, 0.3, 0.22)))
-	v.add_child(UiTheme.label("%s  ·  %s" % [l.name, l.place], 28, UiTheme.INK))
+	v.add_child(UiTheme.label("%s  ·  %s" % [tr(l.name), tr(l.place)], 28, UiTheme.INK))
 	var blurb := UiTheme.label(l.blurb, 16, UiTheme.INK, false)
 	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	blurb.custom_minimum_size.x = 720
 	v.add_child(blurb)
-	v.add_child(UiTheme.label("Preços x%.1f  ·  %d banquetas  ·  movimento %s" % [
-		l.price_mult, l.base_seats, "normal" if l.spawn_mult >= 1.0 else "maior"], 16, Color(0.45, 0.3, 0.22), false))
+	v.add_child(UiTheme.label(tr("Preços x%.1f  ·  %d banquetas  ·  movimento %s") % [
+		l.price_mult, l.base_seats, tr("normal") if l.spawn_mult >= 1.0 else tr("maior")], 16, Color(0.45, 0.3, 0.22), false))
 	if l.has("challenge"):
-		var ch := UiTheme.label("DESAFIO · %s: %s" % [String(l.challenge.name).to_upper(), l.challenge.desc], 16, UiTheme.RED.darkened(0.15), false)
+		var ch := UiTheme.label(tr("DESAFIO · %s: %s") % [tr(String(l.challenge.name)).to_upper(), tr(l.challenge.desc)], 16, UiTheme.RED.darkened(0.15), false)
 		ch.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ch.custom_minimum_size.x = 720
 		v.add_child(ch)
@@ -700,16 +726,16 @@ func _refresh_off_hours() -> void:
 		return
 	_money.text = GameManager.format_money(BarProgress.bank)
 	_served.text = "Saldo guardado"
-	_passed.text = "Gaveta %s" % GameManager.format_money(BarProgress.register_cash)
-	_score.text = "Dia %d · bar fechado" % BarProgress.day
+	_passed.text = tr("Gaveta %s") % GameManager.format_money(BarProgress.register_cash)
+	_score.text = tr("Dia %d · bar fechado") % BarProgress.day
 	_clock.text = "FECHADO"
 	_until.text = "abre às 18:00"
-	_closed_title.text = "BAR FECHADO · DIA %d" % BarProgress.day
-	_closed_place.text = "%s · %s" % [BarProgress.loc().name, BarProgress.loc().place]
+	_closed_title.text = tr("BAR FECHADO · DIA %d") % BarProgress.day
+	_closed_place.text = "%s · %s" % [tr(BarProgress.loc().name), tr(BarProgress.loc().place)]
 	if BarProgress.register_cash > 0:
-		_closed_cash.text = "Na gaveta: %s" % GameManager.format_money(BarProgress.register_cash)
+		_closed_cash.text = tr("Na gaveta: %s") % GameManager.format_money(BarProgress.register_cash)
 	else:
-		_closed_cash.text = "Saldo para investir: %s" % GameManager.format_money(BarProgress.bank)
+		_closed_cash.text = tr("Saldo para investir: %s") % GameManager.format_money(BarProgress.bank)
 	_closed_note.reset_size()
 	_closed_note.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
 
@@ -807,6 +833,7 @@ func _on_state_changed(state: GameManager.State) -> void:
 	_toasts.visible = state != GameManager.State.MENU
 	_closed_note.visible = state == GameManager.State.CLOSED
 	_pause_restart.text = "ABRIR O BAR" if _off_hours() else "RECOMEÇAR TURNO"
+	_pause_skip.visible = tutorial_active
 	_refresh_off_hours()
 	if _menu.visible:
 		_refresh_menu()
@@ -821,9 +848,9 @@ func _on_stats_changed(s: Dictionary) -> void:
 	if _off_hours():
 		return
 	_money.text = GameManager.format_money(s.money)
-	_served.text = "Atendidos %d" % s.served_customers
-	_passed.text = "Capotados %d" % s.passed_out
-	_score.text = "Acertos %d · Erros %d · Atrasos %d" % [s.correct, s.wrong, s.late]
+	_served.text = tr("Atendidos %d") % s.served_customers
+	_passed.text = tr("Capotados %d") % s.passed_out
+	_score.text = tr("Acertos %d · Erros %d · Atrasos %d") % [s.correct, s.wrong, s.late]
 	_pulse(_money)
 
 
@@ -897,7 +924,7 @@ func _on_feedback(text: String, kind: StringName, world_pos: Vector3) -> void:
 
 
 func _on_passed_out(_customer_name: String, message: String) -> void:
-	show_banner(["CAPOTOU!", "APAGOU!", "JÁ ERA!", "BOA NOITE!"][randi() % 4], message)
+	show_banner(tr(["CAPOTOU!", "APAGOU!", "JÁ ERA!", "BOA NOITE!"][randi() % 4]), message)
 	AudioManager.play("coin", 0.8)
 
 
@@ -940,12 +967,12 @@ func _process(_delta: float) -> void:
 	_cust_cache = key
 	_customer_panel.visible = true
 	_cust_name.text = c.nickname
-	_cust_type.text = "%s — %s" % [c.profile.archetype, c.profile.personality]
-	_cust_stage.text = DrunkennessSystem.STAGE_NAMES[st] + ("  (dormindo)" if asleep else "")
+	_cust_type.text = "%s — %s" % [c.profile.local_archetype(), c.profile.local_personality()]
+	_cust_stage.text = DrunkennessSystem.stage_name(st) + (tr("  (dormindo)") if asleep else "")
 	_cust_stage.add_theme_color_override("font_color", DrunkennessSystem.STAGE_COLORS[st].darkened(0.25))
 	var last := BeverageDatabase.get_beverage(c.last_beverage) if c.last_beverage != &"" else null
-	_cust_last.text = "Última: %s  ·  Vacilos: %d/%d" % [last.display_name if last else "nada ainda", c.strikes, c.profile.max_strikes]
-	_cust_hunger.text = "Fome: %s%s" % ["●".repeat(hunger_steps) + "○".repeat(5 - hunger_steps), "  — vai pedir salgado!" if c.is_hungry() else ""]
+	_cust_last.text = tr("Última: %s  ·  Vacilos: %d/%d") % [last.local_name() if last else tr("nada ainda"), c.strikes, c.profile.max_strikes]
+	_cust_hunger.text = tr("Fome: %s%s") % ["●".repeat(hunger_steps) + "○".repeat(5 - hunger_steps), "  — vai pedir salgado!" if c.is_hungry() else ""]
 	_cust_hunger.add_theme_color_override("font_color", UiTheme.RED if c.is_hungry() else Color(0.45, 0.3, 0.22))
 	_customer_panel.reset_size()
 	_customer_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 24)
@@ -959,7 +986,7 @@ func _update_warm_label() -> void:
 	var left := BarChallenge.cold_left(item.warm_at) if item.is_served_glass() else -1.0
 	if left < 0.0:
 		return
-	var txt := item.describe() if left <= 0.0 else "%s · gelada %ds" % [item.describe(), ceili(left)]
+	var txt := item.describe() if left <= 0.0 else tr("%s · gelada %ds") % [item.describe(), ceili(left)]
 	if _held_label.text != txt:
 		_held_label.text = txt
 		_held_label.add_theme_color_override("font_color", UiTheme.RED if left <= 6.0 else UiTheme.INK)

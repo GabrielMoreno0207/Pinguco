@@ -34,14 +34,19 @@ godot --path .
 
 ### Controles
 
-| Tecla | Ação |
-|---|---|
-| WASD | andar |
-| Mouse | olhar |
-| E / clique | interagir (**segure** para servir/preparar) |
-| Q | descartar o que está na mão |
-| Shift | correr |
-| Esc / P | pausar |
+| Teclado e mouse | Controle | Ação |
+|---|---|---|
+| WASD | analógico esquerdo | andar |
+| Mouse | analógico direito | olhar |
+| E / clique | A / RB | interagir (**segure** para servir/preparar) |
+| Q | X | descartar o que está na mão |
+| Shift | LB / L3 | correr |
+| Esc / P | START | pausar |
+
+As teclas podem ser trocadas em **Opções → CONTROLES** (gravadas em `user://settings.cfg`,
+seção `[keys]`). Os avisos na tela ("[E] Pegar copo") mostram a tecla atual, ou o botão do
+controle quando ele é o último usado. Volantes, pedais e manches que o Windows apresenta
+como "joypad" são ignorados (o `Controls` só aceita gamepads).
 
 ### Como jogar
 
@@ -67,12 +72,38 @@ a câmera passeando pelo bar atual ao fundo:
 
 - **ABRIR O BAR / CONTINUAR · DIA N**: começa o turno.
 - **BAR FECHADO**: entra sem abrir o turno, para recolher o caixa, investir e arrumar.
-- **COMO JOGAR**, **OPÇÕES** (volume geral, música, efeitos, sensibilidade do mouse, tela
-  cheia e qualidade gráfica — a ALTA liga MSAA 4x + supersampling —, salvos em
-  `user://settings.cfg`), **NOVO JOGO** (apaga o progresso, com confirmação)
+- **COMO JOGAR**, **OPÇÕES**, **NOVO JOGO** (apaga o progresso, com confirmação)
   e **SAIR**.
 
-Na pausa (Esc) também há Opções e Menu principal.
+As **Opções** têm duas abas, salvas em `user://settings.cfg`:
+
+- **GERAL**: volumes, tela cheia, qualidade gráfica (BAIXA / MÉDIA / ALTA), renderizador
+  (PADRÃO = Forward+, ou COMPATÍVEL = OpenGL; vale ao reabrir o jogo) e **idioma**
+  (automático, português ou inglês).
+- **CONTROLES**: sensibilidade do mouse e do controle, campo de visão, balanço da câmera,
+  inverter o eixo vertical e troca de teclas (com RESTAURAR PADRÃO).
+
+Na pausa (Esc) também há Opções e Menu principal. Durante o primeiro turno aparece ainda
+**PULAR TUTORIAL**.
+
+### Primeiro turno guiado
+
+Num jogo novo, o primeiro turno é um tutorial: o relógio fica parado, a paciência
+congelada e só entra um freguês (um tiozão que pede cerveja). Um cartão à esquerda diz o
+passo, e uma seta amarela quica em cima do que usar: andar e olhar, pegar o copo, apoiar no
+preparo, pegar a garrafa, segurar para servir, devolver a garrafa, pegar o copo pronto e
+entregar. Depois vêm três dicas (bafômetro, pistas e fome) e o turno normal começa. Fica
+salvo em `BarProgress.tutorial_done`. Saves de antes do tutorial já contam como feitos.
+
+### Idiomas
+
+O texto-fonte é o português: cada frase é a chave da tradução, e o inglês fica em
+`i18n/en.po` (registrado em `project.godot`). Labels com texto fixo se traduzem sozinhos.
+Texto montado no código passa por `tr()` / `Loc.t()` **antes** do `%`. Nomes de bebidas
+genéricas são traduzidos (Beer, Wine, Soda...). Os brasileiros ficam (Pinga, Caipirinha,
+Quentão, Coxinha...), assim como os apelidos dos fregueses, os nomes dos bares e as letras
+das garrafas. Para achar texto ainda sem tradução: `python tools/i18n/check_po.py`.
+Para testar em inglês sem mexer nas opções: `godot --path . -- --lang=en`.
 
 ### Fora do expediente: caixa, investimentos e arrumação
 
@@ -133,7 +164,7 @@ Dia, ponto, saldo, gaveta, melhorias e arrumação ficam salvos em `user://bar_p
 ## Testes automatizados
 
 ```bash
-# headless: 47 verificações de ponta a ponta (movimento, raycast, preparo, entrega,
+# headless: 118 verificações de ponta a ponta (movimento, raycast, preparo, entrega,
 # validação, atraso, embriaguez individual, fome/salgados, capotar, liberar banqueta,
 # fim de turno)
 godot --headless --path . -- --autotest
@@ -141,8 +172,9 @@ godot --headless --path . -- --autotest
 # com janela, salvando screenshots em user://shots
 godot --path . -- --autotest --shots
 
-# benchmark de FPS
+# benchmark de FPS (sem vsync, nas três qualidades; --shots salva capturas)
 godot --path . -- --bench
+godot --path . --rendering-method gl_compatibility -- --bench   # compara com o OpenGL
 
 # vitrine: garrafas, mãos, fichas, os 6 fregueses (de frente, 3/4, perfil, sentados) e as
 # expressões neutro/feliz/bravo/bêbado de cada um em user://shots/gallery_*
@@ -189,8 +221,10 @@ Outras opções: `-- --low` força o modo leve e `-- --high` força o modo compl
   - lata;
   - pratinho de salgado.
 
-  O rótulo tem listras na cor da bebida, um medalhão com o símbolo e a letra, e acompanha a
-  curva do vidro. O vidro tem reflexo, e as geladas têm gotas de condensação. As jarras têm
+  O rótulo é uma faixa de papel com bordas e filetes na cor da bebida e, na frente, uma
+  plaquinha emoldurada com o medalhão do símbolo e a letra. A plaquinha é **enrolada** no
+  vidro (fatiada e dobrada na curva), então se lê inteira de frente, sem a letra sumir na
+  curva. O vidro tem reflexo, e as geladas têm gotas de condensação. As jarras têm
   líquido translúcido, rodelas de limão com gomos ou morangos com folhinha. O copo servido
   mostra a superfície do líquido, e cada bebida tem seu enfeite (colarinho cremoso,
   rodelas de limão e gelo, borda de sal, rodela de pepino, laranja e canela, canudinho...).
@@ -324,7 +358,10 @@ tools/
   suave de primitivas num campo de distância: o script extrai a malha, simplifica, recorta
   as bordas de cor (roupa, cabelo, listras, bolinhas) e calcula os pesos do esqueleto. A
   escultura é feita em pose A (braços e pernas afastados) para nada se fundir com o
-  tronco. Confira com `godot --path . -- --gallery`.
+  tronco. Confira com `godot --path . -- --gallery` (as capturas `gallery_body_*` mostram
+  a roupa de perto, de frente e de costas). Detalhe de roupa bom é **forma e faixa de
+  cor**: viés nas cavas, faixa na cintura, passantes, lapela de bolso. Linha pintada fina
+  (pesponto) e vinco muito raso ficam menores que o voxel do corpo e viram "arranhões".
 - **Exportar o jogo**: os `.bin` não são recursos do Godot. No preset de exportação, inclua
   `assets/customers/*.bin` em *Filtros para exportar arquivos/pastas não-recurso*.
 - **Mexer no ícone**: edite `tools/make_icon.py` e rode `python tools/make_icon.py` (precisa de
@@ -360,34 +397,46 @@ tools/
   pode fazer o freguês ir embora bravo.
 - **Com 12 cores, a cor sozinha fica ambígua**. Por isso, quando um pedido "Chumbado" mostra
   só 1 pista, ela é sempre letra ou símbolo, nunca só a cor.
-- **Renderer de compatibilidade (OpenGL 3.3)**. A máquina de desenvolvimento tem uma
-  GeForce 210, sem Vulkan e sem D3D12. No renderer de compatibilidade, o jogo ativa um
+- **Forward+ por padrão, OpenGL de reserva**. O jogo usa o Forward+ (Vulkan/D3D12): luzes
+  pontuais, sombras, glow, fog e oclusão de ambiente. Na ALTA, o antisserrilhado é MSAA 4x +
+  SMAA (no lugar do supersampling 1,5x); na BAIXA, o 3D é desenhado a 77% com FSR. Numa
+  RTX 3060 a 1600x900, a ALTA fica em ~3,8 ms de GPU (~215–270 FPS). Se a placa não tem
+  Vulkan nem D3D12, o Godot cai sozinho para o OpenGL
+  (`rendering_device/fallback_to_opengl3`). Também dá para forçar nas Opções
+  (renderizador COMPATÍVEL), o que grava `user://render.cfg` (lido pelo
+  `application/config/project_settings_override`).
+- **Modo leve no OpenGL (placas antigas)**. No renderer de compatibilidade, o jogo ativa um
   **modo leve** automaticamente:
   - uma luz direcional no lugar das 9 luzes pontuais;
   - Environment mínimo (sem glow, fog ou ajustes, que custavam metade do frame);
   - 3D a 60% da resolução, com o HUD nítido;
   - shading por vértice e piso pré-renderizado em textura.
 
-  Além disso, ao carregar a cena toda a geometria parada é **mesclada por material** e a tesselação se adapta ao tamanho. Resultado: de 3 para ~28 FPS na GT 210. Em
-  GPUs modernas, troque o renderer para Forward+ no `project.godot` para ter luzes
-  pontuais, sombras, glow e fog.
+  Além disso, ao carregar a cena toda a geometria parada é **mesclada por material** e a
+  tesselação se adapta ao tamanho. Resultado: de 3 para ~28 FPS numa GeForce 210.
+- **Shaders sem `fract(sin())`**. O hash clássico com seno perde precisão em placas NVIDIA no
+  Vulkan, e as manchas da parede viravam blocos retangulares. Os shaders do cenário usam
+  um hash só com `fract` e multiplicações, que dá o mesmo resultado em qualquer placa.
+- **Fregueses com navegação**. Ao montar o bar, uma malha de navegação é feita na hora a
+  partir das colisões (paredes, balcão e mesas, camadas 1 e 16). O caminho da porta até a
+  banqueta contorna as mesas. No salão, cada freguês desvia de quem está perto (afasta de
+  lado, contorna pela direita quem está na frente, e quem vem atrás diminui o passo, com
+  desempate fixo para os dois nunca pararem juntos). Antes era o RVO do
+  `NavigationAgent3D`, que travava a fila na porta. Do ponto de parada até a banqueta o
+  passo continua direto. O autotest solta todos os fregueses de uma vez e confere que
+  ninguém para mais de 0,75 s nem passa por dentro do outro.
 
 ## Limitações conhecidas
 
-- Os fregueses andam em linha reta (sem navmesh) e atravessam outros fregueses quando se
-  cruzam.
 - Os sons são sintetizados (placeholders) e as vozes são "blablablá", sem dublagem.
-- Há um único turno/cenário, sem progressão entre noites nem save.
-- Não há opções de sensibilidade do mouse, volume ou acessibilidade na interface (os
-  valores ficam nos `@export` do `PlayerController` e nos buses do `AudioManager`).
-- Na GT 210 o jogo roda a ~24–28 FPS (os bonecos e as garrafas mais detalhados custaram ~2
-  FPS). A física ainda é estável, mas o ideal é uma GPU mais
-  recente.
+- No OpenGL de uma GeForce 210 o jogo roda a ~24–28 FPS.
+- O controle usa nomes de botão do Xbox (A, X, LB...); ainda não há ícones de PlayStation.
+- A troca de teclas cobre teclado e mouse; os botões do controle são fixos.
 
 ## Próximas melhorias prioritárias
 
-1. Menu de opções: sensibilidade, FOV, volume por bus, qualidade gráfica, reduzir tremida.
-2. Navegação com desvio entre fregueses e animação de sentar/levantar mais rica.
+1. Animação de sentar/levantar mais rica.
+2. Ícones de botão por controle (Xbox/PlayStation) e troca dos botões do controle.
 3. Áudio real (vozes gravadas, foley) no lugar dos placeholders. A arquitetura já carrega
    por nome.
 4. Progressão: mais pontos (com layout de balcão diferente), novos fregueses (o Bebum Filósofo, o

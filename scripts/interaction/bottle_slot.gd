@@ -58,7 +58,7 @@ func _can_receive(player: PlayerController) -> bool:
 
 func get_prompt(player: PlayerController) -> String:
 	if occupant == null and _can_receive(player):
-		return "Guardar %s aqui (%s)" % [player.held.beverage.display_name, area_name]
+		return tr("Guardar %s aqui (%s)") % [player.held.beverage.local_name(), tr(area_name)]
 	return ""
 
 

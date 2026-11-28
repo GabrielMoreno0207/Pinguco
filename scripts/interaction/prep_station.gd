@@ -31,15 +31,15 @@ func get_prompt(player: PlayerController) -> String:
 			if h.is_empty_glass():
 				return "Apoiar copo"
 			if h.is_served_glass():
-				return "Apoiar copo de %s" % h.beverage.display_name
+				return tr("Apoiar copo de %s") % h.beverage.local_name()
 		State.GLASS:
 			if h.is_bottle():
-				return "Segure: %s (%s)" % [h.beverage.prep_verb, h.beverage.display_name]
+				return tr("Segure: %s (%s)") % [h.beverage.local_prep_verb(), h.beverage.local_name()]
 			if h.is_empty():
 				return "Pegar copo vazio"
 		State.READY:
 			if h.is_empty():
-				return "Pegar %s %s" % [beverage.display_name, "pronto" if beverage.article == "um" else "pronta"]
+				return (tr("Pegar %s pronto") if beverage.article == "um" else tr("Pegar %s pronta")) % beverage.local_name()
 	return ""
 
 
@@ -48,7 +48,7 @@ func get_hint(player: PlayerController) -> String:
 	if state == State.EMPTY and h.is_bottle():
 		return "Coloque um copo aqui primeiro!"
 	if state == State.READY and not h.is_empty():
-		return "Copo de %s pronto aqui" % beverage.display_name
+		return tr("Copo de %s pronto aqui") % beverage.local_name()
 	if state == State.GLASS and h.is_glass_any():
 		return "Já tem um copo aqui"
 	return ""
@@ -169,8 +169,8 @@ func _process(_delta: float) -> void:
 		_warm_tag.no_depth_test = true
 	_warm_tag.visible = true
 	if left <= 0.0:
-		_warm_tag.text = "QUENTE!"
+		_warm_tag.text = tr("QUENTE!")
 		_warm_tag.modulate = Color(1.0, 0.35, 0.25)
 	else:
-		_warm_tag.text = "GELADA %ds" % ceili(left)
+		_warm_tag.text = tr("GELADA %ds") % ceili(left)
 		_warm_tag.modulate = Color(0.55, 0.9, 1.0) if left > 6.0 else Color(1.0, 0.8, 0.3)

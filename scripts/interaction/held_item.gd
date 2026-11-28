@@ -75,13 +75,13 @@ func is_deliverable() -> bool:
 func describe() -> String:
 	match kind:
 		Kind.BOTTLE:
-			return beverage.display_name
+			return beverage.local_name()
 		Kind.GLASS:
 			if not filled:
 				return "Copo vazio"
 			if BarChallenge.is_warm(warm_at):
-				return "Copo de %s · QUENTE!" % beverage.display_name
-			return "Copo de %s" % beverage.display_name
+				return tr("Copo de %s · QUENTE!") % beverage.local_name()
+			return tr("Copo de %s") % beverage.local_name()
 		Kind.FOOD:
-			return beverage.display_name
+			return beverage.local_name()
 	return ""

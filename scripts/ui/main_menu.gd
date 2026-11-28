@@ -35,6 +35,10 @@ func _ready() -> void:
 	if GameManager.has_meta("autotest"):
 		_splash_done = true
 	show_page(&"main" if _splash_done else &"splash")
+	# trocar de língua nas opções reescreve as linhas montadas no código
+	Settings.changed.connect(func() -> void:
+		if is_inside_tree():
+			refresh())
 	visibility_changed.connect(func() -> void:
 		if visible and _page == &"main":
 			refresh()
@@ -66,14 +70,14 @@ func show_page(page: StringName) -> void:
 func refresh() -> void:
 	var loc := BarProgress.loc()
 	var started := BarProgress.has_progress()
-	_info.text = "%s · %s\nDia %d · Saldo %s" % [loc.name, loc.place, BarProgress.day, GameManager.format_money(BarProgress.bank)]
+	_info.text = tr("%s · %s\nDia %d · Saldo %s") % [tr(loc.name), tr(loc.place), BarProgress.day, GameManager.format_money(BarProgress.bank)]
 	if BarProgress.register_cash > 0:
-		_info.text += " · %s na gaveta" % GameManager.format_money(BarProgress.register_cash)
+		_info.text += tr(" · %s na gaveta") % GameManager.format_money(BarProgress.register_cash)
 	if loc.has("challenge"):
-		_info.text += "
-Desafio: %s" % loc.challenge.name
+		_info.text += tr("
+Desafio: %s") % tr(loc.challenge.name)
 	_info.visible = started
-	_start_btn.text = "CONTINUAR · DIA %d" % BarProgress.day if started else "ABRIR O BAR"
+	_start_btn.text = tr("CONTINUAR · DIA %d") % BarProgress.day if started else tr("ABRIR O BAR")
 	_new_btn.visible = started
 
 
@@ -286,23 +290,18 @@ func _build_howto() -> void:
 	var t := UiTheme.label("COMO JOGAR", 52, UiTheme.INK)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	var how := UiTheme.label(
-		"Você é dono do bar. Sirva cada freguês até ele capotar no balcão!\n\n" +
-		"1. Pegue um COPO e apoie numa área de PREPARO.\n" +
-		"2. Pegue a garrafa certa e SEGURE E sobre o copo para servir.\n" +
-		"3. Pegue o copo pronto e entregue (E) ao freguês certo.\n\n" +
-		"Quanto mais bêbado, mais enrolado o pedido: confie na COR, na LETRA, no SÍMBOLO e no " +
-		"contexto (\"mais uma daquela!\"). O cardápio fica na parede atrás de você.\n\n" +
-		"De olho no BAFÔMETRO: bebendo, o freguês fica com FOME e pede salgado da estufa. " +
-		"Atender corta o porre; recusar deixa ele bravo. Água e refri também rebatem.\n\n" +
-		"No fim do turno a féria fica na CAIXA REGISTRADORA. Com o bar fechado, recolha e abra o " +
-		"caderninho: melhore o atendimento, REFORME o bar (pintura, piso, luz, TV, decoração, mobília) " +
-		"e, depois de alguns dias, MUDE DE PONTO para um bar novo e mais chique. Dá também para " +
-		"arrumar as garrafas onde quiser.",
-		19, UiTheme.INK, false)
-	how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	how.custom_minimum_size.x = 720
-	v.add_child(how)
+	# um Label por parágrafo: cada um é uma frase de tradução e troca de língua sozinho
+	for para: String in [
+		"Você é dono do bar. Sirva cada freguês até ele capotar no balcão!",
+		"1. Pegue um COPO e apoie numa área de PREPARO.\n2. Pegue a garrafa certa e SEGURE o botão de interagir sobre o copo para servir.\n3. Pegue o copo pronto e entregue ao freguês certo.",
+		"Quanto mais bêbado, mais enrolado o pedido: confie na COR, na LETRA, no SÍMBOLO e no contexto (\"mais uma daquela!\"). O cardápio fica na parede atrás de você.",
+		"De olho no BAFÔMETRO: bebendo, o freguês fica com FOME e pede salgado da estufa. Atender corta o porre; recusar deixa ele bravo. Água e refri também rebatem.",
+		"No fim do turno a féria fica na CAIXA REGISTRADORA. Com o bar fechado, recolha e abra o caderninho: melhore o atendimento, REFORME o bar (pintura, piso, luz, TV, decoração, mobília) e, depois de alguns dias, MUDE DE PONTO para um bar novo e mais chique. Dá também para arrumar as garrafas onde quiser.",
+	]:
+		var how := UiTheme.label(para, 19, UiTheme.INK, false)
+		how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		how.custom_minimum_size.x = 720
+		v.add_child(how)
 	var chips_center := CenterContainer.new()
 	v.add_child(chips_center)
 	var chips := GridContainer.new()
@@ -318,12 +317,16 @@ func _build_howto() -> void:
 		chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		chip.setup(bev)
 		col.add_child(chip)
-		var n := UiTheme.label(bev.display_name, 13, UiTheme.INK if not bev.is_food() else UiTheme.RED, false)
+		var n := UiTheme.label(bev.local_name(), 13, UiTheme.INK if not bev.is_food() else UiTheme.RED, false)
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(n)
 		chips.add_child(col)
-	var controls := UiTheme.label("WASD andar · Mouse olhar · E interagir (segure para servir) · Q descartar · Shift correr · Esc pausar", 15, Color(0.4, 0.3, 0.25), false)
+	var controls := UiTheme.label(Controls.help_line(), 15, Color(0.4, 0.3, 0.25), false)
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var update_controls := func() -> void: controls.text = Controls.help_line()
+	Controls.device_changed.connect(update_controls)
+	Controls.bindings_changed.connect(update_controls)
+	Settings.changed.connect(update_controls)
 	v.add_child(controls)
 	_howto.set_meta("focus", _back_button(v))
 

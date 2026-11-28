@@ -10,6 +10,8 @@ signal held_changed(item: HeldItem)
 @export var mouse_sensitivity := 0.0024
 @export var gravity := 18.0
 @export var eye_height := 1.62
+## Giro da câmera com o analógico direito no máximo (rad/s).
+const STICK_SPEED := 3.2
 
 var held: HeldItem = HeldItem.empty()
 var camera: Camera3D
@@ -64,9 +66,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		discard_held()
 
 
-func apply_look(relative: Vector2) -> void:
-	rotate_y(-relative.x * mouse_sensitivity * Settings.mouse)
-	_pitch = clampf(_pitch - relative.y * mouse_sensitivity * Settings.mouse, deg_to_rad(-82), deg_to_rad(82))
+func apply_look(relative: Vector2, sens := -1.0) -> void:
+	if sens < 0.0:
+		sens = mouse_sensitivity * Settings.mouse
+	var dy := -relative.y if Settings.invert_y else relative.y
+	rotate_y(-relative.x * sens)
+	_pitch = clampf(_pitch - dy * sens, deg_to_rad(-82), deg_to_rad(82))
 	camera.rotation.x = _pitch
 
 
@@ -76,6 +81,11 @@ func _physics_process(delta: float) -> void:
 	var input := Vector2.ZERO
 	if GameManager.can_act():
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+		if not GameManager.has_meta("autotest"):
+			# analógico direito: curva quadrática dá precisão perto do centro
+			var look := Controls.look_vector()
+			if look != Vector2.ZERO:
+				apply_look(look * look.length(), STICK_SPEED * Settings.stick * delta)
 	var dir := (transform.basis * Vector3(input.x, 0, input.y)).normalized()
 	var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 	var target := dir * speed
@@ -100,7 +110,9 @@ func _update_view(delta: float) -> void:
 	var bob := Vector3(cos(_bob_t * 0.5) * 0.025, absf(sin(_bob_t)) * 0.035, 0.0)
 	_shake = maxf(_shake - delta * 1.8, 0.0)
 	_shake_t += delta * 32.0
-	var s := _shake * _shake
+	var s := _shake * _shake * Settings.shake
+	bob *= Settings.shake
+	camera.fov = Settings.fov
 	var shake_off := Vector3(sin(_shake_t * 1.7) * 0.05 * s, sin(_shake_t * 2.3) * 0.04 * s, 0)
 	camera.position = Vector3(0, eye_height, 0) + bob + shake_off
 	camera.rotation.z = sin(_shake_t * 1.1) * 0.03 * s

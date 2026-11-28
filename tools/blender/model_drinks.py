@@ -14,8 +14,9 @@ import math
 import os
 import sys
 
+import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ROOT = r"C:/Pinguco"
 sys.path.insert(0, os.path.join(ROOT, "tools", "blender"))
@@ -364,27 +365,90 @@ def badge(kit, bev, pos, r, euler=(0, 0, 0)):
         kit.add(role, key, o)
 
 
+def _wrap(objs, R, step=0.0025):
+    """Enrola no cilindro de raio R peças montadas de frente (x do Godot = distância ao
+    longo da curva a partir da frente, z = altura acima do vidro). Antes corta a peça em
+    fatias finas, para ela acompanhar a curva sem afundar."""
+    for o in objs:
+        o.data.transform(o.matrix_basis)
+        o.matrix_basis = Matrix()
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        xs = [v.co.x for v in bm.verts]
+        x = min(xs) + step
+        while x < max(xs):
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(x, 0, 0), plane_no=(1, 0, 0))
+            x += step
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        for v in bm.verts:
+            gx, gy, gz = v.co.x, v.co.z, -v.co.y
+            th, r = gx / R, R + gz
+            v.co = G(math.sin(th) * r, gy, math.cos(th) * r)
+        bm.to_mesh(o.data)
+        bm.free()
+    return objs
+
+
+def _rrect(w, h, rc, n=4):
+    """Retângulo de cantos redondos (pontos no plano, centrado no zero)."""
+    pts = []
+    for cx, cy, a0 in ((w / 2 - rc, h / 2 - rc, 0.0), (-w / 2 + rc, h / 2 - rc, 0.5), (-w / 2 + rc, -h / 2 + rc, 1.0),
+                       (w / 2 - rc, -h / 2 + rc, 1.5)):
+        for i in range(n + 1):
+            a = (a0 + 0.5 * i / n) * math.pi
+            pts.append((cx + math.cos(a) * rc, cy + math.sin(a) * rc))
+    return pts
+
+
+def _face(kit, bev, y, br, z=0.0):
+    """A frente do rótulo, montada reta (x = 0 é o meio): plaquinha clara com contorno na
+    cor da bebida, o medalhão com o símbolo e a letra ao lado. Devolve as peças para o
+    rótulo enrolar (garrafa redonda) ou deixar chapado (garrafa quadrada)."""
+    pieces = []
+    c = tuple(bev["color"])
+    w, h = br * 5.2, br * 2.8
+    for role, key, ww, hh, dz in (("label_frame", FL(accent(bev)), w + br * 0.28, h + br * 0.28, 0.0002),
+                                  ("label_panel", FL(light(c, 0.82)), w, h, 0.0007)):
+        o = gflat("p", _rrect(ww, hh, br * 0.55), 1.0, (0, y, z + dz))
+        kit.add(role, key, o)
+        pieces.append(o)
+    bx, lx = -w / 2 + br * 1.4, w / 2 - br * 1.2
+    badge(kit, bev, (bx, y, z + 0.0012), br)
+    letter(kit, bev, (lx, y, z + 0.0016), br * 1.1)
+    for role in ("badge_ring", "badge", "symbol_edge", "symbol", "letter_edge", "letter"):
+        pieces.append(kit.roles[role][1][-1])
+    return pieces
+
+
+def _bands(kit, bev, radius, y, h):
+    """Faixas da borda: listra grossa na cor da bebida, filete fino logo dentro e um
+    contorno escuro bem na beirada (de cima e de baixo)."""
+    for sgn in (1, -1):
+        kit.add("label_stripe", T(accent(bev), False), disc("st", radius + 0.0007, h * 0.14, (0, y + sgn * h * 0.43, 0), 32))
+        kit.add("label_stripe", T(accent(bev), False), disc("fi", radius + 0.0007, h * 0.025, (0, y + sgn * h * 0.315, 0), 32))
+        kit.add("label_edge", T(INK, False), disc("ed", radius + 0.0011, h * 0.03, (0, y + sgn * h * 0.5, 0), 32))
+
+
 def round_label(kit, bev, radius, y, h, band=True, paper=None):
-    """Rótulo de garrafa redonda: faixa de papel com listras na cor da bebida, e o
-    medalhão e a letra colados na curva."""
+    """Rótulo de garrafa redonda: faixa de papel com bordas na cor da bebida e, na frente,
+    a plaquinha com o medalhão e a letra ENROLADA na garrafa (lê-se de frente inteira)."""
     if band:
         kit.add("label", T(paper or PAPER, False), disc("paper", radius, h, (0, y, 0), 32))
-        for s in (1, -1):
-            kit.add("label_stripe", T(accent(bev), False), disc("st", radius + 0.0008, h * 0.12, (0, y + s * h * 0.44, 0), 32))
-    br = min(h * 0.36, radius * 0.46)
-    a_badge, a_letter = -0.42, 0.5
-    badge(kit, bev, (math.sin(a_badge) * (radius + 0.002), y, math.cos(a_badge) * (radius + 0.002)), br, (0, a_badge, 0))
-    letter(kit, bev, (math.sin(a_letter) * (radius + 0.003), y, math.cos(a_letter) * (radius + 0.003)), br, (0, a_letter, 0))
+        _bands(kit, bev, radius, y, h)
+    br = min(h * 0.19, radius * 0.3)
+    _wrap(_face(kit, bev, y, br, 0.0012), radius)
 
 
 def flat_label(kit, bev, pos, size):
-    """Rótulo chapado (garrafa quadrada)."""
-    kit.add("label", T(PAPER, False), cube_at("paper", (size[0], size[1], 0.002), pos))
-    kit.add("label_stripe", T(accent(bev), False),
-            cube_at("st", (size[0], size[1] * 0.12, 0.003), (pos[0], pos[1] + size[1] * 0.42, pos[2])))
-    br = size[1] * 0.3
-    badge(kit, bev, (pos[0] - size[0] * 0.2, pos[1] - size[1] * 0.03, pos[2] + 0.002), br)
-    letter(kit, bev, (pos[0] + size[0] * 0.25, pos[1] - size[1] * 0.03, pos[2] + 0.003), br)
+    """Rótulo chapado (garrafa quadrada): papel com as mesmas bordas e a mesma plaquinha."""
+    w, h = size
+    kit.add("label", T(PAPER, False), cube_at("paper", (w, h, 0.002), pos))
+    for sgn in (1, -1):
+        kit.add("label_stripe", T(accent(bev), False), cube_at("st", (w, h * 0.14, 0.0026), (pos[0], pos[1] + sgn * h * 0.43, pos[2])))
+        kit.add("label_stripe", T(accent(bev), False), cube_at("fi", (w, h * 0.025, 0.0026), (pos[0], pos[1] + sgn * h * 0.315, pos[2])))
+        kit.add("label_edge", T(INK, False), cube_at("ed", (w + 0.001, h * 0.03, 0.003), (pos[0], pos[1] + sgn * h * 0.5, pos[2])))
+    br = min(h * 0.19, w * 0.17)
+    gmove(_face(kit, bev, 0.0, br, 0.0012), (pos[0], pos[1], pos[2] + 0.001))
 
 
 def stand_sign(kit, bev, pos, s=1.0):

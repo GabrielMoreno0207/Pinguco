@@ -9,6 +9,8 @@ signal departed(customer: CustomerController)
 enum State { ENTERING, GREETING, THINKING, ORDERING, DRINKING, PASSING_OUT, ASLEEP, LEAVING, ANGRY_LEAVING }
 
 const WALK_SPEED := 1.6
+## Distância em que um freguês andando começa a desviar do outro.
+const PERSONAL_SPACE := 0.9
 const SLEEP_TIME := 7.0
 const PASS_OUT_BONUS := 15
 const EAT_LINES := ["Hmm, forrou o bucho!", "Agora sim, deu uma rebatida!", "Ufa, voltei pro prumo!",
@@ -28,6 +30,8 @@ var hunger := 0.0
 var last_beverage: StringName = &""
 var strikes := 0
 var drinks := 0
+## Primeiro pedido já decidido (o freguês do tutorial pede cerveja).
+var forced_order: StringName = &""
 
 ## Balão de fala (lido pelo HUD)
 var bubble_text := ""
@@ -62,6 +66,7 @@ var _drink_glass: Node3D
 var _drink_anim := 0.0
 var _wake_anim := 0.0
 var _eating := false
+
 
 
 func setup(p: CustomerProfile, nick: String, s: Seat, orders: OrderSystem, entry: Array[Vector3], exit: Array[Vector3]) -> void:
@@ -129,7 +134,7 @@ func say(text: String, kind: StringName, duration := 2.8) -> void:
 func _line(lines: PackedStringArray) -> String:
 	if lines.is_empty():
 		return "..."
-	return lines[_rng.randi_range(0, lines.size() - 1)]
+	return tr(lines[_rng.randi_range(0, lines.size() - 1)])
 
 
 # ------------------------------------------------------------------ ciclo
@@ -177,16 +182,50 @@ func _walk(delta: float, path: Array[Vector3], leaving: bool) -> bool:
 	var to := target - global_position
 	to.y = 0.0
 	var speed := WALK_SPEED * (1.0 - drunk_fraction() * 0.35) * (1.5 if state == State.ANGRY_LEAVING else 1.0)
-	if to.length() < 0.08:
+	# pontos do meio do caminho valem com folga (o desvio pode tirar o freguês da linha)
+	if to.length() < (0.08 if path.size() == 1 else 0.3):
 		path.remove_at(0)
 		return path.is_empty()
 	var step := to.normalized() * minf(speed * delta, to.length())
+	# no salão (entre a fila das banquetas e a porta) um desvia do outro
+	if global_position.z > Bar.APPROACH_Z - 0.15:
+		step = (_steer(to.normalized(), speed) * delta).limit_length(to.length())
 	# bêbado anda torto
 	var side := Vector3(-to.z, 0, to.x).normalized() * sin(_t * 3.0) * drunk_fraction() * 0.6 * delta if leaving else Vector3.ZERO
 	global_position += step + side
 	var face := atan2(-to.x, -to.z)
 	rotation.y = lerp_angle(rotation.y, face, 1.0 - exp(-10.0 * delta))
 	return false
+
+
+## Desvio simples entre quem anda pelo salão: cada um se afasta de lado de quem está
+## perto, contorna pela direita quem está na frente, e quem vem atrás diminui o passo
+## (o desempate pelo id garante que os dois nunca param ao mesmo tempo).
+func _steer(dir: Vector3, speed: float) -> Vector3:
+	var push := Vector3.ZERO
+	var slow := 1.0
+	var right := Vector3(-dir.z, 0.0, dir.x)
+	for n in get_tree().get_nodes_in_group("customers"):
+		var o := n as CustomerController
+		if o == null or o == self or o._seated:
+			continue
+		var d := global_position - o.global_position
+		d.y = 0.0
+		var dist := d.length()
+		if dist > PERSONAL_SPACE or dist < 0.001:
+			continue
+		var away := d / dist
+		var close := 1.0 - dist / PERSONAL_SPACE
+		push += away * close * 1.4
+		if -away.dot(dir) > 0.4:
+			# alguém na frente: desvia pela direita
+			push += right * close * 0.9
+			if get_instance_id() > o.get_instance_id():
+				slow = minf(slow, clampf((dist - 0.4) / 0.5, 0.25, 1.0))
+	var v := dir + push.limit_length(1.2)
+	if v.length() < 0.05:
+		v = right
+	return v.normalized() * speed * slow
 
 
 func _sit_down() -> void:
@@ -207,7 +246,7 @@ func _enter_thinking() -> void:
 		return
 	if _rng.randf() < profile.chatter and bubble_timer <= 0.0:
 		var fav := _pick_beverage()
-		say(_line(profile.chatter_lines).replace("{bebida}", BeverageDatabase.get_beverage(fav).display_name.to_lower()), &"chat", 2.6)
+		say(_line(profile.chatter_lines).replace("{bebida}", BeverageDatabase.get_beverage(fav).local_name().to_lower()), &"chat", 2.6)
 		_state_timer += 1.2
 
 
@@ -233,6 +272,10 @@ func _pick_beverage() -> StringName:
 
 ## Com fome, às vezes pede salgado em vez de bebida.
 func _pick_order_item() -> StringName:
+	if forced_order != &"":
+		var f := forced_order
+		forced_order = &""
+		return f
 	if ShiftPerks.absinto_on():
 		return ShiftPerks.ABSINTO_ID
 	var foods := BeverageDatabase.food_ids()
@@ -334,7 +377,7 @@ func receive(player: PlayerController) -> void:
 		strikes += 1
 		_angry = 1.0
 		player.set_held(HeldItem.empty())
-		GameManager.register_wrong(head_position(), "Esquentou!")
+		GameManager.register_wrong(head_position(), tr("Esquentou!"))
 		AudioManager.play("wrong")
 		AudioManager.grumble(head_position(), profile.voice_pitch)
 		if strikes >= profile.max_strikes:
@@ -362,7 +405,7 @@ func receive(player: PlayerController) -> void:
 			strikes += 1
 			_angry = 1.0
 			_bang = 1.0 if profile.body == CustomerProfile.Body.VALENTAO else 0.0
-			var msg := "Bebida errada!" if result == OrderSystem.Result.WRONG_DRINK else "Ele não pediu isso!"
+			var msg := tr("Bebida errada!") if result == OrderSystem.Result.WRONG_DRINK else tr("Ele não pediu isso!")
 			GameManager.register_wrong(head_position(), msg)
 			AudioManager.play("wrong")
 			AudioManager.grumble(head_position(), profile.voice_pitch)
@@ -420,7 +463,7 @@ func _finish_drink() -> void:
 		_drink_glass.queue_free()
 	if _eating:
 		_eating = false
-		say(_line(EAT_LINES), &"happy", 2.0)
+		say(_line(PackedStringArray(EAT_LINES)), &"happy", 2.0)
 		_enter_thinking()
 		return
 	_flush = 0.6
@@ -430,7 +473,7 @@ func _finish_drink() -> void:
 	var st := stage()
 	if st >= DrunkennessSystem.Stage.TIPSY and _rng.randf() < 0.6:
 		AudioManager.laugh(head_position(), profile.voice_pitch)
-		say(_line(profile.happy_lines) + " " + DrunkennessSystem.LAUGHS[_rng.randi_range(0, 3)], &"happy", 2.0)
+		say(_line(profile.happy_lines) + " " + tr(DrunkennessSystem.LAUGHS[_rng.randi_range(0, 3)]), &"happy", 2.0)
 	else:
 		say(_line(profile.happy_lines), &"happy", 1.8)
 	_enter_thinking()
@@ -447,7 +490,7 @@ func _pass_out() -> void:
 	var bonus := roundi((PASS_OUT_BONUS + drinks * 2) * ShiftPerks.mult(&"passout"))
 	if last_beverage == ShiftPerks.ABSINTO_ID:
 		bonus += ShiftPerks.ABSINTO_BONUS
-		GameManager.feedback.emit("Fada verde! +R$ %d" % bonus, &"good", head_position() + Vector3(0, 0.3, 0))
+		GameManager.feedback.emit(tr("Fada verde! +R$ %d") % bonus, &"good", head_position() + Vector3(0, 0.3, 0))
 	GameManager.register_pass_out(nickname, msg, bonus)
 	var tw := create_tween()
 	tw.tween_property(self, "_slump", 1.0, 1.4).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
@@ -472,7 +515,7 @@ func _update_asleep(delta: float) -> void:
 		# acorda assustado e vai embora cambaleando
 		state = State.LEAVING
 		_wake_anim = 1.0
-		say("Hã?! Que horas são? ...fui!", &"chat", 2.4)
+		say(tr("Hã?! Que horas são? ...fui!"), &"chat", 2.4)
 		_stand_up()
 
 

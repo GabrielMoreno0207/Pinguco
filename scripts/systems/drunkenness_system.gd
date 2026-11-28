@@ -25,6 +25,11 @@ const FOOD_TEMPLATES := ["Tô com uma fome... me vê {pedido}!", "Patrão, {pedi
 const HUNGRY_AT := 0.6
 
 
+## Nome do estágio na língua do jogo.
+static func stage_name(stage: int) -> String:
+	return Loc.t(STAGE_NAMES[stage])
+
+
 static func fraction(level: float, tolerance: float) -> float:
 	return clampf(level / maxf(tolerance, 1.0), 0.0, 1.0)
 
@@ -51,7 +56,7 @@ static func compose_order(profile: CustomerProfile, bev: BeverageData, stage: in
 			templates = profile.food_templates if not profile.food_templates.is_empty() else PackedStringArray(FOOD_TEMPLATES)
 		var template: String = _pick(templates, rng)
 		var name_part := _name_for_stage(bev, stage, rng)
-		var article := "" if stage >= Stage.DRUNK else bev.article + " "
+		var article: String = "" if stage >= Stage.DRUNK else Loc.article(bev) + " "
 		text = template.replace("{pedido}", article + name_part).replace("{bebida}", name_part)
 		text = text.replace("{a}", "o" if bev.article == "um" else "a")
 		if stage >= Stage.DRUNK:
@@ -85,7 +90,7 @@ static func distort(text: String, stage: int, rng: RandomNumberGenerator) -> Str
 
 
 static func _name_for_stage(bev: BeverageData, stage: int, rng: RandomNumberGenerator) -> String:
-	var formal := bev.display_name.to_lower()
+	var formal := bev.local_name().to_lower()
 	match stage:
 		Stage.SOBER:
 			return formal
@@ -173,13 +178,17 @@ static func _duplicate_letters(text: String, chance: float, rng: RandomNumberGen
 	return out
 
 
-## Fala "enrolada": s→x, r→rr e algumas consoantes amolecem.
+## Fala "enrolada": s→x (em inglês, s→sh), r→rr e algumas consoantes amolecem.
 static func _slur(text: String, rng: RandomNumberGenerator) -> String:
 	var out := ""
+	var en: bool = Loc.is_en()
 	for c in text:
 		var lower := c.to_lower()
 		if lower == "s" and rng.randf() < 0.5:
-			out += "x" if c == lower else "X"
+			if en:
+				out += "sh" if c == lower else "SH"
+			else:
+				out += "x" if c == lower else "X"
 		elif lower == "r" and rng.randf() < 0.35:
 			out += c + "r"
 		elif lower == "v" and rng.randf() < 0.2:
@@ -220,7 +229,8 @@ static func _insert_random(text: String, pool: Array, rng: RandomNumberGenerator
 	return " ".join(words)
 
 
+## Sorteia uma frase (ou gíria) da lista, já na língua do jogo.
 static func _pick(arr: Variant, rng: RandomNumberGenerator) -> String:
 	if arr.size() == 0:
 		return ""
-	return arr[rng.randi_range(0, arr.size() - 1)]
+	return Loc.t(arr[rng.randi_range(0, arr.size() - 1)])

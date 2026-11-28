@@ -29,7 +29,7 @@ static func create(bev: BeverageData) -> BottleDispenser:
 	d.add_child(m)
 	d.setup_shape(Vector3(0.2, 0.45, 0.2), Vector3(0, 0.2, 0))
 	# plaquinha com o nome logo abaixo
-	var tag := Mats.label3d(d, bev.display_name.to_upper(), Vector3(0, -0.035, 0.12), 22, UiTheme.PAPER, 6)
+	var tag := Mats.label3d(d, bev.local_name().to_upper(), Vector3(0, -0.035, 0.12), 22, UiTheme.PAPER, 6)
 	tag.pixel_size = 0.0015
 	return d
 
@@ -43,17 +43,17 @@ func _ready() -> void:
 
 func get_prompt(player: PlayerController) -> String:
 	if player.held.is_empty():
-		return "Pegar %s" % beverage.display_name
+		return tr("Pegar %s") % beverage.local_name()
 	if player.held.is_bottle() and player.held.source == self:
-		return "Devolver %s" % beverage.display_name
+		return tr("Devolver %s") % beverage.local_name()
 	if _can_swap(player):
-		return "Trocar de lugar com %s" % beverage.display_name
+		return tr("Trocar de lugar com %s") % beverage.local_name()
 	return ""
 
 
 func get_hint(player: PlayerController) -> String:
 	if not player.held.is_empty() and not _can_swap(player):
-		return "%s  (mãos ocupadas)" % beverage.display_name
+		return tr("%s  (mãos ocupadas)") % beverage.local_name()
 	return ""
 
 

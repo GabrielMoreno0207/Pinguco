@@ -17,15 +17,15 @@ func _ready() -> void:
 
 func get_prompt(player: PlayerController) -> String:
 	if player.held.is_empty():
-		return "Pegar %s" % beverage.display_name
+		return tr("Pegar %s") % beverage.local_name()
 	if player.held.is_food() and player.held.beverage == beverage:
-		return "Devolver %s" % beverage.display_name
+		return tr("Devolver %s") % beverage.local_name()
 	return ""
 
 
 func get_hint(player: PlayerController) -> String:
 	if not player.held.is_empty():
-		return "%s  (mãos ocupadas)" % beverage.display_name
+		return tr("%s  (mãos ocupadas)") % beverage.local_name()
 	return "Salgado corta o porre!"
 
 

@@ -1,0 +1,2235 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Pinguco\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: scripts/main.gd:144
+msgid "BAR NOVO!"
+msgstr "NEW BAR!"
+
+#: scripts/main.gd:169
+msgid "DESAFIO: "
+msgstr "CHALLENGE: "
+
+#: scripts/customers/customer_controller.gd:14
+msgid "Hmm, forrou o bucho!"
+msgstr "Mmm, that filled me up!"
+
+#: scripts/customers/customer_controller.gd:14
+msgid "Agora sim, deu uma rebatida!"
+msgstr "Now that sobered me up a bit!"
+
+#: scripts/customers/customer_controller.gd:14
+msgid "Ufa, voltei pro prumo!"
+msgstr "Phew, I'm back on my feet!"
+
+#: scripts/customers/customer_controller.gd:15
+msgid "Que salgado, hein? Fiquei novo!"
+msgstr "What a snack! I feel brand new!"
+
+#: scripts/customers/customer_controller.gd:380
+msgid "Esquentou!"
+msgstr "It got warm!"
+
+#: scripts/customers/customer_controller.gd:386
+msgid "Tá quente isso aí! Quero GELADA!"
+msgstr "This thing is warm! I want it ICE COLD!"
+
+#: scripts/customers/customer_controller.gd:386
+msgid "Isso aqui tá um caldo, chefia!"
+msgstr "This is basically soup, chief!"
+
+#: scripts/customers/customer_controller.gd:387
+msgid "Bebida quente na praia? Tá de sacanagem!"
+msgstr "A warm drink at the beach? You're kidding me!"
+
+#: scripts/customers/customer_controller.gd:408
+msgid "Bebida errada!"
+msgstr "Wrong drink!"
+
+#: scripts/customers/customer_controller.gd:408
+msgid "Ele não pediu isso!"
+msgstr "That's not what they ordered!"
+
+#: scripts/customers/customer_controller.gd:493
+msgid "Fada verde! +R$ %d"
+msgstr "Green fairy! +R$ %d"
+
+#: scripts/customers/customer_controller.gd:518
+msgid "Hã?! Que horas são? ...fui!"
+msgstr "Huh?! What time is it? ...I'm out!"
+
+#: scripts/customers/customer_hitbox.gd:12
+msgid "Entregar %s para %s"
+msgstr "Give %s to %s"
+
+#: scripts/customers/customer_hitbox.gd:20
+msgid "O copo está vazio!"
+msgstr "The glass is empty!"
+
+#: scripts/data/bar_locations.gd:16
+msgid "desde 1987  •  gelada de verdade"
+msgstr "since 1987  •  truly ice-cold"
+
+#: scripts/data/bar_locations.gd:17
+msgid "O buteco de bairro onde tudo começou: mesa de bar, sinuca e fiado proibido."
+msgstr "The neighborhood dive where it all began: bar tables, pool and no tabs allowed."
+
+#: scripts/data/bar_locations.gd:21
+msgid "Dia de jogo"
+msgstr "Game day"
+
+#: scripts/data/bar_locations.gd:22
+msgid "Quando sai gol na TV, todo mundo no balcão pede junto: rodada geral!"
+msgstr "When a goal is scored on TV, the whole counter orders at once: round for everyone!"
+
+#: scripts/data/bar_locations.gd:50
+msgid "Orla da praia"
+msgstr "Beachfront"
+
+#: scripts/data/bar_locations.gd:51
+msgid "pé na areia  •  sol, mar e caipirinha"
+msgstr "toes in the sand  •  sun, sea and caipirinha"
+
+#: scripts/data/bar_locations.gd:52
+msgid "Quiosque de palha pé na areia, com o mar dos dois lados. Preços 50% maiores."
+msgstr "A straw beach kiosk right on the sand, with the sea on both sides. Prices 50% higher."
+
+#: scripts/data/bar_locations.gd:55
+msgid "Sol de rachar"
+msgstr "Scorching sun"
+
+#: scripts/data/bar_locations.gd:56
+msgid "Drinque pronto esquenta em 20 s fora do gelo. Quente, o freguês devolve!"
+msgstr "A ready drink warms up in 20 s off the ice. If it's warm, the customer sends it back!"
+
+#: scripts/data/bar_locations.gd:81
+msgid "Cobertura no Centro"
+msgstr "Downtown rooftop"
+
+#: scripts/data/bar_locations.gd:82
+msgid "DJ toda noite  •  a cidade aos seus pés"
+msgstr "DJ every night  •  the city at your feet"
+
+#: scripts/data/bar_locations.gd:83
+msgid "Terraço no alto de um prédio do Centro: DJ, luz de balada e a cidade lá embaixo. Preços dobrados."
+msgstr "A terrace atop a downtown building: DJ, club lights and the city down below. Prices doubled."
+
+#: scripts/data/bar_locations.gd:86
+msgid "Luz de balada"
+msgstr "Club lights"
+
+#: scripts/data/bar_locations.gd:87
+msgid "No drop do DJ a luz colorida troca a cor dos pedidos: confie na letra e no símbolo."
+msgstr "When the DJ drops the beat, colored lights change the order colors: trust the letter and the symbol."
+
+#: scripts/data/beverage_data.gd:31
+msgid "Servindo"
+msgstr "Pouring"
+
+#: scripts/interaction/bottle_dispenser.gd:46
+msgid "Pegar %s"
+msgstr "Take %s"
+
+#: scripts/interaction/bottle_dispenser.gd:48
+msgid "Devolver %s"
+msgstr "Put back %s"
+
+#: scripts/interaction/bottle_dispenser.gd:50
+msgid "Trocar de lugar com %s"
+msgstr "Swap places with %s"
+
+#: scripts/interaction/bottle_dispenser.gd:56
+msgid "%s  (mãos ocupadas)"
+msgstr "%s  (hands full)"
+
+#: scripts/interaction/bottle_slot.gd:61
+msgid "Guardar %s aqui (%s)"
+msgstr "Store %s here (%s)"
+
+#: scripts/interaction/cash_register.gd:34
+msgid "Recolher %s da gaveta"
+msgstr "Collect %s from the drawer"
+
+#: scripts/interaction/cash_register.gd:35
+msgid "Abrir o caderninho de investimentos"
+msgstr "Open the investment notebook"
+
+#: scripts/interaction/cash_register.gd:40
+msgid "Caixa: a féria sai no fim do turno"
+msgstr "Register: takings come out at the end of the shift"
+
+#: scripts/interaction/cash_register.gd:48
+msgid "+%s pro bolso!"
+msgstr "+%s in your pocket!"
+
+#: scripts/interaction/glass_stack.gd:15
+msgid "Pegar copo"
+msgstr "Take glass"
+
+#: scripts/interaction/glass_stack.gd:17
+msgid "Guardar copo"
+msgstr "Put glass back"
+
+#: scripts/interaction/glass_stack.gd:23
+msgid "Copos  (mãos ocupadas)"
+msgstr "Glasses  (hands full)"
+
+#: scripts/interaction/held_item.gd:81
+msgid "Copo vazio"
+msgstr "Empty glass"
+
+#: scripts/interaction/held_item.gd:83
+msgid "Copo de %s · QUENTE!"
+msgstr "Glass of %s · WARM!"
+
+#: scripts/interaction/held_item.gd:84
+msgid "Copo de %s"
+msgstr "Glass of %s"
+
+#: scripts/interaction/prep_station.gd:32
+msgid "Apoiar copo"
+msgstr "Set down glass"
+
+#: scripts/interaction/prep_station.gd:34
+msgid "Apoiar copo de %s"
+msgstr "Set down glass of %s"
+
+#: scripts/interaction/prep_station.gd:37
+msgid "Segure: %s (%s)"
+msgstr "Hold: %s (%s)"
+
+#: scripts/interaction/prep_station.gd:39
+msgid "Pegar copo vazio"
+msgstr "Take empty glass"
+
+#: scripts/interaction/prep_station.gd:42
+msgid "Pegar %s pronto"
+msgstr "Take finished %s"
+
+#: scripts/interaction/prep_station.gd:42
+msgid "Pegar %s pronta"
+msgstr "Take finished %s"
+
+#: scripts/interaction/prep_station.gd:49
+msgid "Coloque um copo aqui primeiro!"
+msgstr "Put a glass here first!"
+
+#: scripts/interaction/prep_station.gd:51
+msgid "Copo de %s pronto aqui"
+msgstr "Finished glass of %s here"
+
+#: scripts/interaction/prep_station.gd:53
+msgid "Já tem um copo aqui"
+msgstr "There's already a glass here"
+
+#: scripts/interaction/prep_station.gd:172
+msgid "QUENTE!"
+msgstr "WARM!"
+
+#: scripts/interaction/prep_station.gd:175
+msgid "GELADA %ds"
+msgstr "COLD %ds"
+
+#: scripts/interaction/snack_tray.gd:29
+msgid "Salgado corta o porre!"
+msgstr "Snacks cut the buzz!"
+
+#: scripts/interaction/trash_bin.gd:13
+msgid "Jogar fora"
+msgstr "Throw away"
+
+#: scripts/systems/bar_challenge.gd:80
+msgid "GOOOOL!"
+msgstr "GOOOOAL!"
+
+#: scripts/systems/bar_challenge.gd:80
+msgid "Rodada geral: todo mundo quer pedir!"
+msgstr "Round for everyone: they all want to order!"
+
+#: scripts/systems/bar_challenge.gd:80
+msgid "O bar inteiro comemora!"
+msgstr "The whole bar is celebrating!"
+
+#: scripts/systems/bar_challenge.gd:109
+msgid "SOLTA O DROP!"
+msgstr "DROP THE BEAT!"
+
+#: scripts/systems/bar_challenge.gd:109
+msgid "Luz de balada: a cor dos pedidos engana, confie na letra e no símbolo!"
+msgstr "Club lights: order colors lie, trust the letter and the symbol!"
+
+#: scripts/systems/bar_progress.gd:16
+msgid "Banqueta extra"
+msgstr "Extra stool"
+
+#: scripts/systems/bar_progress.gd:17
+msgid "+1 lugar no balcão: mais um pinguço por vez."
+msgstr "+1 seat at the counter: one more drunk at a time."
+
+#: scripts/systems/bar_progress.gd:21
+msgid "Cardápio reajustado"
+msgstr "Price hike"
+
+#: scripts/systems/bar_progress.gd:22
+msgid "Bebidas 15% mais caras (e ninguém reclama)."
+msgstr "Drinks cost 15% more (and nobody complains)."
+
+#: scripts/systems/bar_progress.gd:26
+msgid "Equipamento novo"
+msgstr "New equipment"
+
+#: scripts/systems/bar_progress.gd:27
+msgid "Servir e preparar 15% mais rápido."
+msgstr "Pour and prepare 15% faster."
+
+#: scripts/systems/bar_progress.gd:31
+msgid "Amendoim de cortesia"
+msgstr "Free peanuts"
+
+#: scripts/systems/bar_progress.gd:32
+msgid "Fregueses 15% mais pacientes com o pedido."
+msgstr "Customers are 15% more patient with their orders."
+
+#: scripts/systems/bar_progress.gd:36
+msgid "Letreiro de neon"
+msgstr "Neon sign"
+
+#: scripts/systems/bar_progress.gd:37
+msgid "Placa ABERTO na fachada: fregueses chegam 12% mais rápido."
+msgstr "An OPEN sign out front: customers arrive 12% faster."
+
+#: scripts/systems/bar_progress.gd:41
+msgid "Pintura nova"
+msgstr "Fresh paint"
+
+#: scripts/systems/bar_progress.gd:42
+msgid "Parede descascada nunca mais: cores novas e azulejo limpinho."
+msgstr "No more peeling walls: new colors and spotless tiles."
+
+#: scripts/systems/bar_progress.gd:46
+msgid "Piso novo"
+msgstr "New floor"
+
+#: scripts/systems/bar_progress.gd:47
+msgid "Troca o chão inteiro do salão."
+msgstr "Replaces the whole floor of the room."
+
+#: scripts/systems/bar_progress.gd:51
+msgid "Iluminação"
+msgstr "Lighting"
+
+#: scripts/systems/bar_progress.gd:52
+msgid "Nível 1: varal de lâmpadas no teto. Nível 2: neon colorido nas paredes."
+msgstr "Level 1: string lights on the ceiling. Level 2: colorful neon on the walls."
+
+#: scripts/systems/bar_progress.gd:56
+msgid "TV de tela grande"
+msgstr "Big-screen TV"
+
+#: scripts/systems/bar_progress.gd:57
+msgid "Aposenta a TV de tubo: telão pro jogo e uma segunda TV no salão."
+msgstr "Retires the old tube TV: a big screen for the game and a second TV in the room."
+
+#: scripts/systems/bar_progress.gd:61
+msgid "Decoração"
+msgstr "Decoration"
+
+#: scripts/systems/bar_progress.gd:62
+msgid "Nível 1: plantas e quadros. Nível 2: jukebox iluminada."
+msgstr "Level 1: plants and pictures. Level 2: a glowing jukebox."
+
+#: scripts/systems/bar_progress.gd:66
+msgid "Mobília nova"
+msgstr "New furniture"
+
+#: scripts/systems/bar_progress.gd:67
+msgid "Banquetas estofadas com encosto e toalha com vela nas mesas."
+msgstr "Padded stools with backrests and candlelit tablecloths."
+
+#: scripts/systems/bar_progress.gd:215
+msgid "Chegar ao dia %d (hoje: dia %d)"
+msgstr "Reach day %d (today: day %d)"
+
+#: scripts/systems/bar_progress.gd:216
+msgid "%d reformas no bar atual (feitas: %d)"
+msgstr "%d renovations at the current bar (done: %d)"
+
+#: scripts/systems/bar_progress.gd:217
+msgid "Saldo de %s (tem: %s)"
+msgstr "Balance of %s (you have: %s)"
+
+#: scripts/systems/beverage_database.gd:10
+msgid "Cerveja"
+msgstr "Beer"
+
+#: scripts/systems/beverage_database.gd:13
+msgid "Tirando o colarinho"
+msgstr "Pouring the head"
+
+#: scripts/systems/beverage_database.gd:14
+msgid "loira gelada"
+msgstr "cold blonde"
+
+#: scripts/systems/beverage_database.gd:20
+msgid "Servindo a dose"
+msgstr "Pouring the shot"
+
+#: scripts/systems/beverage_database.gd:24
+msgid "Vinho"
+msgstr "Wine"
+
+#: scripts/systems/beverage_database.gd:27
+msgid "Servindo o vinho"
+msgstr "Pouring the wine"
+
+#: scripts/systems/beverage_database.gd:28
+msgid "vinhão"
+msgstr "big red"
+
+#: scripts/systems/beverage_database.gd:28
+msgid "tintão"
+msgstr "the red stuff"
+
+#: scripts/systems/beverage_database.gd:28
+msgid "vinho de garrafão"
+msgstr "jug wine"
+
+#: scripts/systems/beverage_database.gd:28
+msgid "suco de uva adulto"
+msgstr "grown-up grape juice"
+
+#: scripts/systems/beverage_database.gd:34
+msgid "Amassando o limão"
+msgstr "Muddling the lime"
+
+#: scripts/systems/beverage_database.gd:35
+msgid "limãozinho"
+msgstr "the limey one"
+
+#: scripts/systems/beverage_database.gd:35
+msgid "aquela de limão"
+msgstr "the lime one"
+
+#: scripts/systems/beverage_database.gd:41
+msgid "Batendo a batida"
+msgstr "Blending the batida"
+
+#: scripts/systems/beverage_database.gd:42
+msgid "a rosinha"
+msgstr "the pink one"
+
+#: scripts/systems/beverage_database.gd:42
+msgid "batida de morango"
+msgstr "strawberry batida"
+
+#: scripts/systems/beverage_database.gd:45
+msgid "Refrigerante"
+msgstr "Soda"
+
+#: scripts/systems/beverage_database.gd:48
+msgid "Abrindo a lata"
+msgstr "Opening the can"
+
+#: scripts/systems/beverage_database.gd:49
+msgid "um refri pra rebater"
+msgstr "a soda to wash it down"
+
+#: scripts/systems/beverage_database.gd:49
+msgid "guaraná"
+msgstr "guaraná"
+
+#: scripts/systems/beverage_database.gd:55
+msgid "Servindo da panela"
+msgstr "Ladling from the pot"
+
+#: scripts/systems/beverage_database.gd:56
+msgid "aquele de gengibre"
+msgstr "the ginger one"
+
+#: scripts/systems/beverage_database.gd:56
+msgid "quentãozinho"
+msgstr "a little quentão"
+
+#: scripts/systems/beverage_database.gd:62
+msgid "Servindo com gelo"
+msgstr "Pouring on the rocks"
+
+#: scripts/systems/beverage_database.gd:63
+msgid "uísque"
+msgstr "whiskey"
+
+#: scripts/systems/beverage_database.gd:63
+msgid "o importado"
+msgstr "the imported one"
+
+#: scripts/systems/beverage_database.gd:63
+msgid "o de rico"
+msgstr "the rich guy's one"
+
+#: scripts/systems/beverage_database.gd:63
+msgid "doze anos"
+msgstr "twelve-year-old"
+
+#: scripts/systems/beverage_database.gd:69
+msgid "Servindo a dose com sal"
+msgstr "Pouring the shot with salt"
+
+#: scripts/systems/beverage_database.gd:70
+msgid "a mexicana"
+msgstr "the Mexican one"
+
+#: scripts/systems/beverage_database.gd:70
+msgid "a do limão e sal"
+msgstr "the lime-and-salt one"
+
+#: scripts/systems/beverage_database.gd:73
+msgid "Gin Tônica"
+msgstr "Gin & Tonic"
+
+#: scripts/systems/beverage_database.gd:76
+msgid "Montando o gin"
+msgstr "Mixing the gin"
+
+#: scripts/systems/beverage_database.gd:77
+msgid "aquele chique"
+msgstr "the fancy one"
+
+#: scripts/systems/beverage_database.gd:77
+msgid "o tônica"
+msgstr "the tonic one"
+
+#: scripts/systems/beverage_database.gd:77
+msgid "o de pepino"
+msgstr "the cucumber one"
+
+#: scripts/systems/beverage_database.gd:83
+msgid "Servindo a jurubeba"
+msgstr "Pouring the jurubeba"
+
+#: scripts/systems/beverage_database.gd:84
+msgid "jurú"
+msgstr "juru"
+
+#: scripts/systems/beverage_database.gd:84
+msgid "a Leão do Norte"
+msgstr "the Lion of the North"
+
+#: scripts/systems/beverage_database.gd:84
+msgid "o remédio"
+msgstr "the medicine"
+
+#: scripts/systems/beverage_database.gd:84
+msgid "a amarguinha"
+msgstr "the bitter one"
+
+#: scripts/systems/beverage_database.gd:87
+msgid "Água"
+msgstr "Water"
+
+#: scripts/systems/beverage_database.gd:90
+msgid "Enchendo de água"
+msgstr "Filling with water"
+
+#: scripts/systems/beverage_database.gd:91
+msgid "uma água pra rebater"
+msgstr "some water to sober up"
+
+#: scripts/systems/beverage_database.gd:91
+msgid "água de torneira"
+msgstr "tap water"
+
+#: scripts/systems/beverage_database.gd:96
+msgid "Absinto"
+msgstr "Absinthe"
+
+#: scripts/systems/beverage_database.gd:99
+msgid "Servindo a fada verde"
+msgstr "Pouring the green fairy"
+
+#: scripts/systems/beverage_database.gd:100
+msgid "fada verde"
+msgstr "green fairy"
+
+#: scripts/systems/beverage_database.gd:100
+msgid "o verdinho"
+msgstr "the green stuff"
+
+#: scripts/systems/beverage_database.gd:100
+msgid "o do capeta"
+msgstr "the devil's drink"
+
+#: scripts/systems/beverage_database.gd:100
+msgid "aquele que brilha"
+msgstr "the glowing one"
+
+#: scripts/systems/beverage_database.gd:109
+msgid "Pegando a coxinha"
+msgstr "Grabbing the coxinha"
+
+#: scripts/systems/beverage_database.gd:110
+msgid "a de frango"
+msgstr "the chicken one"
+
+#: scripts/systems/beverage_database.gd:110
+msgid "um negócio pra forrar"
+msgstr "something to line the stomach"
+
+#: scripts/systems/beverage_database.gd:117
+msgid "Pegando o pastel"
+msgstr "Grabbing the pastel"
+
+#: scripts/systems/beverage_database.gd:118
+msgid "o de queijo"
+msgstr "the cheese one"
+
+#: scripts/systems/beverage_database.gd:118
+msgid "pastel de vento"
+msgstr "an air pastel"
+
+#: scripts/systems/beverage_database.gd:118
+msgid "um treco pra comer"
+msgstr "a thing to eat"
+
+#: scripts/systems/customer_database.gd:11
+msgid "O Tiozão"
+msgstr "The Uncle"
+
+#: scripts/systems/customer_database.gd:13
+msgid "Fala muito, conta piada do pavê e aguenta o tranco."
+msgstr "Talks a lot, tells dad jokes and holds his liquor."
+
+#: scripts/systems/customer_database.gd:21
+msgid "Ô patrão, desce {pedido} que o estômago tá roncando!"
+msgstr "Hey boss, bring me {pedido}, my stomach's growling!"
+
+#: scripts/systems/customer_database.gd:21
+msgid "Me vê {pedido} pra forrar o bucho!"
+msgstr "Get me {pedido} to line my belly!"
+
+#: scripts/systems/customer_database.gd:22
+msgid "Boa noite, patrão! É pavê ou pa cumê?"
+msgstr "Evening, boss! Is it for looking or for eating?"
+
+#: scripts/systems/customer_database.gd:22
+msgid "Opa! Cheguei, pode abrir a conta!"
+msgstr "Hey! I'm here, open my tab!"
+
+#: scripts/systems/customer_database.gd:23
+msgid "Me vê {pedido} bem gelad{a}, patrão!"
+msgstr "Get me {pedido}, ice cold, boss!"
+
+#: scripts/systems/customer_database.gd:23
+msgid "Desce {pedido} aí, campeão!"
+msgstr "Pour me {pedido}, champ!"
+
+#: scripts/systems/customer_database.gd:24
+msgid "Patrão, manda {pedido}!"
+msgstr "Boss, send over {pedido}!"
+
+#: scripts/systems/customer_database.gd:24
+msgid "Hoje eu quero {pedido}!"
+msgstr "Tonight I want {pedido}!"
+
+#: scripts/systems/customer_database.gd:25
+msgid "Sabe por que o pinheiro não se perde? Porque tem uma pinha!"
+msgstr "Why don't pine trees get lost? They always have a cone-pass!"
+
+#: scripts/systems/customer_database.gd:26
+msgid "No meu tempo a {bebida} custava um cruzeiro..."
+msgstr "Back in my day {bebida} cost a nickel..."
+
+#: scripts/systems/customer_database.gd:26
+msgid "Já te contei do meu Opala?"
+msgstr "Did I ever tell you about my old Opala?"
+
+#: scripts/systems/customer_database.gd:27
+msgid "Ê beleza!"
+msgstr "Beautiful!"
+
+#: scripts/systems/customer_database.gd:27
+msgid "Isso que é atendimento!"
+msgstr "Now that's service!"
+
+#: scripts/systems/customer_database.gd:27
+msgid "Rapaz, que capricho!"
+msgstr "Boy, that's done right!"
+
+#: scripts/systems/customer_database.gd:28
+msgid "Ô, rapaz, isso aqui não é o que eu pedi não!"
+msgstr "Hey, pal, this is not what I ordered!"
+
+#: scripts/systems/customer_database.gd:28
+msgid "Tá me tirando, é?"
+msgstr "Are you messing with me?"
+
+#: scripts/systems/customer_database.gd:29
+msgid "Patrão... tô esperando aqui, viu?"
+msgstr "Boss... I'm still waiting here, you know?"
+
+#: scripts/systems/customer_database.gd:29
+msgid "Vai demorar mais que o Natal?"
+msgstr "Is this gonna take longer than Christmas?"
+
+#: scripts/systems/customer_database.gd:30
+msgid "Vou no bar do Zé, lá é mais rápido!"
+msgstr "I'm going to Joe's bar, they're faster!"
+
+#: scripts/systems/customer_database.gd:31
+msgid "{nome} capotou contando a piada do pavê!"
+msgstr "{nome} passed out mid dad joke!"
+
+#: scripts/systems/customer_database.gd:32
+msgid "{nome} dormiu abraçado com o balcão!"
+msgstr "{nome} fell asleep hugging the counter!"
+
+#: scripts/systems/customer_database.gd:32
+msgid "{nome} apagou igual vela de aniversário!"
+msgstr "{nome} went out like a birthday candle!"
+
+#: scripts/systems/customer_database.gd:35
+msgid "O Valentão"
+msgstr "The Tough Guy"
+
+#: scripts/systems/customer_database.gd:37
+msgid "Impaciente, reclama de tudo e bate no balcão."
+msgstr "Impatient, complains about everything and bangs on the counter."
+
+#: scripts/systems/customer_database.gd:45
+msgid "{pedido}. Tô com fome. AGORA."
+msgstr "{pedido}. I'm hungry. NOW."
+
+#: scripts/systems/customer_database.gd:45
+msgid "Bota {pedido} aí, rápido!"
+msgstr "Give me {pedido}, quick!"
+
+#: scripts/systems/customer_database.gd:46
+msgid "Qual é, vai me atender ou não?"
+msgstr "Come on, are you serving me or not?"
+
+#: scripts/systems/customer_database.gd:46
+msgid "Rápido que eu tô com pressa."
+msgstr "Make it quick, I'm in a hurry."
+
+#: scripts/systems/customer_database.gd:47
+msgid "{pedido}. AGORA."
+msgstr "{pedido}. NOW."
+
+#: scripts/systems/customer_database.gd:47
+msgid "Manda {pedido} e não enrola!"
+msgstr "Bring {pedido} and don't stall!"
+
+#: scripts/systems/customer_database.gd:48
+msgid "Quero {pedido}. Rápido!"
+msgstr "I want {pedido}. Fast!"
+
+#: scripts/systems/customer_database.gd:48
+msgid "Bota {pedido} aí, mermão!"
+msgstr "Hit me with {pedido}, bro!"
+
+#: scripts/systems/customer_database.gd:49
+msgid "Tá olhando o quê?"
+msgstr "What are you looking at?"
+
+#: scripts/systems/customer_database.gd:49
+msgid "Esse bar já foi melhor."
+msgstr "This bar used to be better."
+
+#: scripts/systems/customer_database.gd:50
+msgid "Hmpf. Serve."
+msgstr "Hmph. It'll do."
+
+#: scripts/systems/customer_database.gd:50
+msgid "Agora sim."
+msgstr "Now we're talking."
+
+#: scripts/systems/customer_database.gd:51
+msgid "TÁ DE BRINCADEIRA?!"
+msgstr "ARE YOU KIDDING ME?!"
+
+#: scripts/systems/customer_database.gd:51
+msgid "Eu pedi outra coisa, ô zé ruela!"
+msgstr "I ordered something else, you dimwit!"
+
+#: scripts/systems/customer_database.gd:52
+msgid "VAI DEMORAR?!"
+msgstr "IS THIS TAKING ALL NIGHT?!"
+
+#: scripts/systems/customer_database.gd:52
+msgid "Tô perdendo a paciência, hein!"
+msgstr "I'm losing my patience here!"
+
+#: scripts/systems/customer_database.gd:53
+msgid "Bar de quinta! Fui!"
+msgstr "Lousy bar! I'm out!"
+
+#: scripts/systems/customer_database.gd:54
+msgid "{nome} caiu feito um saco de batata!"
+msgstr "{nome} dropped like a sack of potatoes!"
+
+#: scripts/systems/customer_database.gd:55
+msgid "{nome} roncou tão alto que tremeu a prateleira!"
+msgstr "{nome} snored so loud the shelf shook!"
+
+#: scripts/systems/customer_database.gd:55
+msgid "{nome} desmaiou de cara no amendoim!"
+msgstr "{nome} passed out face-first in the peanuts!"
+
+#: scripts/systems/customer_database.gd:58
+msgid "O Falante"
+msgstr "The Talker"
+
+#: scripts/systems/customer_database.gd:60
+msgid "Pede muito, muda de assunto e de ideia o tempo todo."
+msgstr "Orders a lot, changes topic and mind all the time."
+
+#: scripts/systems/customer_database.gd:68
+msgid "E aí, meu querido! Você viu o jogo ontem?"
+msgstr "Hey, buddy! Did you catch the game last night?"
+
+#: scripts/systems/customer_database.gd:68
+msgid "Cheguei! Deixa eu te contar uma coisa..."
+msgstr "I'm here! Let me tell you something..."
+
+#: scripts/systems/customer_database.gd:69
+msgid "Ah, me vê {pedido}! Mas então, como eu ia dizendo..."
+msgstr "Oh, get me {pedido}! Anyway, as I was saying..."
+
+#: scripts/systems/customer_database.gd:70
+msgid "Sabe o que cai bem agora? {pedido}!"
+msgstr "You know what sounds good right now? {pedido}!"
+
+#: scripts/systems/customer_database.gd:71
+msgid "Faz {pedido} pra mim, chefia?"
+msgstr "Make me {pedido}, chief?"
+
+#: scripts/systems/customer_database.gd:72
+msgid "Você sabia que o polvo tem três corações?"
+msgstr "Did you know an octopus has three hearts?"
+
+#: scripts/systems/customer_database.gd:72
+msgid "Meu cunhado jura que viu um ET em Varginha."
+msgstr "My brother-in-law swears he saw an alien in Varginha."
+
+#: scripts/systems/customer_database.gd:73
+msgid "Falando nisso, cadê a {bebida}?"
+msgstr "Speaking of which, where's the {bebida}?"
+
+#: scripts/systems/customer_database.gd:73
+msgid "Ô, aumenta essa TV aí!"
+msgstr "Hey, turn that TV up!"
+
+#: scripts/systems/customer_database.gd:74
+msgid "Maravilha! Igual minha vó fazia!"
+msgstr "Wonderful! Just like grandma used to make!"
+
+#: scripts/systems/customer_database.gd:74
+msgid "Show de bola!"
+msgstr "Awesome!"
+
+#: scripts/systems/customer_database.gd:74
+msgid "Perfeito, perfeito!"
+msgstr "Perfect, perfect!"
+
+#: scripts/systems/customer_database.gd:75
+msgid "Hmm, não era bem isso não..."
+msgstr "Hmm, that's not quite it..."
+
+#: scripts/systems/customer_database.gd:75
+msgid "Opa, acho que você se confundiu, amigão!"
+msgstr "Oops, I think you got mixed up, pal!"
+
+#: scripts/systems/customer_database.gd:76
+msgid "Ei, psiu! Lembrou de mim?"
+msgstr "Hey, psst! Remember me?"
+
+#: scripts/systems/customer_database.gd:76
+msgid "Tô aqui esperando, hein!"
+msgstr "I'm still waiting here!"
+
+#: scripts/systems/customer_database.gd:77
+msgid "Vou contar pra todo mundo que aqui demora!"
+msgstr "I'm telling everyone this place is slow!"
+
+#: scripts/systems/customer_database.gd:78
+msgid "{nome} finalmente ficou quieto!"
+msgstr "{nome} finally went quiet!"
+
+#: scripts/systems/customer_database.gd:78
+msgid "{nome} dormiu no meio da frase!"
+msgstr "{nome} fell asleep mid-sentence!"
+
+#: scripts/systems/customer_database.gd:79
+msgid "{nome} capotou explicando a teoria do ET!"
+msgstr "{nome} passed out explaining the alien theory!"
+
+#: scripts/systems/customer_database.gd:82
+msgid "A Fofoqueira"
+msgstr "The Gossip"
+
+#: scripts/systems/customer_database.gd:84
+msgid "Sabe da vida de todo mundo. Fraca pra bebida, forte pra fofoca."
+msgstr "Knows everyone's business. Weak with drinks, strong with gossip."
+
+#: scripts/systems/customer_database.gd:92
+msgid "Ai, querido, me vê {pedido}? Tô fraca!"
+msgstr "Oh, dear, get me {pedido}? I'm feeling faint!"
+
+#: scripts/systems/customer_database.gd:92
+msgid "Uma fominha... {pedido}, por favor!"
+msgstr "A little hungry... {pedido}, please!"
+
+#: scripts/systems/customer_database.gd:93
+msgid "Boa noite, querido! Já soube da vizinha?"
+msgstr "Evening, dear! Did you hear about the neighbor?"
+
+#: scripts/systems/customer_database.gd:93
+msgid "Ai, que calor! Cadê o ventilador?"
+msgstr "Oh, it's so hot! Where's the fan?"
+
+#: scripts/systems/customer_database.gd:94
+msgid "Me vê {pedido}, meu bem!"
+msgstr "Get me {pedido}, sweetie!"
+
+#: scripts/systems/customer_database.gd:94
+msgid "Querido, {pedido}, por favor!"
+msgstr "Dear, {pedido}, please!"
+
+#: scripts/systems/customer_database.gd:95
+msgid "Ai, hoje eu mereço {pedido}!"
+msgstr "Oh, tonight I deserve {pedido}!"
+
+#: scripts/systems/customer_database.gd:96
+msgid "A filha da Neide fugiu com o moço do gás!"
+msgstr "Neide's daughter ran off with the gas delivery guy!"
+
+#: scripts/systems/customer_database.gd:96
+msgid "Não conta pra ninguém, viu?"
+msgstr "Don't tell anyone, okay?"
+
+#: scripts/systems/customer_database.gd:97
+msgid "Diz que o Juca tá devendo aqui, é verdade?"
+msgstr "They say Juca owes money here, is it true?"
+
+#: scripts/systems/customer_database.gd:98
+msgid "Ai, que delícia!"
+msgstr "Oh, how delicious!"
+
+#: scripts/systems/customer_database.gd:98
+msgid "Você é um amor!"
+msgstr "You're a sweetheart!"
+
+#: scripts/systems/customer_database.gd:98
+msgid "Vou recomendar pras amigas!"
+msgstr "I'll recommend you to my friends!"
+
+#: scripts/systems/customer_database.gd:99
+msgid "Ué, mas eu pedi outra coisa, meu filho!"
+msgstr "Wait, I ordered something else, honey!"
+
+#: scripts/systems/customer_database.gd:99
+msgid "Hmm, tá desatento hoje, hein?"
+msgstr "Hmm, a bit distracted today, aren't we?"
+
+#: scripts/systems/customer_database.gd:100
+msgid "Psiu! Esqueceu de mim, foi?"
+msgstr "Psst! Forgot about me, did you?"
+
+#: scripts/systems/customer_database.gd:100
+msgid "Que demora, minha Nossa Senhora!"
+msgstr "Good heavens, what a wait!"
+
+#: scripts/systems/customer_database.gd:101
+msgid "Vou contar pro bairro inteiro!"
+msgstr "I'm telling the whole neighborhood!"
+
+#: scripts/systems/customer_database.gd:102
+msgid "{nome} dormiu sonhando com a novela!"
+msgstr "{nome} fell asleep dreaming of the soap opera!"
+
+#: scripts/systems/customer_database.gd:102
+msgid "{nome} apagou no meio da fofoca!"
+msgstr "{nome} passed out in the middle of the gossip!"
+
+#: scripts/systems/customer_database.gd:103
+msgid "{nome} roncou mais alto que o ventilador!"
+msgstr "{nome} snored louder than the fan!"
+
+#: scripts/systems/customer_database.gd:106
+msgid "O Universitário"
+msgstr "The College Kid"
+
+#: scripts/systems/customer_database.gd:108
+msgid "Duro, fraco pra bebida e com prova amanhã. Pede o mais barato."
+msgstr "Broke, lightweight and has an exam tomorrow. Orders the cheapest stuff."
+
+#: scripts/systems/customer_database.gd:116
+msgid "E aí, mestre! Aceita Pix, né?"
+msgstr "Hey, boss! You take mobile pay, right?"
+
+#: scripts/systems/customer_database.gd:116
+msgid "Cheguei! Só uma, que amanhã tem prova..."
+msgstr "I'm here! Just one, I have an exam tomorrow..."
+
+#: scripts/systems/customer_database.gd:117
+msgid "Me vê {pedido}, a mais barata!"
+msgstr "Get me {pedido}, the cheapest one!"
+
+#: scripts/systems/customer_database.gd:117
+msgid "Solta {pedido} aí, mestre!"
+msgstr "Hook me up with {pedido}, boss!"
+
+#: scripts/systems/customer_database.gd:118
+msgid "Bora de {pedido}!"
+msgstr "Let's go, {pedido}!"
+
+#: scripts/systems/customer_database.gd:118
+msgid "Mestre, {pedido}, por favor!"
+msgstr "Boss, {pedido}, please!"
+
+#: scripts/systems/customer_database.gd:119
+msgid "Mestre, tem {pedido}? Não almocei..."
+msgstr "Boss, got {pedido}? I skipped lunch..."
+
+#: scripts/systems/customer_database.gd:119
+msgid "Me vê {pedido}, tô só no miojo essa semana!"
+msgstr "Get me {pedido}, I've been living on instant noodles all week!"
+
+#: scripts/systems/customer_database.gd:120
+msgid "Bicho, a {bebida} aqui é mais barata que no DCE!"
+msgstr "Dude, the {bebida} here is cheaper than at the student union!"
+
+#: scripts/systems/customer_database.gd:120
+msgid "Amanhã tem prova de cálculo... ou era hoje?"
+msgstr "Calculus exam tomorrow... or was it today?"
+
+#: scripts/systems/customer_database.gd:121
+msgid "Tô montando uma startup de {bebida}, quer investir?"
+msgstr "I'm launching a {bebida} startup, wanna invest?"
+
+#: scripts/systems/customer_database.gd:122
+msgid "Top demais!"
+msgstr "Totally awesome!"
+
+#: scripts/systems/customer_database.gd:122
+msgid "Brabo!"
+msgstr "Sick!"
+
+#: scripts/systems/customer_database.gd:122
+msgid "Valeu, mestre!"
+msgstr "Thanks, boss!"
+
+#: scripts/systems/customer_database.gd:123
+msgid "Mestre... não foi isso que eu pedi não."
+msgstr "Boss... that's not what I ordered."
+
+#: scripts/systems/customer_database.gd:123
+msgid "Opa, acho que veio trocado!"
+msgstr "Oops, I think I got the wrong one!"
+
+#: scripts/systems/customer_database.gd:124
+msgid "Mestre? Esqueceu do calouro?"
+msgstr "Boss? Forgot about the freshman?"
+
+#: scripts/systems/customer_database.gd:124
+msgid "Tô atrasado pro rolê, hein!"
+msgstr "I'm late for the party here!"
+
+#: scripts/systems/customer_database.gd:125
+msgid "Vou fazer um post falando mal daqui!"
+msgstr "I'm posting a bad review of this place!"
+
+#: scripts/systems/customer_database.gd:126
+msgid "{nome} dormiu em cima da apostila!"
+msgstr "{nome} fell asleep on the study notes!"
+
+#: scripts/systems/customer_database.gd:126
+msgid "{nome} apagou igual aula das 7h!"
+msgstr "{nome} zonked out like in a 7 a.m. lecture!"
+
+#: scripts/systems/customer_database.gd:127
+msgid "{nome} capotou antes da prova!"
+msgstr "{nome} passed out before the exam!"
+
+#: scripts/systems/customer_database.gd:130
+msgid "O Malandro"
+msgstr "The Hustler"
+
+#: scripts/systems/customer_database.gd:132
+msgid "Chapéu panamá, samba no pé e muita lábia. Aguenta MUITO."
+msgstr "Panama hat, samba feet and a silver tongue. Can drink A LOT."
+
+#: scripts/systems/customer_database.gd:140
+msgid "Boa noite, meu camarada! Salve a malandragem!"
+msgstr "Evening, my friend! Hail to the hustle!"
+
+#: scripts/systems/customer_database.gd:140
+msgid "Chegou quem faltava, meu rei!"
+msgstr "The one you were missing has arrived, my king!"
+
+#: scripts/systems/customer_database.gd:141
+msgid "Meu rei, capricha {pedido} pro malandro!"
+msgstr "My king, make {pedido} extra nice for me!"
+
+#: scripts/systems/customer_database.gd:141
+msgid "Desce {pedido}, que o samba tá bom!"
+msgstr "Pour {pedido}, the samba's good tonight!"
+
+#: scripts/systems/customer_database.gd:142
+msgid "Me vê {pedido}, na moral!"
+msgstr "Get me {pedido}, for real!"
+
+#: scripts/systems/customer_database.gd:142
+msgid "Manda {pedido}, que hoje eu tô inspirado!"
+msgstr "Bring {pedido}, I'm feeling inspired tonight!"
+
+#: scripts/systems/customer_database.gd:143
+msgid "Malandro também come, meu rei: {pedido}!"
+msgstr "Hustlers eat too, my king: {pedido}!"
+
+#: scripts/systems/customer_database.gd:144
+msgid "Malandro que é malandro não corre, meu rei."
+msgstr "A real hustler never rushes, my king."
+
+#: scripts/systems/customer_database.gd:144
+msgid "Esse pagode tá bom, aumenta aí!"
+msgstr "This pagode is great, turn it up!"
+
+#: scripts/systems/customer_database.gd:145
+msgid "Já tomei {bebida} com o Bezerra da Silva, sabia?"
+msgstr "I once drank {bebida} with Bezerra da Silva, you know?"
+
+#: scripts/systems/customer_database.gd:146
+msgid "Isso é que é categoria!"
+msgstr "Now that's class!"
+
+#: scripts/systems/customer_database.gd:146
+msgid "Tá aprovado, meu rei!"
+msgstr "Approved, my king!"
+
+#: scripts/systems/customer_database.gd:146
+msgid "Classe!"
+msgstr "Classy!"
+
+#: scripts/systems/customer_database.gd:147
+msgid "Ih, rapaz, trocou as bolas!"
+msgstr "Whoa, pal, you mixed it up!"
+
+#: scripts/systems/customer_database.gd:147
+msgid "Malandro não aceita gato por lebre, não!"
+msgstr "You can't fool a hustler like that!"
+
+#: scripts/systems/customer_database.gd:148
+msgid "Malandro espera, mas não muito..."
+msgstr "A hustler waits, but not forever..."
+
+#: scripts/systems/customer_database.gd:148
+msgid "Ô meu rei, tô na seca aqui!"
+msgstr "Hey my king, I'm parched over here!"
+
+#: scripts/systems/customer_database.gd:149
+msgid "Vou sambar em outra freguesia!"
+msgstr "I'm taking my samba somewhere else!"
+
+#: scripts/systems/customer_database.gd:150
+msgid "{nome} dormiu com o chapéu na cara!"
+msgstr "{nome} fell asleep with his hat over his face!"
+
+#: scripts/systems/customer_database.gd:150
+msgid "{nome} sambou até cair!"
+msgstr "{nome} danced till he dropped!"
+
+#: scripts/systems/customer_database.gd:151
+msgid "{nome} capotou com estilo!"
+msgstr "{nome} passed out in style!"
+
+#: scripts/systems/drunkenness_system.gd:9
+msgid "Sóbrio"
+msgstr "Sober"
+
+#: scripts/systems/drunkenness_system.gd:9
+msgid "Alegre"
+msgstr "Tipsy"
+
+#: scripts/systems/drunkenness_system.gd:9
+msgid "Bêbado"
+msgstr "Drunk"
+
+#: scripts/systems/drunkenness_system.gd:9
+msgid "Chumbado"
+msgstr "Wasted"
+
+#: scripts/systems/drunkenness_system.gd:16
+msgid "cadê meu cavalo?"
+msgstr "where's my horse?"
+
+#: scripts/systems/drunkenness_system.gd:16
+msgid "o chão tá mexendo"
+msgstr "the floor is moving"
+
+#: scripts/systems/drunkenness_system.gd:16
+msgid "eu te amo, cara"
+msgstr "I love you, man"
+
+#: scripts/systems/drunkenness_system.gd:16
+msgid "quem apagou a lua?"
+msgstr "who turned off the moon?"
+
+#: scripts/systems/drunkenness_system.gd:17
+msgid "tô de boa, tô de boa"
+msgstr "I'm fine, I'm fine"
+
+#: scripts/systems/drunkenness_system.gd:17
+msgid "isso aqui é um pato?"
+msgstr "is this a duck?"
+
+#: scripts/systems/drunkenness_system.gd:17
+msgid "minha ex..."
+msgstr "my ex..."
+
+#: scripts/systems/drunkenness_system.gd:17
+msgid "canta comigo!"
+msgstr "sing with me!"
+
+#: scripts/systems/drunkenness_system.gd:18
+msgid "cê é meu melhor amigo"
+msgstr "you're my best friend"
+
+#: scripts/systems/drunkenness_system.gd:18
+msgid "o banquinho fugiu"
+msgstr "the stool ran away"
+
+#: scripts/systems/drunkenness_system.gd:18
+msgid "zzz... hã?"
+msgstr "zzz... huh?"
+
+#: scripts/systems/drunkenness_system.gd:18
+msgid "eu sou o rei do pagode"
+msgstr "I'm the king of pagode"
+
+#: scripts/systems/drunkenness_system.gd:19
+msgid "Mais uma daquela!"
+msgstr "Another one of those!"
+
+#: scripts/systems/drunkenness_system.gd:19
+msgid "O mesmo de antes, patrão!"
+msgstr "Same as before, boss!"
+
+#: scripts/systems/drunkenness_system.gd:19
+msgid "Repete a dose!"
+msgstr "Hit me again!"
+
+#: scripts/systems/drunkenness_system.gd:20
+msgid "Aquela lá de novo!"
+msgstr "That one again!"
+
+#: scripts/systems/drunkenness_system.gd:22
+msgid "Tô com uma fome... me vê {pedido}!"
+msgstr "I'm starving... get me {pedido}!"
+
+#: scripts/systems/drunkenness_system.gd:22
+msgid "Patrão, {pedido} pra forrar o estômago!"
+msgstr "Boss, {pedido} to line my stomach!"
+
+#: scripts/systems/drunkenness_system.gd:23
+msgid "Bateu a larica: {pedido}, por favor!"
+msgstr "Got the munchies: {pedido}, please!"
+
+#: scripts/systems/drunkenness_system.gd:23
+msgid "Me vê {pedido} que o estômago tá roncando!"
+msgstr "Get me {pedido}, my stomach's growling!"
+
+#: scripts/systems/game_manager.gd:138
+msgid "  COMBO x%d"
+msgstr "  COMBO x%d"
+
+#: scripts/systems/game_manager.gd:139
+msgid "Na mosca! +R$ %d%s"
+msgstr "Bullseye! +R$ %d%s"
+
+#: scripts/systems/game_manager.gd:143
+msgid "Pedido errado!"
+msgstr "Wrong order!"
+
+#: scripts/systems/game_manager.gd:153
+msgid "Atrasou!"
+msgstr "Too slow!"
+
+#: scripts/systems/game_manager.gd:162
+msgid "Forrou o estômago! Porre ↓"
+msgstr "Stomach lined! Buzz ↓"
+
+#: scripts/systems/game_manager.gd:162
+msgid "Rebateu! Porre ↓"
+msgstr "Sobered up! Buzz ↓"
+
+#: scripts/systems/game_manager.gd:181
+msgid "Freguês foi embora bravo!"
+msgstr "Customer left angry!"
+
+#: scripts/systems/order_system.gd:69
+msgid "Não, pera... "
+msgstr "No, wait... "
+
+#: scripts/systems/shift_manager.gd:51
+msgid "Fechou o buteco às 2h. Hora de baixar a porta!"
+msgstr "Closing time at 2 a.m. Time to pull down the shutter!"
+
+#: scripts/systems/shift_manager.gd:63
+msgid "A fama do bar foi pro brejo... ninguém mais quer beber aqui!"
+msgstr "The bar's reputation went down the drain... nobody wants to drink here anymore!"
+
+#: scripts/systems/shift_perks.gd:39
+msgid "Caixinha Gorda"
+msgstr "Fat Tip Jar"
+
+#: scripts/systems/shift_perks.gd:40
+msgid "A freguesia paga 30% a mais em tudo."
+msgstr "Customers pay 30% more for everything."
+
+#: scripts/systems/shift_perks.gd:41
+msgid "Mão Leve"
+msgstr "Quick Hands"
+
+#: scripts/systems/shift_perks.gd:42
+msgid "Você serve as bebidas 40% mais rápido."
+msgstr "You pour drinks 40% faster."
+
+#: scripts/systems/shift_perks.gd:43
+msgid "Santa Paciência"
+msgstr "Saintly Patience"
+
+#: scripts/systems/shift_perks.gd:44
+msgid "Todo mundo espera 40% mais antes de reclamar."
+msgstr "Everyone waits 40% longer before complaining."
+
+#: scripts/systems/shift_perks.gd:45
+msgid "Fila na Porta"
+msgstr "Line at the Door"
+
+#: scripts/systems/shift_perks.gd:46
+msgid "Chega freguês novo bem mais rápido."
+msgstr "New customers arrive much faster."
+
+#: scripts/systems/shift_perks.gd:47
+msgid "Dose Dupla"
+msgstr "Double Shot"
+
+#: scripts/systems/shift_perks.gd:48
+msgid "Toda bebida embebeda 50% mais. É capote na certa!"
+msgstr "Every drink is 50% stronger. Guaranteed knockouts!"
+
+#: scripts/systems/shift_perks.gd:49
+msgid "Capote Premiado"
+msgstr "Knockout Bonus"
+
+#: scripts/systems/shift_perks.gd:50
+msgid "Cada freguês capotado rende o dobro."
+msgstr "Each passed-out customer pays double."
+
+#: scripts/systems/shift_perks.gd:51
+msgid "Olho de Lince"
+msgstr "Eagle Eye"
+
+#: scripts/systems/shift_perks.gd:52
+msgid "Todo pedido vem com as três pistas, até o de bêbado."
+msgstr "Every order comes with all three clues, even drunk ones."
+
+#: scripts/systems/shift_perks.gd:53
+msgid "Bucho Cheio"
+msgstr "Full Belly"
+
+#: scripts/systems/shift_perks.gd:54
+msgid "Ninguém pede salgado: é só bebida até cair."
+msgstr "Nobody orders snacks: it's drinks until they drop."
+
+#: scripts/systems/shift_perks.gd:55
+msgid "Deu no Bicho"
+msgstr "Lucky Lottery"
+
+#: scripts/systems/shift_perks.gd:56
+msgid "Você ganha R$ 50 na hora."
+msgstr "You get R$ 50 right away."
+
+#: scripts/systems/shift_perks.gd:57
+msgid "Santo Forte"
+msgstr "Guardian Saint"
+
+#: scripts/systems/shift_perks.gd:58
+msgid "A fama do bar recupera 1 estrela."
+msgstr "The bar regains 1 star of reputation."
+
+#: scripts/systems/shift_perks.gd:59
+msgid "Relógio Atrasado"
+msgstr "Slow Clock"
+
+#: scripts/systems/shift_perks.gd:60
+msgid "O bar fica aberto 40 segundos a mais."
+msgstr "The bar stays open 40 seconds longer."
+
+#: scripts/systems/shift_perks.gd:62
+msgid "Pinga Batizada"
+msgstr "Watered-Down Booze"
+
+#: scripts/systems/shift_perks.gd:63
+msgid "Botaram água nas garrafas: tudo embebeda 40% menos."
+msgstr "Someone watered the bottles: everything is 40% weaker."
+
+#: scripts/systems/shift_perks.gd:64
+msgid "Fiscal na Porta"
+msgstr "Inspector at the Door"
+
+#: scripts/systems/shift_perks.gd:65
+msgid "A propina leva R$ 40 do caixa de hoje."
+msgstr "The bribe takes R$ 40 from today's register."
+
+#: scripts/systems/shift_perks.gd:66
+msgid "Pavio Curto"
+msgstr "Short Fuse"
+
+#: scripts/systems/shift_perks.gd:67
+msgid "A freguesia perde a paciência 30% mais rápido."
+msgstr "Customers lose patience 30% faster."
+
+#: scripts/systems/shift_perks.gd:68
+msgid "Tremedeira"
+msgstr "The Shakes"
+
+#: scripts/systems/shift_perks.gd:69
+msgid "Suas mãos tremem: servir demora 50% mais."
+msgstr "Your hands shake: pouring takes 50% longer."
+
+#: scripts/systems/shift_perks.gd:70
+msgid "Pendura Aí"
+msgstr "Put It On My Tab"
+
+#: scripts/systems/shift_perks.gd:71
+msgid "Todo mundo pede fiado: 30% a menos em tudo."
+msgstr "Everyone drinks on credit: 30% less for everything."
+
+#: scripts/systems/shift_perks.gd:72
+msgid "Ressaca do Dono"
+msgstr "Owner's Hangover"
+
+#: scripts/systems/shift_perks.gd:73
+msgid "O bar não para de rodar: sua visão fica balançando."
+msgstr "The bar won't stop spinning: your vision keeps swaying."
+
+#: scripts/systems/shift_perks.gd:74
+msgid "Larica Geral"
+msgstr "Munchies for All"
+
+#: scripts/systems/shift_perks.gd:75
+msgid "A fome bate três vezes mais rápido, e salgado corta o porre."
+msgstr "Hunger hits three times faster, and snacks cut the buzz."
+
+#: scripts/systems/shift_perks.gd:76
+msgid "Óculos Embaçado"
+msgstr "Foggy Glasses"
+
+#: scripts/systems/shift_perks.gd:77
+msgid "Os pedidos vêm com uma pista a menos."
+msgstr "Orders come with one less clue."
+
+#: scripts/systems/shift_perks.gd:78
+msgid "Fofoca no Bairro"
+msgstr "Neighborhood Gossip"
+
+#: scripts/systems/shift_perks.gd:79
+msgid "Falaram mal do bar: a fama perde 1 estrela."
+msgstr "People badmouthed the bar: reputation drops 1 star."
+
+#: scripts/systems/shift_perks.gd:80
+msgid "Rua Deserta"
+msgstr "Empty Street"
+
+#: scripts/systems/shift_perks.gd:81
+msgid "Demora bem mais para chegar freguês novo."
+msgstr "New customers take much longer to arrive."
+
+#: scripts/systems/shift_perks.gd:84
+msgid "ABSINTO"
+msgstr "ABSINTHE"
+
+#: scripts/systems/shift_perks.gd:85
+msgid "A FADA VERDE! O balcão inteiro pede absinto. Uma dose e capota: +R$ 35 por freguês derrubado."
+msgstr "THE GREEN FAIRY! The whole counter orders absinthe. One shot and they're out: +R$ 35 per customer knocked out."
+
+#: scripts/ui/absinto_fx.gd:53
+msgid "ABSINTO!!!"
+msgstr "ABSINTHE!!!"
+
+#: scripts/ui/absinto_fx.gd:114
+msgid "HORA DO ABSINTO!  %ds"
+msgstr "ABSINTHE TIME!  %ds"
+
+#: scripts/ui/absinto_fx.gd:114
+msgid "ÚLTIMAS DOSES DE ABSINTO!"
+msgstr "LAST SHOTS OF ABSINTHE!"
+
+#: scripts/ui/hud_controller.gd:155
+msgid "Atendidos 0"
+msgstr "Served 0"
+
+#: scripts/ui/hud_controller.gd:156
+msgid "Capotados 0"
+msgstr "Passed out 0"
+
+#: scripts/ui/hud_controller.gd:159
+msgid "Acertos 0 · Erros 0"
+msgstr "Correct 0 · Mistakes 0"
+
+#: scripts/ui/hud_controller.gd:191
+msgid "fecha às 02:00"
+msgstr "closes at 02:00"
+
+#: scripts/ui/hud_controller.gd:205
+msgid "Fama do bar"
+msgstr "Bar reputation"
+
+#: scripts/ui/hud_controller.gd:262
+msgid "Na mão"
+msgstr "In hand"
+
+#: scripts/ui/hud_controller.gd:296
+msgid "Bafômetro"
+msgstr "Breathalyzer"
+
+#: scripts/ui/hud_controller.gd:318
+msgid "CAPOTOU!"
+msgstr "PASSED OUT!"
+
+#: scripts/ui/hud_controller.gd:415
+msgid "PAUSA PRO CAFEZINHO"
+msgstr "COFFEE BREAK"
+
+#: scripts/ui/hud_controller.gd:418
+msgid "VOLTAR AO BALCÃO"
+msgstr "BACK TO THE COUNTER"
+
+#: scripts/ui/hud_controller.gd:430
+msgid "RECOMEÇAR TURNO"
+msgstr "RESTART SHIFT"
+
+#: scripts/ui/hud_controller.gd:434
+msgid "OPÇÕES"
+msgstr "OPTIONS"
+
+#: scripts/ui/hud_controller.gd:442
+msgid "MENU PRINCIPAL"
+msgstr "MAIN MENU"
+
+#: scripts/ui/hud_controller.gd:448
+msgid "SAIR DO JOGO"
+msgstr "QUIT GAME"
+
+#: scripts/ui/hud_controller.gd:459
+msgid "FIM DO TURNO"
+msgstr "END OF SHIFT"
+
+#: scripts/ui/hud_controller.gd:469
+msgid "FECHAR O CAIXA"
+msgstr "CLOSE THE REGISTER"
+
+#: scripts/ui/hud_controller.gd:475
+msgid "ABRIR O PRÓXIMO TURNO"
+msgstr "START NEXT SHIFT"
+
+#: scripts/ui/hud_controller.gd:480
+msgid "A féria fica guardada na caixa registradora até você recolher."
+msgstr "The takings stay in the cash register until you collect them."
+
+#: scripts/ui/hud_controller.gd:490
+msgid "CADERNINHO DO BAR"
+msgstr "BAR NOTEBOOK"
+
+#: scripts/ui/hud_controller.gd:500
+msgid "ATENDIMENTO"
+msgstr "SERVICE"
+
+#: scripts/ui/hud_controller.gd:500
+msgid "REFORMAS"
+msgstr "RENOVATIONS"
+
+#: scripts/ui/hud_controller.gd:500
+msgid "MUDAR DE PONTO"
+msgstr "MOVE LOCATION"
+
+#: scripts/ui/hud_controller.gd:521
+msgid "VOLTAR PRO BAR"
+msgstr "BACK TO THE BAR"
+
+#: scripts/ui/hud_controller.gd:526
+msgid "ABRIR O BAR"
+msgstr "OPEN THE BAR"
+
+#: scripts/ui/hud_controller.gd:534
+msgid "Saldo: %s"
+msgstr "Balance: %s"
+
+#: scripts/ui/hud_controller.gd:544
+msgid "Reformas mudam o visual do bar e cada nível rende +R$ 1 de gorjeta por pedido. Valem a partir do próximo turno."
+msgstr "Renovations change the bar's look and each level earns +R$ 1 in tips per order. They apply from the next shift."
+
+#: scripts/ui/hud_controller.gd:551
+msgid "Melhorias de atendimento valem a partir do próximo turno."
+msgstr "Service upgrades apply from the next shift."
+
+#: scripts/ui/hud_controller.gd:581
+msgid "FEITO"
+msgstr "DONE"
+
+#: scripts/ui/hud_controller.gd:581
+msgid "NO MÁXIMO"
+msgstr "MAXED OUT"
+
+#: scripts/ui/hud_controller.gd:600
+msgid "VOCÊ ESTÁ AQUI"
+msgstr "YOU ARE HERE"
+
+#: scripts/ui/hud_controller.gd:603
+msgid "Você chegou lá: este é o bar mais chique da cidade! Agora é só encher o caixa."
+msgstr "You made it: this is the fanciest bar in town! Now just fill the register."
+
+#: scripts/ui/hud_controller.gd:609
+msgid "PRÓXIMO PONTO"
+msgstr "NEXT LOCATION"
+
+#: scripts/ui/hud_controller.gd:615
+msgid "MUDAR PRA CÁ  (%s)"
+msgstr "MOVE HERE  (%s)"
+
+#: scripts/ui/hud_controller.gd:624
+msgid "Bar novo, vida nova: melhorias, reformas e arrumação começam do zero no ponto novo."
+msgstr "New bar, new life: upgrades, renovations and layout start from scratch at the new location."
+
+#: scripts/ui/hud_controller.gd:641
+msgid "Preços x%.1f  ·  %d banquetas  ·  movimento %s"
+msgstr "Prices x%.1f  ·  %d stools  ·  %s traffic"
+
+#: ?
+msgid "normal"
+msgstr "normal"
+
+#: ?
+msgid "maior"
+msgstr "heavier"
+
+#: scripts/ui/hud_controller.gd:644
+msgid "DESAFIO · %s: %s"
+msgstr "CHALLENGE · %s: %s"
+
+#: scripts/ui/hud_controller.gd:700
+msgid "• Caixa registradora (bancada, perto da geladeira): recolha"
+msgstr "• Cash register (counter, near the fridge): collect"
+
+#: scripts/ui/hud_controller.gd:701
+msgid "   a féria e abra o caderninho (melhorias, reformas, mudança)"
+msgstr "   the takings and open the notebook (upgrades, renovations, moving)"
+
+#: scripts/ui/hud_controller.gd:702
+msgid "• Pegue uma garrafa e leve pra outro lugar: aponte"
+msgstr "• Pick up a bottle and take it somewhere else: aim"
+
+#: scripts/ui/hud_controller.gd:703
+msgid "   para um círculo amarelo ou para outra garrafa (troca)"
+msgstr "   at a yellow circle or at another bottle (swap)"
+
+#: scripts/ui/hud_controller.gd:704
+msgid "• Esc → ABRIR O BAR quando estiver pronto"
+msgstr "• Esc → OPEN THE BAR when you're ready"
+
+#: scripts/ui/hud_controller.gd:728
+msgid "Saldo guardado"
+msgstr "Saved balance"
+
+#: scripts/ui/hud_controller.gd:729
+msgid "Gaveta %s"
+msgstr "Drawer %s"
+
+#: scripts/ui/hud_controller.gd:730
+msgid "Dia %d · bar fechado"
+msgstr "Day %d · bar closed"
+
+#: scripts/ui/hud_controller.gd:731
+msgid "FECHADO"
+msgstr "CLOSED"
+
+#: scripts/ui/hud_controller.gd:732
+msgid "abre às 18:00"
+msgstr "opens at 18:00"
+
+#: scripts/ui/hud_controller.gd:733
+msgid "BAR FECHADO · DIA %d"
+msgstr "BAR CLOSED · DAY %d"
+
+#: scripts/ui/hud_controller.gd:736
+msgid "Na gaveta: %s"
+msgstr "In the drawer: %s"
+
+#: scripts/ui/hud_controller.gd:738
+msgid "Saldo para investir: %s"
+msgstr "Balance to invest: %s"
+
+#: scripts/ui/hud_controller.gd:778
+msgid "Féria do turno (na gaveta)"
+msgstr "Shift takings (in the drawer)"
+
+#: scripts/ui/hud_controller.gd:780
+msgid "Pedidos certos"
+msgstr "Correct orders"
+
+#: scripts/ui/hud_controller.gd:781
+msgid "Erros"
+msgstr "Mistakes"
+
+#: scripts/ui/hud_controller.gd:782
+msgid "Atrasos"
+msgstr "Late orders"
+
+#: scripts/ui/hud_controller.gd:783
+msgid "Fregueses atendidos"
+msgstr "Customers served"
+
+#: scripts/ui/hud_controller.gd:784
+msgid "Fregueses que capotaram"
+msgstr "Customers who passed out"
+
+#: scripts/ui/hud_controller.gd:785
+msgid "Foram embora bravos"
+msgstr "Left angry"
+
+#: scripts/ui/hud_controller.gd:786
+msgid "Maior combo"
+msgstr "Best combo"
+
+#: scripts/ui/hud_controller.gd:787
+msgid "Salgados servidos (porre cortado)"
+msgstr "Snacks served (buzz cut)"
+
+#: scripts/ui/hud_controller.gd:804
+msgid "Lenda do Boteco"
+msgstr "Dive Bar Legend"
+
+#: scripts/ui/hud_controller.gd:806
+msgid "Rei do Balcão"
+msgstr "King of the Counter"
+
+#: scripts/ui/hud_controller.gd:808
+msgid "Botequeiro de Respeito"
+msgstr "Respectable Barkeep"
+
+#: scripts/ui/hud_controller.gd:810
+msgid "Aprendiz de Garçom"
+msgstr "Apprentice Waiter"
+
+#: scripts/ui/hud_controller.gd:811
+msgid "Estagiário do Copo Sujo"
+msgstr "Dirty Glass Intern"
+
+#: scripts/ui/hud_controller.gd:851
+msgid "Atendidos %d"
+msgstr "Served %d"
+
+#: scripts/ui/hud_controller.gd:852
+msgid "Capotados %d"
+msgstr "Passed out %d"
+
+#: scripts/ui/hud_controller.gd:853
+msgid "Acertos %d · Erros %d · Atrasos %d"
+msgstr "Correct %d · Mistakes %d · Late %d"
+
+#: scripts/ui/hud_controller.gd:927
+msgid "APAGOU!"
+msgstr "LIGHTS OUT!"
+
+#: scripts/ui/hud_controller.gd:927
+msgid "JÁ ERA!"
+msgstr "DONE FOR!"
+
+#: scripts/ui/hud_controller.gd:927
+msgid "BOA NOITE!"
+msgstr "GOOD NIGHT!"
+
+#: scripts/ui/hud_controller.gd:971
+msgid "  (dormindo)"
+msgstr "  (asleep)"
+
+#: scripts/ui/hud_controller.gd:974
+msgid "Última: %s  ·  Vacilos: %d/%d"
+msgstr "Last: %s  ·  Slip-ups: %d/%d"
+
+#: scripts/ui/hud_controller.gd:974
+msgid "nada ainda"
+msgstr "nothing yet"
+
+#: scripts/ui/hud_controller.gd:975
+msgid "Fome: %s%s"
+msgstr "Hunger: %s%s"
+
+#: scripts/ui/hud_controller.gd:975
+msgid "  — vai pedir salgado!"
+msgstr "  — will order a snack!"
+
+#: scripts/ui/hud_controller.gd:989
+msgid "%s · gelada %ds"
+msgstr "%s · cold %ds"
+
+#: scripts/ui/main_menu.gd:73
+msgid "%s · %s\nDia %d · Saldo %s"
+msgstr "%s · %s\nDay %d · Balance %s"
+
+#: scripts/ui/main_menu.gd:75
+msgid " · %s na gaveta"
+msgstr " · %s in the drawer"
+
+#: scripts/ui/main_menu.gd:77
+msgid "\nDesafio: %s"
+msgstr "\nChallenge: %s"
+
+#: scripts/ui/main_menu.gd:80
+msgid "CONTINUAR · DIA %d"
+msgstr "CONTINUE · DAY %d"
+
+#: scripts/ui/main_menu.gd:117
+msgid "UM JOGO DE BUTECO"
+msgstr "A DIVE BAR GAME"
+
+#: scripts/ui/main_menu.gd:123
+msgid "Encha o copo. Esvazie o juízo."
+msgstr "Fill the glass. Empty the mind."
+
+#: scripts/ui/main_menu.gd:129
+msgid "APERTE QUALQUER TECLA"
+msgstr "PRESS ANY KEY"
+
+#: scripts/ui/main_menu.gd:214
+msgid "BAR FECHADO"
+msgstr "BAR CLOSED"
+
+#: scripts/ui/main_menu.gd:215
+msgid "Entra sem abrir o turno: recolha o caixa, invista e arrume as garrafas."
+msgstr "Go in without opening the shift: collect the register, invest and arrange the bottles."
+
+#: scripts/ui/main_menu.gd:216
+msgid "COMO JOGAR"
+msgstr "HOW TO PLAY"
+
+#: scripts/ui/main_menu.gd:218
+msgid "NOVO JOGO"
+msgstr "NEW GAME"
+
+#: scripts/ui/main_menu.gd:219
+msgid "SAIR"
+msgstr "QUIT"
+
+#: scripts/ui/main_menu.gd:220
+msgid "protótipo · feito em Godot 4.7 · modelos no Blender"
+msgstr "prototype · made with Godot 4.7 · models in Blender"
+
+#: scripts/ui/main_menu.gd:277
+msgid "VOLTAR"
+msgstr "BACK"
+
+#: scripts/ui/main_menu.gd:295
+msgid "Você é dono do bar. Sirva cada freguês até ele capotar no balcão!"
+msgstr "You own the bar. Serve every customer until they pass out on the counter!"
+
+#: scripts/ui/main_menu.gd:296
+msgid "1. Pegue um COPO e apoie numa área de PREPARO.\n2. Pegue a garrafa certa e SEGURE o botão de interagir sobre o copo para servir.\n3. Pegue o copo pronto e entregue ao freguês certo."
+msgstr "1. Take a GLASS and set it down on a PREP area.\n2. Take the right bottle and HOLD the interact button over the glass to pour.\n3. Take the finished glass and give it to the right customer."
+
+#: scripts/ui/main_menu.gd:297
+msgid "Quanto mais bêbado, mais enrolado o pedido: confie na COR, na LETRA, no SÍMBOLO e no contexto (\"mais uma daquela!\"). O cardápio fica na parede atrás de você."
+msgstr "The drunker they get, the more garbled the order: trust the COLOR, the LETTER, the SYMBOL and the context (\"another one of those!\"). The menu is on the wall behind you."
+
+#: scripts/ui/main_menu.gd:298
+msgid "De olho no BAFÔMETRO: bebendo, o freguês fica com FOME e pede salgado da estufa. Atender corta o porre; recusar deixa ele bravo. Água e refri também rebatem."
+msgstr "Watch the BREATHALYZER: as they drink, customers get HUNGRY and order snacks from the warmer. Serving them cuts the buzz; refusing makes them angry. Water and soda also sober them up."
+
+#: scripts/ui/main_menu.gd:299
+msgid "No fim do turno a féria fica na CAIXA REGISTRADORA. Com o bar fechado, recolha e abra o caderninho: melhore o atendimento, REFORME o bar (pintura, piso, luz, TV, decoração, mobília) e, depois de alguns dias, MUDE DE PONTO para um bar novo e mais chique. Dá também para arrumar as garrafas onde quiser."
+msgstr "At the end of the shift the takings stay in the CASH REGISTER. With the bar closed, collect them and open the notebook: upgrade your service, RENOVATE the bar (paint, floor, lights, TV, decoration, furniture) and, after a few days, MOVE to a new, fancier bar. You can also arrange the bottles however you like."
+
+#: scripts/ui/main_menu.gd:346
+msgid "COMEÇAR DO ZERO?"
+msgstr "START FROM SCRATCH?"
+
+#: scripts/ui/main_menu.gd:349
+msgid "O bar volta pra Vila Esperança e todo o progresso é apagado: dias, dinheiro, reformas e arrumação."
+msgstr "The bar goes back to Vila Esperança and all progress is erased: days, money, renovations and layout."
+
+#: scripts/ui/main_menu.gd:358
+msgid "CANCELAR"
+msgstr "CANCEL"
+
+#: scripts/ui/main_menu.gd:364
+msgid "APAGAR TUDO"
+msgstr "ERASE EVERYTHING"
+
+#: scripts/ui/options_panel.gd:71
+msgid "Volume geral"
+msgstr "Master volume"
+
+#: scripts/ui/options_panel.gd:72
+msgid "Música"
+msgstr "Music"
+
+#: scripts/ui/options_panel.gd:73
+msgid "Efeitos e vozes"
+msgstr "Effects and voices"
+
+#: scripts/ui/options_panel.gd:95
+msgid "Sensibilidade do mouse"
+msgstr "Mouse sensitivity"
+
+#: scripts/ui/options_panel.gd:74
+msgid "Tela cheia"
+msgstr "Fullscreen"
+
+#: scripts/ui/options_panel.gd:75
+msgid "Gráficos"
+msgstr "Graphics"
+
+#: scripts/ui/options_panel.gd:75
+msgid "BAIXA"
+msgstr "LOW"
+
+#: scripts/ui/options_panel.gd:75
+msgid "MÉDIA"
+msgstr "MEDIUM"
+
+#: scripts/ui/options_panel.gd:75
+msgid "ALTA"
+msgstr "HIGH"
+
+#: scripts/ui/perk_screen.gd:48
+msgid "PEGUE UMA GARRAFA"
+msgstr "PICK A BOTTLE"
+
+#: scripts/ui/perk_screen.gd:78
+msgid "UMA GARRAFA RARA APARECEU!"
+msgstr "A RARE BOTTLE APPEARED!"
+
+#: scripts/ui/perk_screen.gd:80
+msgid "O efeito vale até o bar fechar. Escolha bem: tem garrafa da sorte e do azar."
+msgstr "The effect lasts until closing time. Choose wisely: there are lucky and unlucky bottles."
+
+#: scripts/ui/perk_screen.gd:121
+msgid "RARÍSSIMA!"
+msgstr "ULTRA RARE!"
+
+#: scripts/ui/perk_screen.gd:121
+msgid "SORTE"
+msgstr "LUCK"
+
+#: scripts/ui/perk_screen.gd:121
+msgid "AZAR"
+msgstr "BAD LUCK"
+
+#: scripts/ui/perk_screen.gd:133
+msgid "PEGAR  [%d]"
+msgstr "TAKE  [%d]"
+
+#: scripts/ui/hud_controller.gd:277
+msgid "%s: descartar"
+msgstr "%s: discard"
+
+#: scripts/ui/hud_controller.gd:422
+msgid "PULAR TUTORIAL"
+msgstr "SKIP TUTORIAL"
+
+#: scripts/systems/tutorial.gd:273
+msgid "Esc → PULAR TUTORIAL"
+msgstr "Esc → SKIP TUTORIAL"
+
+#: scripts/ui/options_panel.gd:29
+msgid "GERAL"
+msgstr "GENERAL"
+
+#: scripts/ui/options_panel.gd:29
+msgid "CONTROLES"
+msgstr "CONTROLS"
+
+#: scripts/ui/options_panel.gd:79
+msgid "Renderizador"
+msgstr "Renderer"
+
+#: scripts/ui/options_panel.gd:79
+msgid "PADRÃO"
+msgstr "DEFAULT"
+
+#: scripts/ui/options_panel.gd:79
+msgid "COMPATÍVEL"
+msgstr "COMPATIBLE"
+
+#: scripts/ui/options_panel.gd:82
+msgid "Vale quando o jogo for aberto de novo."
+msgstr "Takes effect the next time the game starts."
+
+#: scripts/ui/options_panel.gd:84
+msgid "AUTOMÁTICO"
+msgstr "AUTOMATIC"
+
+#: scripts/ui/options_panel.gd:90
+msgid "Idioma"
+msgstr "Language"
+
+#: scripts/ui/options_panel.gd:96
+msgid "Sensibilidade do controle"
+msgstr "Controller sensitivity"
+
+#: scripts/ui/options_panel.gd:97
+msgid "Campo de visão"
+msgstr "Field of view"
+
+#: scripts/ui/options_panel.gd:98
+msgid "Balanço da câmera"
+msgstr "Camera sway"
+
+#: scripts/ui/options_panel.gd:99
+msgid "Inverter eixo vertical"
+msgstr "Invert vertical axis"
+
+#: scripts/ui/options_panel.gd:119
+msgid "RESTAURAR PADRÃO"
+msgstr "RESTORE DEFAULTS"
+
+#: scripts/ui/options_panel.gd:126
+msgid "No controle: L anda, R olha, A interage, X descarta, LB/L3 corre, START pausa."
+msgstr "On a controller: L moves, R looks, A interacts, X discards, LB/L3 sprints, START pauses."
+
+#: scripts/ui/options_panel.gd:134
+msgid "aperte uma tecla..."
+msgstr "press a key..."
+
+#: scripts/systems/controls.gd:15
+msgid "Andar pra frente"
+msgstr "Move forward"
+
+#: scripts/systems/controls.gd:16
+msgid "Andar pra trás"
+msgstr "Move back"
+
+#: scripts/systems/controls.gd:17
+msgid "Andar pra esquerda"
+msgstr "Move left"
+
+#: scripts/systems/controls.gd:18
+msgid "Andar pra direita"
+msgstr "Move right"
+
+#: scripts/systems/controls.gd:19
+msgid "Interagir / servir"
+msgstr "Interact / pour"
+
+#: scripts/systems/controls.gd:20
+msgid "Descartar"
+msgstr "Discard"
+
+#: scripts/systems/controls.gd:21
+msgid "Correr"
+msgstr "Sprint"
+
+#: scripts/systems/controls.gd:22
+msgid "Pausar"
+msgstr "Pause"
+
+#: scripts/systems/controls.gd:120
+msgid "Espaço"
+msgstr "Space"
+
+#: scripts/systems/controls.gd:129
+msgid "Clique"
+msgstr "Click"
+
+#: scripts/systems/controls.gd:130
+msgid "Botão direito"
+msgstr "Right button"
+
+#: scripts/systems/controls.gd:131
+msgid "Botão do meio"
+msgstr "Middle button"
+
+#: scripts/systems/controls.gd:132
+msgid "Mouse %d"
+msgstr "Mouse %d"
+
+#: scripts/systems/controls.gd:144
+msgid "L andar · R olhar · %s interagir (segure para servir) · %s descartar · %s correr · %s pausar"
+msgstr "L move · R look · %s interact (hold to pour) · %s discard · %s sprint · %s pause"
+
+#: scripts/systems/controls.gd:147
+msgid "%s andar · Mouse olhar · %s interagir (segure para servir) · %s descartar · %s correr · %s pausar"
+msgstr "%s move · Mouse look · %s interact (hold to pour) · %s discard · %s sprint · %s pause"
+
+#: scripts/systems/tutorial.gd:221
+msgid "Bem-vindo ao seu bar! Ande com o analógico esquerdo e olhe em volta com o direito."
+msgstr "Welcome to your bar! Move with the left stick and look around with the right one."
+
+#: scripts/systems/tutorial.gd:223
+msgid "Bem-vindo ao seu bar! Ande com %s e olhe em volta com o mouse."
+msgstr "Welcome to your bar! Move with %s and look around with the mouse."
+
+#: scripts/systems/tutorial.gd:225
+msgid "Chegou o primeiro freguês. Espere ele sentar no balcão e fazer o pedido."
+msgstr "Your first customer is here. Wait for him to sit at the counter and order."
+
+#: scripts/systems/tutorial.gd:227
+msgid "Ele quer %s. Primeiro pegue um COPO na pilha (%s)."
+msgstr "He wants %s. First take a GLASS from the stack (%s)."
+
+#: scripts/systems/tutorial.gd:229
+msgid "Apoie o copo numa área de PREPARO (%s)."
+msgstr "Set the glass down on a PREP area (%s)."
+
+#: scripts/systems/tutorial.gd:231
+msgid "Agora pegue a garrafa de %s (letra %s, igual à do balão do pedido)."
+msgstr "Now take the %s bottle (letter %s, same as in the order bubble)."
+
+#: scripts/systems/tutorial.gd:233
+msgid "Mire no copo e SEGURE %s até encher."
+msgstr "Aim at the glass and HOLD %s until it's full."
+
+#: scripts/systems/tutorial.gd:235
+msgid "Pronto! Devolva a garrafa no lugar (%s nela) ou aperte %s."
+msgstr "Done! Put the bottle back (%s on its spot) or press %s."
+
+#: scripts/systems/tutorial.gd:237
+msgid "Pegue o copo pronto (%s)."
+msgstr "Take the finished glass (%s)."
+
+#: scripts/systems/tutorial.gd:239
+msgid "Mire no freguês e entregue (%s). Copo certo, freguês certo!"
+msgstr "Aim at the customer and serve (%s). Right glass, right customer!"
+
+#: scripts/systems/tutorial.gd:241
+msgid "Isso! Cada dose enche o BAFÔMETRO. Quanto mais bêbado, mais enrolado o pedido e mais ele paga. Sirva até ele CAPOTAR!"
+msgstr "Nice! Every drink fills the BREATHALYZER. The drunker they get, the more garbled the order and the more they pay. Serve them until they PASS OUT!"
+
+#: scripts/systems/tutorial.gd:243
+msgid "Bêbado fala tudo errado: confie nas pistas do balão (COR, LETRA e SÍMBOLO) e no cardápio na parede."
+msgstr "Drunks say everything wrong: trust the bubble's clues (COLOR, LETTER and SYMBOL) and the menu on the wall."
+
+#: scripts/systems/tutorial.gd:245
+msgid "Freguês com FOME pede salgado da estufa, e isso corta o porre. Agora o bar abriu de verdade: bom turno!"
+msgstr "HUNGRY customers order snacks from the warmer, and that cuts the buzz. Now the bar is really open: have a good shift!"
+
+#: scripts/systems/tutorial.gd:247
+msgid "PRIMEIRO TURNO · %d/%d"
+msgstr "FIRST SHIFT · %d/%d"
+
+#: scenes/bars/boteco.tscn:1109
+msgid "CARDÁPIO"
+msgstr "MENU"
+
+#: scenes/bars/boteco.tscn:1868
+msgid "COZINHA"
+msgstr "KITCHEN"
+
+#: scenes/bars/boteco.tscn:2148
+msgid "ABERTO"
+msgstr "OPEN"
+
+#: scenes/bars/rooftop.tscn:1109
+msgid "ELEVADOR"
+msgstr "ELEVATOR"
+
+#: scenes/bottles/agua.tscn:29
+msgid "ÁGUA"
+msgstr "WATER"
+
+#: scenes/bottles/cerveja.tscn:29
+msgid "CERVEJA"
+msgstr "BEER"
+
+#: scenes/bottles/gin.tscn:29
+msgid "GIN TÔNICA"
+msgstr "GIN & TONIC"
+
+#: scenes/bottles/refrigerante.tscn:29
+msgid "REFRIGERANTE"
+msgstr "SODA"
+
+#: scenes/bottles/vinho.tscn:29
+msgid "VINHO"
+msgstr "WINE"
+
+#: scenes/interactables/cash_register.tscn:35
+msgid "0,00"
+msgstr "0.00"
+
+#: scenes/interactables/glass_stack.tscn:25
+msgid "COPOS"
+msgstr "GLASSES"
+
+#: scenes/interactables/prep_station.tscn:24
+msgid "PREPARO"
+msgstr "PREP"
+
+#: scenes/interactables/sink.tscn:24
+msgid "PIA"
+msgstr "SINK"
+
+#: scenes/bars/boteco.tscn:1120
+msgid "C  Cerveja  R$8"
+msgstr "C  Beer  R$8"
+
+#: scenes/bars/boteco.tscn:1144
+msgid "V  Vinho  R$12"
+msgstr "V  Wine  R$12"
+
+#: scenes/bars/boteco.tscn:1180
+msgid "R  Refrigerante  R$5"
+msgstr "R  Soda  R$5"
+
+#: scenes/bars/boteco.tscn:1228
+msgid "G  Gin Tônica  R$16"
+msgstr "G  Gin & Tonic  R$16"
+
+#: scenes/bars/boteco.tscn:1252
+msgid "A  Água  R$3"
+msgstr "A  Water  R$3"
+
+#: scenes/bars/praia.tscn:1139
+msgid "C  Cerveja  R$12"
+msgstr "C  Beer  R$12"
+
+#: scenes/bars/praia.tscn:1163
+msgid "V  Vinho  R$18"
+msgstr "V  Wine  R$18"
+
+#: scenes/bars/praia.tscn:1199
+msgid "R  Refrigerante  R$8"
+msgstr "R  Soda  R$8"
+
+#: scenes/bars/praia.tscn:1247
+msgid "G  Gin Tônica  R$24"
+msgstr "G  Gin & Tonic  R$24"
+
+#: scenes/bars/praia.tscn:1271
+msgid "A  Água  R$5"
+msgstr "A  Water  R$5"
+
+#: scenes/bars/rooftop.tscn:1759
+msgid "C  Cerveja  R$18"
+msgstr "C  Beer  R$18"
+
+#: scenes/bars/rooftop.tscn:1783
+msgid "V  Vinho  R$26"
+msgstr "V  Wine  R$26"
+
+#: scenes/bars/rooftop.tscn:1819
+msgid "R  Refrigerante  R$11"
+msgstr "R  Soda  R$11"
+
+#: scenes/bars/rooftop.tscn:1867
+msgid "G  Gin Tônica  R$35"
+msgstr "G  Gin & Tonic  R$35"
+
+#: scenes/bars/rooftop.tscn:1891
+msgid "A  Água  R$7"
+msgstr "A  Water  R$7"
