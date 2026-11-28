@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/prep_station.gd" id="1_bua2y"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/prep_mat.glb" id="2_1uion"]
+[ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="3_1k8gt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_27kcx"]
+size = Vector3(0.44, 0.3, 0.32)
+
+[node name="PrepStation" type="Area3D" unique_id=452156300]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_bua2y")
+
+[node name="Mat" parent="." unique_id=169348047 instance=ExtResource("2_1uion")]
+
+[node name="Texto" type="Label3D" parent="." unique_id=1658568411]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 0.016, -0.12)
+pixel_size = 0.0014
+double_sided = false
+modulate = Color(1, 0.76, 0.18, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "PREPARO"
+font = ExtResource("3_1k8gt")
+font_size = 22
+outline_size = 4
+
+[node name="Forma" type="CollisionShape3D" parent="." unique_id=406510805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("BoxShape3D_27kcx")

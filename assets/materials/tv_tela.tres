@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/tv.gdshader" id="1_3cx7b"]
+
+[resource]
+resource_name = "tv_tela"
+render_priority = 0
+shader = ExtResource("1_3cx7b")
+shader_parameter/goal = null
+shader_parameter/crt = 0.0
+shader_parameter/aspect = 1.744186046511628

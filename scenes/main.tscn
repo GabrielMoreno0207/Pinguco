@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" path="res://scenes/bars/boteco.tscn" id="2_sugp2"]
 
-[node name="Main" type="Node"]
-script = ExtResource("1_main")
+[node name="Main" type="Node" unique_id=1541071690]
+script = ExtResource("1_0wfyh")
+
+[node name="World" type="Node3D" parent="." unique_id=1687680654]
+
+[node name="Bar" parent="World" unique_id=279048898 instance=ExtResource("2_sugp2")]

@@ -18,24 +18,9 @@ var warm_at := -1.0
 var _warm_tag: Label3D
 
 
-static func create(index: int) -> PrepStation:
-	var p := PrepStation.new()
-	p.name = "PrepStation%d" % index
-	p._mat = Node3D.new()
-	p.add_child(p._mat)
-	# tapetinho de borracha de bar
-	Mats.box(p._mat, Vector3(0.42, 0.012, 0.3), Vector3(0, 0.006, 0), Color(0.1, 0.32, 0.22), false)
-	for i in 5:
-		Mats.box(p._mat, Vector3(0.38, 0.004, 0.018), Vector3(0, 0.014, -0.11 + i * 0.055), Color(0.15, 0.42, 0.3), false)
-	var lbl := Mats.label3d(p, "PREPARO", Vector3(0, 0.016, -0.12), 22, UiTheme.MUSTARD, 4)
-	lbl.rotation_degrees = Vector3(-90, 180, 0)
-	lbl.pixel_size = 0.0014
-	p.highlight_root = p._mat
-	p.setup_shape(Vector3(0.44, 0.3, 0.32), Vector3(0, 0.12, 0))
-	return p
-
-
 func _ready() -> void:
+	_mat = get_node("Mat") as Node3D
+	highlight_root = _mat
 	_pour_audio = AudioManager.make_loop_player_3d("pour", self)
 
 
@@ -102,7 +87,7 @@ func interact_hold(player: PlayerController, delta: float) -> float:
 	if _pouring_bev != bev:
 		_pouring_bev = bev
 		progress = 0.0
-	progress += delta / maxf(BarProgress.prep_time_of(bev), 0.1)
+	progress += delta / maxf(BarProgress.prep_time_of(bev) * ShiftPerks.mult(&"prep"), 0.1)
 	_pour_time += delta
 	if not _pour_audio.playing:
 		_pour_audio.pitch_scale = 0.9 + bev.prep_time * 0.05

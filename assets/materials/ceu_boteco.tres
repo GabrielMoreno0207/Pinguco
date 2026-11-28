@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ceu.gdshader" id="1_tryhy"]
+
+[resource]
+resource_name = "ceu_boteco"
+shader = ExtResource("1_tryhy")
+shader_parameter/scene = 0

@@ -4,11 +4,14 @@ Comédia em primeira pessoa: você é dono do **Bar do Pinguço** e precisa serv
 até eles capotarem no balcão. Quanto mais bêbado o freguês, mais enrolado fica o pedido, e
 você precisa decifrar o que ele quer pela cor, pela letra, pelo símbolo e pelo contexto.
 
-Protótipo jogável feito em **Godot 4.7 (GDScript)**. Texturas, sons e música são gerados
-proceduralmente no código. As bebidas, os móveis (mesa de bar, sinuca, jukebox, cervejeira),
-a arquitetura de cada ponto e o cenário lá de fora são modelados no **Blender** por script
-(`tools/blender/model_*.py`) e exportados para `assets/models/` (os `.blend` de cada peça
-ficam em `art/blender/`). As malhas dos fregueses e das mãos do jogador são esculpidas por
+Protótipo jogável feito em **Godot 4.7 (GDScript)**. O cenário de cada ponto é uma **cena do
+Godot** (`scenes/bars/boteco.tscn`, `praia.tscn`, `rooftop.tscn`): abra no editor para ver o
+bar montado e mexer nas peças. A `scenes/main.tscn` já traz o boteco dentro. Tudo que aparece
+no cenário (sala, balcões, móveis, decoração, bebidas com rótulo, o mundo lá fora) é modelo
+feito no **Blender** por script (`tools/blender/model_*.py`), exportado para `assets/models/`
+(os `.blend` de cada peça ficam em `art/blender/`). Pisos, paredes, mar, rua, prédios, TV e
+céu são shaders (`assets/shaders/`, com os materiais prontos em `assets/materials/`). Sons e
+música sintetizados continuam gerados em código. As malhas dos fregueses e das mãos do jogador são esculpidas por
 código fora do jogo (`tools/bake_customers.py` e `tools/bake_hands.py`) e ficam gravadas em
 `assets/customers/` e `assets/hands/`. As fontes são duas fontes livres (OFL).
 
@@ -175,8 +178,8 @@ Outras opções: `-- --low` força o modo leve e `-- --high` força o modo compl
   cor de ficha). No HUD ganham detalhes desenhados (espuma, aduelas, gomos, sementes...),
   e a ficha mostra a letra num selinho no canto. Em 3D a borda é exata
   (`Geometry2D.offset_polygon`).
-- **Garrafas por revolução (lathe)**: ombro e gargalo suaves, gerados a partir de um perfil.
-  Os modelos incluem:
+- **Bebidas modeladas no Blender** (`tools/blender/model_drinks.py`): um `.glb` completo por
+  bebida, com ombro e gargalo suaves gerados a partir de um perfil. Os modelos incluem:
   - long neck com tampinha;
   - garrafa de cachaça com rolha;
   - garrafa de vinho com cápsula;
@@ -265,33 +268,51 @@ Outras opções: `-- --low` força o modo leve e `-- --high` força o modo compl
 ## Arquitetura
 
 ```
+scenes/
+  main.tscn                     raiz do jogo, com o boteco em World/Bar (para ver no editor)
+  bars/                         boteco.tscn, praia.tscn, rooftop.tscn: o cenário de cada ponto
+  bottles/                      uma cena por garrafa (modelo + área de clique + plaquinha)
+  interactables/                pia, copos, caixa, preparo, lugar de garrafa, bandejas
 scripts/
-  main.gd                       monta o mundo e controla menu/turno/pausa/resultados
+  main.gd                       põe o bar do ponto atual no mundo e controla menu/turno/pausa
   data/        BeverageData, CustomerProfile (Resources), BarLocations (temas dos pontos)
   systems/     BeverageDatabase*, CustomerDatabase*, GameManager*, AudioManager*,
-               BarProgress* (save: dia, ponto, saldo, melhorias, arrumação),
-               Settings* (opções)  (*autoload)
-               OrderSystem, DrunkennessSystem, CustomerSpawner, ShiftManager
+               BarProgress* (save), Settings* (opções)  (*autoload)
+               OrderSystem, DrunkennessSystem, CustomerSpawner, ShiftManager, BarChallenge
   player/      PlayerController, InteractionSystem, Hands
   interaction/ Interactable (base), BottleDispenser, BottleSlot, CashRegister, GlassStack,
                PrepStation, SnackTray, TrashBin, HeldItem
   customers/   CustomerController, CustomerRig, CustomerHitbox, Seat
-  ui/          HUDController, MainMenu, OptionsPanel, SpeechBubble, StatusTag, BeverageChip, Crosshair, DrunkMeter,
-               StarRow, UiTheme
-  visual/      Mats (toon + contorno, plástico), SymbolShapes, BeverageModels
-  world/       BarBuilder, BarShaders
+  ui/          HUDController, MainMenu, OptionsPanel, SpeechBubble, StatusTag, ...
+  visual/      Mats e ToonKey (materiais cartum pelo nome), SymbolShapes, BeverageModels
+  world/       Bar (aplica o save na cena pronta), Spinner, BarShaders
   tests/       auto_test.gd, bench.gd, gallery.gd
+assets/
+  models/      bar/ interior/ decor/ props/ drinks/ outside/  (.glb do Blender)
+  shaders/     *.gdshader        materials/  *.tres (materiais dos shaders)
 tools/
-  sdf_sculpt.py                 escultura por SDF -> malha (marching cubes, decimação,
-                                regiões de material recortadas, pesos de esqueleto)
-  bake_customers.py             os 6 fregueses; grava assets/customers/<perfil>.bin
-  bake_hands.py                 mãos do jogador; grava assets/hands/hand_r.bin e hand_l.bin
+  blender/     common.py + model_interior, model_decor, model_drinks, model_bars,
+               model_props, model_outside (rodar dentro do Blender)
+  godot/       toon_import.gd (monta o material cartum na importação dos .glb),
+               dump_blender_data.gd (grava o catálogo de bebidas para o Blender)
+  sdf_sculpt.py, bake_customers.py, bake_hands.py   fregueses e mãos (malhas esculpidas)
 ```
 
+- **Mexer no cenário**: abra a cena do ponto em `scenes/bars/` e mova, duplique ou apague os
+  nós. O que cada reforma compra está no nó `Reformas` (escondido: ligue o olho para ver) e
+  as banquetas em `Lugares`. O `Bar` (`scripts/world/bar.gd`) só mostra o que o save já
+  comprou, espalha as banquetas, acerta os preços do cardápio e põe as garrafas no lugar.
+- **Mexer num modelo**: edite a função dele em `tools/blender/model_*.py` e rode o script no
+  Blender; o `.glb` é reimportado e todas as cenas que o usam mudam juntas. Cada peça sai
+  com um material cujo nome descreve o visual (`toon_RRGGBB_r80_e000_o1`, `glass_...`,
+  `flat_...`, `ext_nome`; ver `scripts/visual/toon_key.gd`). Para outra cor numa instância
+  só, ligue *Editable Children* e troque o `material_override` da peça.
 - Os sistemas se comunicam por **sinais**. O HUD escuta `GameManager`, `ShiftManager` e
   `InteractionSystem`, e só os balões acompanham a câmera a cada frame.
 - **Adicionar uma bebida**: inclua um dicionário em `BeverageDatabase.CATALOG` ou salve um
-  `BeverageData` `.tres` em `res://data/beverages/`. O dispenser ocupa sozinho o primeiro
+  `BeverageData` `.tres` em `res://data/beverages/`. Para ela ter modelo com rótulo próprio,
+  rode `tools/godot/dump_blender_data.gd` e depois `tools/blender/model_drinks.py` (sem isso
+  ela usa o modelo de outra bebida com o mesmo recipiente). O dispenser ocupa sozinho o primeiro
   `BottleSlot` livre da geladeira, da prateleira ou da bancada, conforme `station`. Se o
   jogador já tiver arrumado a garrafa, ela vai para o lugar salvo.
 - **Adicionar um freguês**: inclua um perfil em `CustomerDatabase.PROFILES` ou salve um
@@ -319,9 +340,9 @@ tools/
   godot-3d-essentials, godot-physics, godot-ui-control, godot-animation, godot-resources,
   godot-audio, camera-systems, game-feel, game-ui-ux, audio-design, create-game-assets e
   prototype-fast.
-- **Tudo gerado em código** (cenas montadas por scripts, sem `.tscn` complexos). Isso mantém
-  o projeto diffável, sem assets binários, e torna os testes simples. A cena `main.tscn`
-  só tem a raiz.
+- **Cenário em cenas, modelos no Blender**. O bar de cada ponto é um `.tscn` montado com
+  instâncias dos `.glb`, para dar para ver e editar tudo no editor. Fregueses, mãos e a
+  interface continuam montados por código.
 - **Arte**: o cenário usa estilo toon com contorno por casca invertida e cores saturadas.
   Os fregueses usam plástico liso, como bonequinhos de vinil, com malhas esculpidas por
   SDF em vez de primitivas encaixadas. As animações são procedurais (tweens e senoides)
@@ -347,8 +368,7 @@ tools/
   - 3D a 60% da resolução, com o HUD nítido;
   - shading por vértice e piso pré-renderizado em textura.
 
-  Além disso, toda a geometria estática é **mesclada por material** (≈1000 → ≈230 draw
-  calls) e a tesselação se adapta ao tamanho. Resultado: de 3 para ~28 FPS na GT 210. Em
+  Além disso, ao carregar a cena toda a geometria parada é **mesclada por material** e a tesselação se adapta ao tamanho. Resultado: de 3 para ~28 FPS na GT 210. Em
   GPUs modernas, troque o renderer para Forward+ no `project.godot` para ter luzes
   pontuais, sombras, glow e fog.
 
@@ -384,3 +404,25 @@ tools/
   (licenças em `assets/fonts/`).
 - Todo o resto (modelos feitos no Blender por script, shaders, sons e música) foi criado
   para este projeto.
+
+## Garrafas do expediente (roguelike)
+
+Três vezes por expediente o jogo para e aparecem três garrafas na tela, cada uma com um
+efeito escrito, que vale até o bar fechar. Tem garrafa da sorte e do azar, e uma tem que ser
+levada. Com 5% de chance uma delas é o **absinto**: o balcão inteiro pede absinto, uma dose
+leva qualquer freguês a 100% de embriaguez e cada capotado rende um extra.
+
+- Regras e lista de efeitos: `scripts/systems/shift_perks.gd` (para criar um efeito, acrescente uma linha em `PERKS`).
+- Tela de escolha e animação: `scripts/ui/perk_screen.gd`, `absinto_fx.gd`, `neon_rays.gd`.
+- Modelos (Blender, `tools/blender/model_drinks.py`): `perk_sorte.glb`, `perk_azar.glb`, `absinto.glb`.
+- Para testar: `godot --path . -- --perks` (garrafas logo no começo) ou `-- --absinto` (o absinto sempre vem).
+
+## Texturas do cenário de fora
+
+Casas, carros, calçada, árvores e areia usam texturas desenhadas por shader
+(`assets/shaders/textura.gdshader`): reboco, telha, madeira, portão, lataria, calçada,
+folhagem, casca e areia. A peça escolhe a textura e a cor pelo nome do material
+(`tex_reboco_RRGGBB_o1`, ver `scripts/visual/toon_key.gd`); no Blender é `TX("reboco", cor)`.
+Depois de trocar uma peça de `T(...)` para `TX(...)` e reexportar, rode
+`godot --headless --path . res://tools/godot/retexture_scenes.tscn` para as cores trocadas
+por instância nas cenas dos bares ganharem a mesma textura.

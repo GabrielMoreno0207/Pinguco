@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/piso_caquinhos.gdshader" id="1_14ted"]
+
+[resource]
+resource_name = "piso_boteco"
+render_priority = 0
+shader = ExtResource("1_14ted")
+shader_parameter/tile_a = null
+shader_parameter/tile_b = null
+shader_parameter/tile_c = null
+shader_parameter/grout = null
+shader_parameter/scale = null

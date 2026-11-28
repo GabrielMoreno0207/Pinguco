@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/parede.gdshader" id="1_lk33m"]
+
+[resource]
+resource_name = "parede_boteco_nova"
+render_priority = 0
+shader = ExtResource("1_lk33m")
+shader_parameter/tile_a = Color(0.97, 0.98, 0.96, 1)
+shader_parameter/tile_b = Color(0.22, 0.62, 0.78, 1)
+shader_parameter/paint = Color(1, 0.68, 0.36, 1)
+shader_parameter/stripe = Color(0.12, 0.36, 0.6, 1)
+shader_parameter/tile_top = 1.25
+shader_parameter/tile_size = null
+shader_parameter/grime = 0.0

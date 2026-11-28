@@ -24,7 +24,7 @@ ROOT = r"C:/Pinguco"
 sys.path.insert(0, os.path.join(ROOT, "tools", "blender"))
 import common
 importlib.reload(common)
-from common import lathe, loft, tube, box, join, export_glb, preview_material, clear_scene, chaikin, TAU
+from common import lathe, loft, tube, box, join, export_glb, clear_scene, chaikin, TAU, T, GL, FL, EXT, dark, light
 from common import G, gtube, mesh, place, ring_y, fringe, gbox, gcyl, gsphere, grot
 
 OUT = os.path.join(ROOT, "assets", "models", "bar")
@@ -372,23 +372,6 @@ def praia_counter():
     return [top, bamboo, join("rope", ropes), join("wood", wood), awning]
 
 
-# =================================================================== montagem
-
-PREVIEW = {
-    "thatch": ((0.85, 0.68, 0.38), 1, 0, 0.95), "wood": ((0.55, 0.4, 0.24), 1, 0, 0.8),
-    "log": ((0.55, 0.4, 0.24), 1, 0, 0.8), "rope": ((0.85, 0.75, 0.5), 1, 0, 0.9),
-    "bamboo": ((0.8, 0.72, 0.38), 1, 0, 0.6), "trunk": ((0.5, 0.36, 0.22), 1, 0, 0.9),
-    "frond": ((0.25, 0.62, 0.22), 1, 0, 0.7), "coconut": ((0.4, 0.55, 0.18), 1, 0, 0.6),
-    "top": ((0.18, 0.18, 0.2), 1, 0, 0.3), "steel": ((0.2, 0.2, 0.23), 1, 0.8, 0.35), "slat": ((0.55, 0.38, 0.24), 1, 0, 0.7),
-    "slab": ((0.7, 0.7, 0.72), 1, 0, 0.9), "concrete": ((0.62, 0.62, 0.64), 1, 0, 0.9), "glass": ((0.7, 0.9, 1.0), 0.3, 0, 0.05),
-    "dark": ((0.12, 0.12, 0.14), 1, 0, 0.6), "led": ((1.0, 0.3, 0.75), 1, 0, 0.5), "booth": ((0.12, 0.12, 0.15), 1, 0, 0.5),
-    "deck": ((0.08, 0.08, 0.09), 1, 0, 0.5), "vinyl": ((0.05, 0.05, 0.06), 1, 0, 0.3), "speaker": ((0.1, 0.1, 0.12), 1, 0, 0.6),
-    "cone": ((0.3, 0.3, 0.32), 1, 0.5, 0.4), "frame": ((0.9, 0.88, 0.84), 1, 0, 0.6), "cushion": ((0.25, 0.6, 0.65), 1, 0, 0.9),
-    "pillow": ((1.0, 0.45, 0.5), 1, 0, 0.9), "base": ((0.2, 0.2, 0.22), 1, 0.6, 0.4), "box": ((0.3, 0.3, 0.33), 1, 0, 0.8),
-    "plant": ((0.25, 0.55, 0.25), 1, 0, 0.8), "wall": ((0.85, 0.85, 0.82), 1, 0, 0.8), "roof": ((0.4, 0.4, 0.42), 1, 0, 0.8),
-    "door": ((0.75, 0.77, 0.8), 1, 0.8, 0.3), "light": ((0.9, 0.95, 1.0), 1, 0, 0.5), "sign": ((0.08, 0.06, 0.12), 1, 0, 0.5),
-}
-
 MODELS = {
     "rooftop_pergola": rooftop_pergola, "glass_rail": glass_rail, "rooftop_counter": rooftop_counter, "dj_booth": dj_booth,
     "lounge_sofa": lounge_sofa, "bistro_table": bistro_table, "planter": planter, "elevator_hut": elevator_hut,
@@ -402,13 +385,42 @@ SCENES = {
     "praia": ["praia_roof", "post", "bamboo_rail", "palm", "praia_counter"],
 }
 
+# ------------------------------------------------------------------- materiais
+STEEL = T((0.2, 0.2, 0.23), True, 0.35)
+ROPE = T((0.88, 0.78, 0.52), False, 0.9)
+BAMBOO = T((0.82, 0.72, 0.38), True, 0.6)
+THATCH = T((0.86, 0.68, 0.36), True, 0.95)
+BLACK = T((0.1, 0.1, 0.12), True, 0.6)
+# madeiras de cada ponto (BarLocations: wood / wood_dark)
+ROOF_WOOD, ROOF_WOOD_DARK = (0.5, 0.36, 0.24), (0.16, 0.15, 0.17)
+PRAIA_WOOD, PRAIA_WOOD_DARK = (0.78, 0.62, 0.4), (0.55, 0.4, 0.24)
 
-def _paint(objs):
-    for o in objs:
-        key = o.name.split(".")[0].split("_")[-1]
-        if key in PREVIEW:
-            col, a, m, r = PREVIEW[key]
-            preview_material(o, col, a, m, r)
+PAINT = {
+    "rooftop_pergola": {"steel": STEEL, "slat": T((0.58, 0.4, 0.25), True, 0.7), "slab": T((0.72, 0.72, 0.74), True, 0.9)},
+    "glass_rail": {"concrete": T((0.62, 0.62, 0.65), True, 0.9), "glass": GL((0.75, 0.92, 1.0), 0.18), "steel": STEEL},
+    # "@balada": a luz de balada (BarChallenge) acha estes materiais e pinta com a cor do drop
+    "rooftop_counter": {"top": T((0.2, 0.2, 0.23), True, 0.25), "slat": T(ROOF_WOOD, True, 0.7),
+                        "dark": T(ROOF_WOOD_DARK, True, 0.6), "led": T((1.0, 0.3, 0.75), False, 0.5, 3.0, "balada"),
+                        "steel": T((0.75, 0.76, 0.8), False, 0.3)},
+    # os discos giram: são outro modelo (decor/dj_disc), posto pela cena
+    "dj_booth": {"booth": T((0.14, 0.13, 0.18), True, 0.5), "deck": BLACK, "led": T((0.3, 0.9, 1.0), False, 0.5, 3.0, "balada"),
+                 "steel": T((0.7, 0.72, 0.76), True, 0.3), "speaker": BLACK, "cone": T((0.32, 0.32, 0.36), True, 0.4),
+                 "vinyl": None},
+    "lounge_sofa": {"frame": T((0.9, 0.88, 0.84), True, 0.7), "cushion": T((0.2, 0.55, 0.62), True, 0.9),
+                    "pillow": T((0.95, 0.3, 0.65), True, 0.9)},
+    "bistro_table": {"top": T((0.2, 0.2, 0.23), True, 0.3), "base": T((0.75, 0.76, 0.8), True, 0.3)},
+    "planter": {"box": T((0.3, 0.3, 0.34), True, 0.8), "plant": T((0.25, 0.58, 0.28), True, 0.9)},
+    "elevator_hut": {"wall": T((0.85, 0.84, 0.8), True, 0.9), "roof": T((0.4, 0.4, 0.43), True, 0.9), "frame": STEEL,
+                     "door": T((0.78, 0.8, 0.84), True, 0.25), "light": T((0.9, 0.95, 1.0), False, 0.5, 2.5),
+                     "sign": T((0.06, 0.05, 0.1), True, 0.5)},
+    "praia_roof": {"thatch": THATCH, "wood": T((0.6, 0.43, 0.25), True, 0.8)},
+    "post": {"log": T((0.6, 0.43, 0.25), True, 0.8), "rope": ROPE},
+    "bamboo_rail": {"bamboo": BAMBOO, "rope": ROPE},
+    "palm": {"trunk": T((0.52, 0.37, 0.22), True, 0.9), "frond": T((0.24, 0.6, 0.24), False, 0.7),
+             "coconut": T((0.42, 0.55, 0.18), True, 0.6)},
+    "praia_counter": {"top": T(PRAIA_WOOD, True, 0.5), "bamboo": BAMBOO, "rope": ROPE,
+                      "wood": T(PRAIA_WOOD_DARK, True, 0.8), "thatch": THATCH},
+}
 
 
 def _copy_into(objs, pos, yaw=0.0, scale=None):
@@ -447,7 +459,7 @@ def _layout(name, built):
             _copy_into(built["planter"], (x, 0, z), yaw)
         for k in ("glass_rail", "dj_booth", "lounge_sofa", "bistro_table", "planter"):
             for o in built[k]:
-                o.hide_set(True)
+                bpy.data.objects.remove(o, do_unlink=True)
     else:
         posts = [(sx * 6.0, z) for sx in (-1, 1) for z in PRAIA_POST_Z] + [(x, 6.05) for x in PRAIA_FRONT_POST_X]
         for x, z in posts:
@@ -471,26 +483,21 @@ def _layout(name, built):
         for x, z, yaw in PRAIA_PALMS:
             _copy_into(built["palm"], (x, 0, z), yaw)
         for o in built["post"] + built["bamboo_rail"] + built["palm"]:
-            o.hide_set(True)
+            bpy.data.objects.remove(o, do_unlink=True)
 
 
-def build_all():
-    files = []
-    for name, fn in MODELS.items():
-        clear_scene()
-        objs = export_glb(os.path.join(OUT, name + ".glb"), fn())
-        _paint(objs)
-        common.save_copy(os.path.join(BLEND_DIR, name + ".blend"))
-        files.append(name)
+def build_all(only=None):
+    files = common.build_models(MODELS, PAINT, OUT, BLEND_DIR, only)
+    if only:
+        return files
     # um .blend por cenário com as peças montadas
     for scene, names in SCENES.items():
         clear_scene()
         built = {}
         for n in names:
-            objs = common.bake(MODELS[n]())
+            objs = common.built(MODELS, PAINT, n)
             for o in objs:
                 o.name = "%s_%s" % (n, o.name)
-            _paint(objs)
             built[n] = objs
         _layout(scene, built)
         common.showcase_camera(0.0, 1.6, 9.0, 3.0)
@@ -498,4 +505,5 @@ def build_all():
     return files
 
 
-result = build_all()
+if not globals().get("PINGUCO_NO_BUILD"):
+    result = build_all(globals().get("PINGUCO_ONLY"))

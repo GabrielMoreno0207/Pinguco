@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/piso.gdshader" id="1_5npjl"]
+
+[resource]
+resource_name = "piso_praia_novo"
+render_priority = 0
+shader = ExtResource("1_5npjl")
+shader_parameter/pattern = 2
+shader_parameter/col_a = Color(0.72, 0.55, 0.38, 1)
+shader_parameter/col_b = Color(0.64, 0.47, 0.32, 1)
+shader_parameter/grime = 0.0

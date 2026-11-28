@@ -47,6 +47,10 @@ var _hiccup_timer := 6.0
 var _hiccup := 0.0
 var _blink_timer := 2.0
 var _blink := 0.0
+## Piscada em andamento: segundos desde que começou (-1 = olho aberto) e quanto dura.
+var _blink_t := -1.0
+var _blink_len := 0.28
+var _blink_again := false
 var _bang_timer := 3.0
 var _bang := 0.0
 var _fickle_checked := false
@@ -198,6 +202,9 @@ func _enter_thinking() -> void:
 	state = State.THINKING
 	var st := stage()
 	_state_timer = profile.order_delay * (1.0 - 0.18 * st) + _rng.randf_range(0.0, 1.2)
+	if ShiftPerks.absinto_on():
+		_state_timer = minf(_state_timer, 0.8) # hora do absinto: ninguém fica pensando
+		return
 	if _rng.randf() < profile.chatter and bubble_timer <= 0.0:
 		var fav := _pick_beverage()
 		say(_line(profile.chatter_lines).replace("{bebida}", BeverageDatabase.get_beverage(fav).display_name.to_lower()), &"chat", 2.6)
@@ -226,7 +233,11 @@ func _pick_beverage() -> StringName:
 
 ## Com fome, às vezes pede salgado em vez de bebida.
 func _pick_order_item() -> StringName:
+	if ShiftPerks.absinto_on():
+		return ShiftPerks.ABSINTO_ID
 	var foods := BeverageDatabase.food_ids()
+	if ShiftPerks.flag(&"no_food"):
+		foods = []
 	# a larica só bate depois que o freguês já está alegre
 	if not foods.is_empty() and is_hungry() and stage() >= DrunkennessSystem.Stage.TIPSY \
 			and _rng.randf() < 0.3 + (hunger - DrunkennessSystem.HUNGRY_AT) * 1.5:
@@ -244,13 +255,30 @@ func rush_order() -> bool:
 	return true
 
 
+## A garrafa rara foi aberta: larga o que estava pedindo (ou pensando) e pede esta bebida.
+func demand(bev_id: StringName) -> void:
+	match state:
+		State.GREETING, State.THINKING:
+			state = State.THINKING
+			_state_timer = _rng.randf_range(0.2, 0.9)
+			_happy = 1.0
+		State.ORDERING:
+			var order := current_order()
+			if order and order.beverage_id != bev_id:
+				order_system.change_order(self, bev_id)
+				_happy = 1.0
+				_talk = 1.0
+				AudioManager.speak(head_position(), profile.voice_pitch, 3, stage())
+
+
 func is_hungry() -> bool:
 	return hunger >= DrunkennessSystem.HUNGRY_AT
 
 
 func _place_order() -> void:
 	var bev := _pick_order_item()
-	var patience := profile.patience * BarProgress.patience_multiplier() * (1.0 - stage() * 0.08)
+	var patience := profile.patience * BarProgress.patience_multiplier() * (1.0 - stage() * 0.08) \
+		* ShiftPerks.mult(&"patience")
 	var order := order_system.create_order(self, bev, patience)
 	state = State.ORDERING
 	_fickle_checked = false
@@ -356,9 +384,14 @@ func _start_drink(bev: BeverageData) -> void:
 	_drink_glass.scale = Vector3.ONE * 1.4
 	_drink_glass.position = rig.hold_offset()
 	rig.hand_r.add_child(_drink_glass)
-	drunk_level = maxf(0.0, drunk_level + bev.strength * profile.sensitivity)
+	if bev.id == ShiftPerks.ABSINTO_ID:
+		# absinto: 100% de embriaguez numa dose só, não importa quem bebe
+		drunk_level = maxf(drunk_level, profile.tolerance)
+	else:
+		var perk := ShiftPerks.mult(&"strength") if bev.strength > 0.0 else 1.0
+		drunk_level = maxf(0.0, drunk_level + bev.strength * profile.sensitivity * perk)
 	if bev.strength > 0.0:
-		hunger = minf(hunger + profile.hunger_rate * (1.0 + stage() * 0.25), 1.0)
+		hunger = minf(hunger + profile.hunger_rate * (1.0 + stage() * 0.25) * ShiftPerks.mult(&"hunger"), 1.0)
 	else:
 		GameManager.register_sobered(head_position(), false)
 
@@ -411,7 +444,11 @@ func _pass_out() -> void:
 	order_system.cancel(self)
 	bubble_text = ""
 	var msg := _line(profile.pass_out_messages).replace("{nome}", nickname)
-	GameManager.register_pass_out(nickname, msg, PASS_OUT_BONUS + drinks * 2)
+	var bonus := roundi((PASS_OUT_BONUS + drinks * 2) * ShiftPerks.mult(&"passout"))
+	if last_beverage == ShiftPerks.ABSINTO_ID:
+		bonus += ShiftPerks.ABSINTO_BONUS
+		GameManager.feedback.emit("Fada verde! +R$ %d" % bonus, &"good", head_position() + Vector3(0, 0.3, 0))
+	GameManager.register_pass_out(nickname, msg, bonus)
 	var tw := create_tween()
 	tw.tween_property(self, "_slump", 1.0, 1.4).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	get_tree().create_timer(0.75, false).timeout.connect(_on_head_hits_counter)
@@ -488,6 +525,9 @@ func _animate(delta: float) -> void:
 	_bang = maxf(_bang - delta * 2.5, 0.0)
 	_wake_anim = maxf(_wake_anim - delta * 1.5, 0.0)
 	_sit_blend = move_toward(_sit_blend, 1.0 if _seated else 0.0, delta * 3.0)
+	# sentado, o boneco sabe onde está o balcão e não deixa braço nem cabeça atravessar
+	rig.table_top = Bar.COUNTER_TOP if _sit_blend > 0.05 else -1.0
+	rig.table_edge_z = Bar.COUNTER_EDGE_Z
 	if state != State.PASSING_OUT and state != State.ASLEEP:
 		_slump = move_toward(_slump, 0.0, delta * 1.5)
 
@@ -500,11 +540,29 @@ func _animate(delta: float) -> void:
 			AudioManager.play_at("voice_e", head_position(), profile.voice_pitch * 1.6, -2.0)
 
 	# piscar
+	# piscar: a pálpebra DESCE, segura um instante e sobe (bêbado pisca mais devagar);
+	# às vezes vem uma piscada dupla
 	_blink_timer -= delta
-	if _blink_timer <= 0.0:
-		_blink_timer = _rng.randf_range(2.0, 4.5)
-		_blink = 1.0
-	_blink = maxf(_blink - delta * 8.0, 0.0)
+	if _blink_timer <= 0.0 and _blink_t < 0.0:
+		_blink_timer = _rng.randf_range(2.2, 5.0)
+		_blink_t = 0.0
+		_blink_len = 0.26 + st * 0.09
+		_blink_again = _rng.randf() < 0.18
+	if _blink_t >= 0.0:
+		_blink_t += delta
+		var bt := _blink_t / _blink_len
+		if bt >= 1.0:
+			_blink_t = -1.0
+			_blink = 0.0
+			if _blink_again:
+				_blink_again = false
+				_blink_timer = 0.09
+		elif bt < 0.38:
+			_blink = smoothstep(0.0, 1.0, bt / 0.38)
+		elif bt < 0.52:
+			_blink = 1.0
+		else:
+			_blink = 1.0 - smoothstep(0.0, 1.0, (bt - 0.52) / 0.48)
 
 	# --- corpo
 	var sway_amp: float = [0.0, 0.05, 0.1, 0.17][st]
@@ -523,11 +581,17 @@ func _animate(delta: float) -> void:
 		rig.leg_l.rotation.x = w * 0.6
 		rig.leg_r.rotation.x = -w * 0.6
 		rig.set_knees(maxf(-w, 0.0) * 0.7, maxf(w, 0.0) * 0.7)
-		rig.arm_l.rotation = Vector3(-w * 0.5, 0, -0.1)
-		rig.arm_r.rotation = Vector3(w * 0.5, 0, 0.1)
+		# braços balançam contra as pernas, com o cotovelo dobrando mais quando vão à frente
+		var sh_l := Vector3(-w * 0.45, 0, -0.1)
+		var sh_r := Vector3(w * 0.45, 0, 0.1)
+		var el_l := 0.3 + maxf(-w, 0.0) * 0.5
+		var el_r := 0.3 + maxf(w, 0.0) * 0.5
 		rig.position.y = absf(sin(_t * 9.0)) * 0.05
 		if state == State.ANGRY_LEAVING:
-			rig.arm_r.rotation = Vector3(2.8 + sin(_t * 20.0) * 0.3, 0, 0.2) # punho pro alto
+			# punho pro alto, sacudindo
+			sh_r = Vector3(1.75 + sin(_t * 14.0) * 0.12, 0, 0.25)
+			el_r = 1.7 + sin(_t * 14.0 + 0.8) * 0.3
+		rig.pose_arms(sh_l, sh_r, el_l, el_r)
 	else:
 		var leg := lerpf(0.0, 1.25, _sit_blend)
 		rig.leg_l.rotation.x = leg
@@ -538,17 +602,21 @@ func _animate(delta: float) -> void:
 		var arm_l := Vector3(rest, 0, -0.08)
 		var arm_r := Vector3(rest, 0, 0.08)
 		if state == State.DRINKING:
-			var k := sin(clampf(_drink_anim / 1.9, 0, 1) * PI)
-			arm_r = Vector3(lerpf(rest, 2.5, k), 0, lerpf(0.08, -0.45, k))
+			# leva o copo à boca dobrando o cotovelo (o ombro quase não sobe)
+			var k := smoothstep(0.0, 1.0, sin(clampf(_drink_anim / 1.9, 0, 1) * PI))
+			var b := _bend(arm_l)
+			var rest_r := _bend(arm_r)
+			# (o giro em y traz a mão para a frente do rosto, em vez de subir ao lado da cabeça)
+			rig.pose_arms(b[0], Vector3(lerpf(rest_r[0].x, 1.1, k), 0.55 * k, lerpf(0.08, -0.1, k)), b[1], lerpf(rest_r[1], 2.0, k))
 		elif _slump > 0.1:
-			arm_l = Vector3(lerpf(rest, 1.7, _slump), 0, -0.35 * _slump)
-			arm_r = Vector3(lerpf(rest, 1.7, _slump), 0, 0.35 * _slump)
+			# capotou: braços largados em cima do balcão, cotovelos abertos
+			var sx := lerpf(rest * 0.6, 1.2, _slump)
+			var el := lerpf(rest * 0.8, 0.55, _slump)
+			rig.pose_arms(Vector3(sx, 0, -0.4 * _slump), Vector3(sx, 0, 0.4 * _slump), el, el)
 		else:
 			_profile_gestures(arm_l, arm_r, st)
 			_face(st, f)
 			return
-		rig.arm_l.rotation = arm_l
-		rig.arm_r.rotation = arm_r
 	_face(st, f)
 
 
@@ -606,14 +674,24 @@ func _profile_gestures(arm_l: Vector3, arm_r: Vector3, st: int) -> void:
 	if _wake_anim > 0.0:
 		arm_l = Vector3(2.6, 0, -0.6)
 		arm_r = Vector3(2.6, 0, 0.6)
-	rig.arm_l.rotation = rig.arm_l.rotation.lerp(arm_l, 0.25)
-	rig.arm_r.rotation = rig.arm_r.rotation.lerp(arm_r, 0.25)
+	var bl := _bend(arm_l)
+	var br := _bend(arm_r)
+	rig.pose_arms(bl[0], br[0], bl[1], br[1])
+
+
+## Os gestos são escritos como "quanto o braço levanta" (x), como se fosse um braço reto.
+## Aqui isso vira ombro + cotovelo: o ombro faz parte do caminho e o cotovelo dobra o resto,
+## como um braço de gente. Devolve [rotação do ombro, dobra do cotovelo].
+func _bend(arm: Vector3) -> Array:
+	return [Vector3(arm.x * 0.6, arm.y, arm.z), clampf(arm.x * 0.8, 0.15, 2.1)]
 
 
 func _face(st: int, f: float) -> void:
 	var asleep := state == State.ASLEEP or state == State.PASSING_OUT
 	var base_lid: float = [0.0, 0.25, 0.45, 0.62][st]
-	var lid := 1.0 if asleep else clampf(base_lid + _blink + sin(_t * 0.8) * 0.06 * st - _angry * 0.15 - _wake_anim, 0.0, 1.0)
+	# bebendo, fecha os olhos de gosto no meio do gole
+	var sip := 0.75 * sin(clampf(_drink_anim / 1.9, 0, 1) * PI) if state == State.DRINKING and not _eating else 0.0
+	var lid := 1.0 if asleep else clampf(maxf(base_lid, sip) + _blink + sin(_t * 0.8) * 0.06 * st - _angry * 0.15 - _wake_anim, 0.0, 1.0)
 	rig.set_expression(_happy, _angry, f)
 	rig.set_eyelids(lid)
 	# sobrancelhas: bravo = franzidas; bêbado = arqueadas e tortas

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/snack_tray.gd" id="1_gueh1"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/snack_tray_pastel.glb" id="2_sjh6j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r4eh1"]
+size = Vector3(0.3, 0.2, 0.4)
+
+[node name="Snack_pastel" type="Area3D" unique_id=417185584]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_gueh1")
+beverage_id = &"pastel"
+
+[node name="Visual" parent="." unique_id=942429574 instance=ExtResource("2_sjh6j")]
+
+[node name="Forma" type="CollisionShape3D" parent="." unique_id=27233572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_r4eh1")

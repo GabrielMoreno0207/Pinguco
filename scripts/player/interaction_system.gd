@@ -30,6 +30,10 @@ func _physics_process(delta: float) -> void:
 	if not GameManager.can_act():
 		_press_queued = false
 		return
+	if not is_instance_valid(focused):
+		# o que estava na mira sumiu do cenário (a garrafa de absinto, quando a hora acaba)
+		focused = null
+		_holding = false
 	var target := _raycast()
 	if target != focused:
 		if _holding and focused:
@@ -87,6 +91,9 @@ func _raycast() -> Interactable:
 	query.exclude = [_player.get_rid()]
 	var hit := space.intersect_ray(query)
 	if hit.is_empty():
+		return null
+	# um interativo recém-removido ainda pode aparecer no raio por um quadro
+	if not is_instance_valid(hit.collider):
 		return null
 	return hit.collider as Interactable
 

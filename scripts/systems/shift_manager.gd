@@ -23,6 +23,12 @@ func progress() -> float:
 	return 1.0 - time_left / duration
 
 
+## Estica o expediente (garrafa "Relógio Atrasado").
+func add_time(seconds: float) -> void:
+	time_left += seconds
+	duration += seconds
+
+
 func clock_text() -> String:
 	var hours := lerpf(START_HOUR, END_HOUR, progress())
 	var h := int(hours) % 24

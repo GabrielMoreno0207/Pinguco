@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/rua.gdshader" id="1_0r1e1"]
+
+[resource]
+resource_name = "rua"
+render_priority = 0
+shader = ExtResource("1_0r1e1")
+shader_parameter/z_min = 9.2
+shader_parameter/z_max = 15.4
+shader_parameter/cross_x = 3.0

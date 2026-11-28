@@ -3,8 +3,10 @@
 Convenções para exportar ao Godot:
   * metros, origem na base apoiada no chão;
   * a frente do objeto (onde vai o rótulo) olha para -Y no Blender, que vira +Z no Godot;
-  * cada objeto tem o nome do PAPEL dele ("glass", "liquid", "cap"...). O Godot escolhe
-    o material pelo nome, com as cores da bebida ou do bar. Os .glb saem sem materiais.
+  * cada objeto tem o nome do PAPEL dele ("glass", "liquid", "cap"...) e UM material;
+  * o NOME do material descreve o visual do jogo (cartum com contorno, vidro, chapado ou
+    um shader pronto) e o Godot monta o material de verdade a partir dele na importação
+    (scripts/visual/toon_key.gd + tools/godot/toon_import.gd). Ver T(), GL(), FL(), EXT().
 """
 import bpy
 import bmesh
@@ -244,13 +246,16 @@ def bake(objs):
 def export_glb(path, objs):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     objs = bake(objs)
+    for o in objs:
+        if not o.data.materials:
+            raise RuntimeError("%s: peça '%s' sem material (use paint())" % (os.path.basename(path), o.name))
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs:
         o.select_set(True)
     bpy.context.view_layer.objects.active = objs[0]
     bpy.ops.export_scene.gltf(
         filepath=path, export_format="GLB", use_selection=True, export_apply=True,
-        export_materials="NONE", export_yup=True, export_normals=True, export_texcoords=False,
+        export_materials="EXPORT", export_yup=True, export_normals=True, export_texcoords=False,
         export_animations=False, export_cameras=False, export_lights=False)
     _mirror(path)
     return objs
@@ -284,10 +289,75 @@ def showcase_camera(cx, cz, dist, height=None):
         bpy.context.scene.collection.objects.link(lo)
 
 
-def preview_material(obj, color, alpha=1.0, metal=0.0, rough=0.5, emit=0.0):
-    """Só para ver bonito no Blender; o .glb sai sem material."""
-    key = "pv_%s" % obj.name
-    mat = bpy.data.materials.get(key) or bpy.data.materials.new(key)
+# =================================================================== materiais
+# O nome do material é a "chave" que o Godot entende (ver scripts/visual/toon_key.gd):
+#   toon_RRGGBB_r80_e000_o1   cartum: cor, aspereza, brilho próprio (x100), contorno
+#   glass_RRGGBB_a35_o0       vidro: cor, opacidade, contorno
+#   flat_RRGGBB_a100          chapado, sem luz
+#   ext_nome                  material pronto em res://assets/materials/nome.tres
+# No Blender o material é só uma aproximação (Principled) para olhar o modelo.
+
+def _hex(c):
+    return "%02X%02X%02X" % tuple(max(0, min(255, int(math.floor(v * 255.0 + 0.5)))) for v in c[:3])
+
+
+def _tag(tag):
+    return "@" + tag if tag else ""
+
+
+def T(color, outline=True, rough=0.8, emission=0.0, tag=""):
+    """Cartum (igual ao Mats.toon do jogo)."""
+    return "toon_%s_r%d_e%03d_o%d%s" % (_hex(color), round(rough * 100), round(emission * 100), 1 if outline else 0, _tag(tag))
+
+
+def GL(color, alpha=0.35, outline=False, tag="", prio=0):
+    """Vidro. prio = ordem de desenho entre transparências: o que fica DENTRO de outro
+    vidro desenha antes (líquido -1, garrafa 0), senão pisca conforme a câmera mexe."""
+    return "glass_%s_a%d_o%d%s%s" % (_hex(color), round(alpha * 100), 1 if outline else 0,
+                                     "_p%d" % prio if prio else "", _tag(tag))
+
+
+def FL(color, alpha=1.0, tag=""):
+    """Chapado (sem luz): rótulos, símbolos, bandeirinhas."""
+    return "flat_%s_a%d%s" % (_hex(color), round(alpha * 100), _tag(tag))
+
+
+def TX(texture, color, outline=True):
+    """Textura desenhada pelo shader do jogo (assets/shaders/textura.gdshader) na cor dada:
+    reboco, telha, madeira, portao, lataria, calcada, folhagem, casca, areia."""
+    return "tex_%s_%s_o%d" % (texture, _hex(color), 1 if outline else 0)
+
+
+def EXT(name, preview=(0.6, 0.6, 0.6)):
+    """Material pronto do Godot (shader): res://assets/materials/<name>.tres."""
+    _EXT_PREVIEW["ext_" + name] = preview
+    return "ext_" + name
+
+
+_EXT_PREVIEW = {}
+
+
+def _lin(v):
+    return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+
+
+def material(key):
+    """Material do Blender com o nome-chave (criado uma vez só por arquivo)."""
+    mat = bpy.data.materials.get(key)
+    if mat is not None:
+        return mat
+    mat = bpy.data.materials.new(key)
+    kind = key.split("_")[0]
+    opt = {}
+    if kind == "ext":
+        color = _EXT_PREVIEW.get(key, (0.6, 0.6, 0.6))
+    else:
+        parts = key.split("@")[0].split("_")
+        if kind == "tex":  # tex_<textura>_RRGGBB_o1
+            parts = parts[1:]
+        color = tuple(int(parts[1][i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+        opt = {p[0]: float(p[1:]) for p in parts[2:]}
+    alpha = opt.get("a", 100.0) / 100.0
     if hasattr(mat, "use_nodes"):
         try:
             mat.use_nodes = True
@@ -299,18 +369,65 @@ def preview_material(obj, color, alpha=1.0, metal=0.0, rough=0.5, emit=0.0):
         bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
         out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None) or nt.nodes.new("ShaderNodeOutputMaterial")
         nt.links.new(bsdf.outputs[0], out.inputs[0])
-    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    lin = tuple(_lin(v) for v in color)
+    bsdf.inputs["Base Color"].default_value = (*lin, 1.0)
     bsdf.inputs["Alpha"].default_value = alpha
-    bsdf.inputs["Metallic"].default_value = metal
-    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Roughness"].default_value = 0.08 if kind == "glass" else opt.get("r", 60.0) / 100.0
+    emit = opt.get("e", 0.0) / 100.0
+    if kind == "flat":
+        emit = 1.0
     if emit > 0:
-        bsdf.inputs["Emission Color"].default_value = (*color, 1.0)
+        bsdf.inputs["Emission Color"].default_value = (*lin, 1.0)
         bsdf.inputs["Emission Strength"].default_value = emit
     if alpha < 1.0 and hasattr(mat, "surface_render_method"):
         mat.surface_render_method = "BLENDED"
-    mat.diffuse_color = (*color, alpha)
-    obj.data.materials.clear()
-    obj.data.materials.append(mat)
+    mat.diffuse_color = (*lin, alpha)
+    return mat
+
+
+def dark(c, a):
+    """Como Color.darkened do Godot."""
+    return tuple(v * (1.0 - a) for v in c[:3])
+
+
+def light(c, a):
+    """Como Color.lightened do Godot."""
+    return tuple(v + (1.0 - v) * a for v in c[:3])
+
+
+def mix(a, b, t):
+    return tuple(x + (y - x) * t for x, y in zip(a[:3], b[:3]))
+
+
+def paint(objs, table):
+    """Dá a cada peça o material do papel dela. table = {papel: chave}; o papel é o nome
+    do objeto (sem o sufixo .001). Peça sem entrada na tabela é erro."""
+    if not isinstance(objs, (list, tuple)):
+        objs = [objs]
+    out = []
+    for o in objs:
+        role = o.name.split(".")[0]
+        if role not in table:
+            raise KeyError("sem material para a peça '%s' (tabela: %s)" % (role, sorted(table)))
+        if table[role] is None:  # peça que o jogo não usa
+            bpy.data.objects.remove(o, do_unlink=True)
+            continue
+        if o.type != "MESH" or o.modifiers:
+            o = to_mesh_applied(o)
+            o.name = role
+        o.data.materials.clear()
+        o.data.materials.append(material(table[role]))
+        out.append(o)
+    return out
+
+
+def painted(name, objs, key):
+    """Junta as peças num objeto só chamado `name`, com um material."""
+    o = join(name, objs) if isinstance(objs, (list, tuple)) else objs
+    o.name = name
+    o.data.materials.clear()
+    o.data.materials.append(material(key))
+    return o
 
 
 # =================================================================== coordenadas do Godot
@@ -407,3 +524,114 @@ def grot(obj, x=0.0, y=0.0, z=0.0):
     obj.rotation_mode = "XYZ"
     obj.rotation_euler = (math.radians(x), math.radians(-z), math.radians(y))
     return obj
+
+
+# =================================================================== exportar
+
+def build_models(models, tables, out_dir, blend_dir, only=None):
+    """Para cada modelo: monta, pinta (tables[nome] = {papel: chave}; sem tabela = a função
+    já devolve as peças pintadas), exporta o .glb do jogo e salva um .blend só dele."""
+    done = []
+    for name, fn in models.items():
+        if only and name not in only:
+            continue
+        clear_scene()
+        objs = fn()
+        if tables and name in tables:
+            objs = paint(objs, tables[name])
+        export_glb(os.path.join(out_dir, name + ".glb"), objs)
+        save_copy(os.path.join(blend_dir, name + ".blend"))
+        done.append(name)
+    return done
+
+
+def built(models, tables, name):
+    """Peças de um modelo, pintadas e com a geometria no lugar (para montar vitrines)."""
+    objs = models[name]()
+    if tables and name in tables:
+        objs = paint(objs, tables[name])
+    return bake(objs)
+
+
+# =================================================================== mais formas (coordenadas do Godot)
+
+def gcone(name, r0, r1, h, base, seg=16, split=40.0):
+    """Tronco de cone em pé: raio r0 embaixo e r1 em cima, base em `base`."""
+    prof = [(0, 0), (r0, 0), (r1, h), (0, h)] if r1 > 1e-6 else [(0, 0), (r0, 0), (0, h)]
+    o = lathe(name, prof, seg=seg, smooth_it=0, split_deg=split)
+    o.location = G(*base)
+    return o
+
+
+def gtorus(name, R, r, center, seg=24, tube=8):
+    """Rosquinha deitada (eixo y do Godot): R = raio do anel, r = raio do tubo."""
+    prof = [(R + r * math.cos(TAU * i / tube), r * math.sin(TAU * i / tube)) for i in range(tube + 1)]
+    o = lathe(name, prof, seg=seg, smooth_it=0, split_deg=None)
+    o.location = G(*center)
+    return o
+
+
+def grod(name, a, b, r, seg=8):
+    """Vareta reta de `a` até `b`."""
+    return gtube(name, [a, b], r, seg=seg, res=1)
+
+
+def gflat(name, pts, scale=1.0, center=(0, 0, 0), flip_y=True):
+    """Polígono plano no plano xy do Godot, de frente para +z (como o Mats.flat_polygon_mesh
+    do jogo: os pontos vêm com y para baixo, por isso flip_y)."""
+    bm = bmesh.new()
+    s = -1.0 if flip_y else 1.0
+    vs = [bm.verts.new(G(center[0] + x * scale, center[1] + s * y * scale, center[2])) for x, y in pts]
+    f = bm.faces.new(vs)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    if f.normal.y > 0:  # frente = -y do Blender (+z do Godot)
+        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    return _finish(name, bm, None)
+
+
+def sag_points(a, b, sag, n=12):
+    """Pontos de um fio pendurado de `a` a `b` com barriga `sag` (igual ao jogo)."""
+    pts = []
+    for i in range(n + 1):
+        t = i / n
+        pts.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - math.sin(t * math.pi) * sag,
+                    a[2] + (b[2] - a[2]) * t))
+    return pts
+
+
+def gcord(name, a, b, sag, r=0.006, n=12):
+    """Fio pendurado entre dois pontos."""
+    return gtube(name, sag_points(a, b, sag, n), r, seg=6, res=2)
+
+
+def gmove(objs, pos=(0, 0, 0), euler=(0, 0, 0), scale=(1, 1, 1)):
+    """Move um conjunto de peças como se fossem filhas de um nó do Godot em `pos`, com a
+    rotação `euler` (radianos, na ordem do Godot: Y, depois X, depois Z) e a escala dadas.
+    A transformação entra na malha (as peças voltam a ter a origem no zero)."""
+    if not isinstance(objs, (list, tuple)):
+        objs = [objs]
+    conv = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+    rot = Matrix.Rotation(euler[1], 4, "Y") @ Matrix.Rotation(euler[0], 4, "X") @ Matrix.Rotation(euler[2], 4, "Z")
+    godot = Matrix.Translation(Vector(pos)) @ rot @ Matrix.Diagonal((scale[0], scale[1], scale[2], 1.0))
+    m = conv @ godot @ conv.inverted()
+    for o in objs:
+        o.data.transform(m @ o.matrix_basis)
+        o.matrix_basis = Matrix()
+    return objs
+
+
+class Kit:
+    """Junta as peças de um modelo por papel: kit.add("rotulo", chave, peça, ...). No fim,
+    kit.done() devolve um objeto por papel, já com o material."""
+
+    def __init__(self):
+        self.roles = {}
+
+    def add(self, role, key, *objs):
+        entry = self.roles.setdefault(role, [key, []])
+        entry[1].extend(o for o in objs if o is not None)
+        return objs[0] if objs else None
+
+    def done(self):
+        return [painted(role, objs, key) for role, (key, objs) in self.roles.items() if objs]

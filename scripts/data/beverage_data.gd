@@ -4,7 +4,7 @@ extends Resource
 ## Cor, letra e símbolo são pistas redundantes: nenhuma depende só da cor.
 ## Salgados usam o mesmo recurso (category = FOOD): força negativa = deixa o freguês sóbrio.
 
-enum Vessel { BOTTLE, LONGNECK, JAR, CAN, WINE, SQUARE, POT, PLATE }
+enum Vessel { BOTTLE, LONGNECK, JAR, CAN, WINE, SQUARE, POT, PLATE, FLASK }
 enum Category { DRINK, FOOD }
 
 @export var id: StringName = &""
@@ -31,6 +31,9 @@ enum Category { DRINK, FOOD }
 @export var prep_verb: String = "Servindo"
 ## Onde o dispenser fica no cenário: "fridge", "shelf", "counter", "snack".
 @export var station: StringName = &"shelf"
+## Bebida de evento (o absinto da garrafa rara): fica fora do cardápio, das prateleiras e
+## do gosto dos fregueses; só aparece quando o evento dela acontece (ver ShiftPerks).
+@export var special := false
 
 
 func is_food() -> bool:

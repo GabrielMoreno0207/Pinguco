@@ -1,12 +1,15 @@
 class_name Mats
 extends RefCounted
-## Fábrica de materiais cartunescos (toon + contorno por casca invertida) e helpers
-## para montar modelos estilizados a partir de primitivas.
+## Materiais cartunescos do jogo (toon + contorno por casca invertida, vidro, chapado).
+## Os modelos do Blender trazem um material por peça cujo NOME descreve o visual (ver
+## ToonKey); `from_key` devolve sempre a mesma instância para a mesma descrição, para o
+## cenário inteiro dividir materiais (e poder juntar malhas). Também tem helpers de
+## primitivas, usados só no rosto dos fregueses.
 
 static var _cache: Dictionary = {}
 ## Enquanto true, toon() devolve plástico liso sem contorno (estilo dos fregueses).
 static var plastic := false
-static var _outline: StandardMaterial3D
+static var _outline: ShaderMaterial
 static var _highlight: ShaderMaterial
 
 const HIGHLIGHT_SHADER := """
@@ -25,27 +28,67 @@ void fragment() {
 static func toon(color: Color, outline := true, rough := 0.8, emission := 0.0) -> StandardMaterial3D:
 	if plastic:
 		return plastic_mat(color, rough, emission)
-	var key := "%s|%s|%s|%s" % [color.to_html(), outline, rough, emission]
+	return from_key(ToonKey.toon(color, outline, rough, emission))
+
+
+## O material descrito por um nome-chave (ver ToonKey), sempre a mesma instância.
+static func from_key(key: String) -> Material:
 	if _cache.has(key):
 		return _cache[key]
-	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	m.roughness = rough
-	m.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
-	m.specular_mode = BaseMaterial3D.SPECULAR_TOON
-	m.rim_enabled = true
-	m.rim = 0.25
-	m.rim_tint = 0.6
-	if GameManager.low_end:
-		m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
-	if emission > 0.0:
-		m.emission_enabled = true
-		m.emission = color
-		m.emission_energy_multiplier = emission
-	if outline:
-		m.next_pass = outline_mat()
+	var m := ToonKey.make(key, outline_mat())
+	# sombreamento por vértice nas GPUs fracas (só no cartum: vidro e chapado não ganham nada).
+	# Fica de fora o que é liso e brilhante (líquidos, metais, tampas): por vértice, o brilho
+	# deles pula de um vértice para outro e PISCA quando a peça ou a câmera se mexe.
+	if m is StandardMaterial3D and key.begins_with("toon_") and GameManager.low_end \
+			and (m as StandardMaterial3D).roughness >= 0.5:
+		(m as StandardMaterial3D).shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
 	_cache[key] = m
 	return m
+
+
+## Troca os materiais "de nome-chave" de todas as malhas de `root` pelas instâncias
+## compartilhadas (cada .glb importado traz as suas cópias). Devolve os que têm etiqueta
+## ("@balada"...): {etiqueta: [materiais]}.
+static func canonicalize(root: Node) -> Dictionary:
+	var tagged := {}
+	var list: Array[Node] = root.find_children("*", "MeshInstance3D", true, false)
+	if root is MeshInstance3D:
+		list.append(root)
+	for mi: MeshInstance3D in list:
+		if mi.material_override and ToonKey.is_key(mi.material_override.resource_name):
+			mi.material_override = _shared(mi.material_override, tagged)
+			continue
+		if mi.mesh == null or mi.material_override:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var m := surface_material(mi, s)
+			if m and ToonKey.is_key(m.resource_name):
+				var shared := _shared(m, tagged)
+				if shared != m:
+					mi.set_surface_override_material(s, shared)
+	return tagged
+
+
+static func _shared(m: Material, tagged: Dictionary) -> Material:
+	var key := m.resource_name
+	var out := from_key(key)
+	if out == null:
+		return m
+	var tag := ToonKey.tag_of(key)
+	if tag != "":
+		if not tagged.has(tag):
+			tagged[tag] = []
+		if not tagged[tag].has(out):
+			tagged[tag].append(out)
+	return out
+
+
+## O material que a superfície `s` da malha usa de fato.
+static func surface_material(mi: MeshInstance3D, s := 0) -> Material:
+	if mi.material_override:
+		return mi.material_override
+	var m := mi.get_surface_override_material(s)
+	return m if m else mi.mesh.surface_get_material(s)
 
 
 ## Plástico liso de boneco: sombreado suave, brilho especular e sem contorno.
@@ -70,46 +113,17 @@ static func plastic_mat(color: Color, rough := 0.8, emission := 0.0) -> Standard
 	return m
 
 
-static func glass(color: Color, alpha := 0.35, outline := false) -> StandardMaterial3D:
-	var key := "glass|%s|%s|%s" % [color.to_html(), alpha, outline]
-	if _cache.has(key):
-		return _cache[key]
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(color, alpha)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.roughness = 0.05
-	m.metallic_specular = 1.0
-	m.rim_enabled = true
-	m.rim = 0.8
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	if outline:
-		m.next_pass = outline_mat()
-	_cache[key] = m
-	return m
+static func glass(color: Color, alpha := 0.35, outline := false, priority := 0) -> StandardMaterial3D:
+	return from_key(ToonKey.glass(color, alpha, outline, "", priority))
 
 
 static func unshaded(color: Color, transparent := false) -> StandardMaterial3D:
-	var key := "unshaded|%s|%s" % [color.to_html(), transparent]
-	if _cache.has(key):
-		return _cache[key]
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = color
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	if transparent:
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_cache[key] = m
-	return m
+	return from_key(ToonKey.flat(color, color.a if transparent else 1.0))
 
 
-static func outline_mat() -> StandardMaterial3D:
+static func outline_mat() -> ShaderMaterial:
 	if _outline == null:
-		_outline = StandardMaterial3D.new()
-		_outline.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		_outline.albedo_color = Color(0.12, 0.07, 0.05)
-		_outline.cull_mode = BaseMaterial3D.CULL_FRONT
-		_outline.grow = true
-		_outline.grow_amount = 0.012
+		_outline = ToonKey.make_outline()
 	return _outline
 
 
@@ -245,36 +259,6 @@ static func flat_polygon_mesh(points: PackedVector2Array, scale: float) -> Array
 ## Liga/desliga o destaque de interação em todas as malhas de um nó.
 static func set_highlight(root: Node, on: bool) -> void:
 	for child in root.find_children("*", "MeshInstance3D", true, false):
-		if child.has_meta("no_highlight"):
+		if child.has_meta("no_highlight") or String(child.name).begins_with("fx_"):
 			continue
 		(child as MeshInstance3D).material_overlay = highlight() if on else null
-
-
-## Junta as malhas filhas diretas de `node` (mesmo material → uma malha só).
-## Filhos com meta "dynamic" ficam separados (são animados individualmente).
-static func merge_children(node: Node3D) -> void:
-	var groups: Dictionary = {}
-	for c in node.get_children():
-		var mi := c as MeshInstance3D
-		if mi == null or mi.has_meta("dynamic") or mi.mesh == null or mi.material_override == null:
-			continue
-		if not groups.has(mi.material_override):
-			groups[mi.material_override] = []
-		groups[mi.material_override].append(mi)
-	for mat: Material in groups:
-		var list: Array = groups[mat]
-		if list.size() < 2:
-			continue
-		var st := SurfaceTool.new()
-		for mi: MeshInstance3D in list:
-			for surf in mi.mesh.get_surface_count():
-				st.append_from(mi.mesh, surf, mi.transform)
-		var merged := MeshInstance3D.new()
-		merged.mesh = st.commit()
-		merged.material_override = mat
-		if list[0].has_meta("no_highlight"):
-			merged.set_meta("no_highlight", true)
-		node.add_child(merged)
-		for mi: MeshInstance3D in list:
-			node.remove_child(mi)
-			mi.queue_free()

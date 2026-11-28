@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/bottle_slot.gd" id="1_c106a"]
+[ext_resource type="PackedScene" path="res://assets/models/interior/slot_marker.glb" id="2_8443b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b2wlu"]
+size = Vector3(0.2, 0.45, 0.2)
+
+[node name="Slot" type="Area3D" unique_id=2007387742]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_c106a")
+
+[node name="Marker" parent="." unique_id=1031830734 instance=ExtResource("2_8443b")]
+visible = false
+
+[node name="Forma" type="CollisionShape3D" parent="." unique_id=1334980050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_b2wlu")

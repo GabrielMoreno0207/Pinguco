@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/bottle_dispenser.gd" id="1_46wqy"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/cerveja.glb" id="2_h0fs2"]
+[ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="3_y7woy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sb8rs"]
+size = Vector3(0.2, 0.45, 0.2)
+
+[node name="Dispenser_cerveja" type="Area3D" unique_id=1975840792]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_46wqy")
+beverage_id = &"cerveja"
+
+[node name="Model" parent="." unique_id=2022964104 instance=ExtResource("2_h0fs2")]
+
+[node name="Forma" type="CollisionShape3D" parent="." unique_id=804635693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_sb8rs")
+
+[node name="Tag" type="Label3D" parent="." unique_id=1713119798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035, 0.12)
+pixel_size = 0.0015
+double_sided = false
+modulate = Color(1, 0.98, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "CERVEJA"
+font = ExtResource("3_y7woy")
+font_size = 22
+outline_size = 6

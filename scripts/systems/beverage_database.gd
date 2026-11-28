@@ -90,6 +90,15 @@ const CATALOG := [
 		"price": 3, "article": "uma", "station": &"fridge", "prep_verb": "Enchendo de água",
 		"slang": ["aguinha", "uma água pra rebater", "água de torneira", "H2O"],
 	},
+	# ---------------------------------------------------------------- garrafa rara
+	# Só existe durante a "hora do absinto" (ShiftPerks): uma dose derruba qualquer um.
+	{
+		"id": &"absinto", "display_name": "Absinto", "letter": "Z", "symbol": &"star",
+		"color": Color(0.3, 1.0, 0.2), "bottle_color": Color(0.45, 1.0, 0.5),
+		"vessel": BeverageData.Vessel.FLASK, "prep_time": 0.6, "strength": 999.0,
+		"price": 30, "article": "um", "station": &"counter", "prep_verb": "Servindo a fada verde",
+		"slang": ["fada verde", "o verdinho", "o do capeta", "aquele que brilha"], "special": true,
+	},
 	# ---------------------------------------------------------------- salgados (estufa)
 	# Matam a fome e cortam o barato: o freguês fica MAIS sóbrio.
 	{
@@ -136,8 +145,17 @@ func has_beverage(id: StringName) -> bool:
 	return _by_id.has(id)
 
 
-## Tudo do cardápio (bebidas + salgados).
+## Tudo do cardápio (bebidas + salgados). As bebidas de evento ficam de fora.
 func all() -> Array[BeverageData]:
+	var out: Array[BeverageData] = []
+	for b in _ordered:
+		if not b.special:
+			out.append(b)
+	return out
+
+
+## Tudo mesmo, incluindo as bebidas de evento (absinto).
+func everything() -> Array[BeverageData]:
 	return _ordered
 
 
@@ -152,7 +170,7 @@ func foods() -> Array[BeverageData]:
 func _of_category(food: bool) -> Array[BeverageData]:
 	var out: Array[BeverageData] = []
 	for b in _ordered:
-		if b.is_food() == food:
+		if b.is_food() == food and not b.special:
 			out.append(b)
 	return out
 

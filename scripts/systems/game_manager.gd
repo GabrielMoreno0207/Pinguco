@@ -2,8 +2,9 @@ extends Node
 ## GameManager (autoload): estado global da partida, pontuação e eventos de alto nível.
 ## Sistemas emitem eventos aqui; o HUD apenas escuta (não faz polling do estado).
 
-## CLOSED = fora do expediente (anda pelo bar sem fregueses); SHOP = caderninho de investimentos.
-enum State { MENU, PLAYING, PAUSED, RESULTS, CLOSED, SHOP }
+## CLOSED = fora do expediente (anda pelo bar sem fregueses); SHOP = caderninho de investimentos;
+## PERK = escolhendo uma das três garrafas no meio do expediente (ver ShiftPerks).
+enum State { MENU, PLAYING, PAUSED, RESULTS, CLOSED, SHOP, PERK }
 
 signal state_changed(state: State)
 signal stats_changed(stats: Dictionary)
@@ -68,7 +69,7 @@ func set_state(new_state: State) -> void:
 	if state == new_state:
 		return
 	state = new_state
-	get_tree().paused = state == State.PAUSED or state == State.RESULTS or state == State.SHOP
+	get_tree().paused = state in [State.PAUSED, State.RESULTS, State.SHOP, State.PERK]
 	match state:
 		State.PLAYING, State.CLOSED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -104,6 +105,11 @@ func resume() -> void:
 func add_money(amount: int) -> void:
 	stats.money += amount
 	stats_changed.emit(stats)
+
+
+func add_reputation(amount: int) -> void:
+	reputation = clampi(reputation + amount, 0, MAX_REPUTATION)
+	reputation_changed.emit(reputation)
 
 
 func register_correct(amount: int, pos: Vector3) -> void:

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ceu.gdshader" id="1_85ey6"]
+
+[resource]
+resource_name = "ceu_rooftop"
+shader = ExtResource("1_85ey6")
+shader_parameter/scene = 1

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/parede.gdshader" id="1_xnlyg"]
+
+[resource]
+resource_name = "parede_praia"
+render_priority = 0
+shader = ExtResource("1_xnlyg")
+shader_parameter/tile_a = Color(0.95, 0.92, 0.82, 1)
+shader_parameter/tile_b = Color(0.42, 0.78, 0.82, 1)
+shader_parameter/paint = Color(0.98, 0.94, 0.86, 1)
+shader_parameter/stripe = Color(0.15, 0.55, 0.65, 1)
+shader_parameter/tile_top = 1.1
+shader_parameter/tile_size = null
+shader_parameter/grime = 0.6

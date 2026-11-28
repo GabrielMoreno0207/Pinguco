@@ -21,7 +21,7 @@ ROOT = r"C:/Pinguco"
 sys.path.insert(0, os.path.join(ROOT, "tools", "blender"))
 import common
 importlib.reload(common)
-from common import (lathe, loft, join, export_glb, preview_material, clear_scene, chaikin, TAU,
+from common import (lathe, loft, join, export_glb, clear_scene, chaikin, TAU, T, GL, FL, EXT, dark, light, mix,
                     G, gtube, mesh, ring_y, gbox, gcyl, gsphere, grot)
 
 OUT = os.path.join(ROOT, "assets", "models", "props")
@@ -382,67 +382,74 @@ def tv_flat():
     return [join("frame", frame), join("back", back), led, logo, join("bracket", bracket)]
 
 
-# =================================================================== montagem
-
-PREVIEW = {
-    "top": ((1.0, 0.8, 0.1), 1, 0.2, 0.4), "frame": ((0.95, 0.75, 0.1), 1, 0.3, 0.4),
-    "feet": ((0.1, 0.1, 0.1), 1, 0, 0.8), "seat": ((1.0, 0.8, 0.1), 1, 0.2, 0.4), "slat": ((1.0, 0.8, 0.1), 1, 0.2, 0.4),
-    "wood": ((0.4, 0.2, 0.1), 1, 0, 0.5), "legs": ((0.35, 0.18, 0.09), 1, 0, 0.5), "cloth": ((0.1, 0.5, 0.25), 1, 0, 0.9),
-    "pocket": ((0.06, 0.05, 0.05), 1, 0, 0.9), "diamond": ((0.95, 0.92, 0.8), 1, 0, 0.3),
-    "ball_white": ((0.98, 0.97, 0.92), 1, 0, 0.2), "ball_yellow": ((1.0, 0.8, 0.1), 1, 0, 0.2),
-    "ball_blue": ((0.1, 0.25, 0.8), 1, 0, 0.2), "ball_red": ((0.85, 0.1, 0.1), 1, 0, 0.2),
-    "ball_purple": ((0.5, 0.15, 0.6), 1, 0, 0.2), "ball_orange": ((1.0, 0.5, 0.1), 1, 0, 0.2),
-    "ball_green": ((0.1, 0.55, 0.25), 1, 0, 0.2), "ball_maroon": ((0.5, 0.1, 0.1), 1, 0, 0.2),
-    "ball_black": ((0.05, 0.05, 0.06), 1, 0, 0.2), "cue": ((0.9, 0.75, 0.5), 1, 0, 0.5), "cue_butt": ((0.25, 0.12, 0.06), 1, 0, 0.5),
-    "chalk": ((0.2, 0.45, 0.9), 1, 0, 0.8), "shade": ((0.1, 0.45, 0.25), 1, 0.3, 0.4), "inner": ((0.92, 0.95, 1.0), 1, 0, 0.6),
-    "bulb": ((1.0, 0.9, 0.6), 1, 0, 0.5, 4.0), "chain": ((0.7, 0.7, 0.72), 1, 1, 0.3),
-    "body": ((0.85, 0.15, 0.15), 1, 0, 0.5), "chrome": ((0.85, 0.86, 0.9), 1, 1, 0.2),
-    "glow": ((1.0, 0.55, 0.15), 1, 0, 0.5, 3.0), "glow2": ((1.0, 0.3, 0.6), 1, 0, 0.5, 3.0),
-    "glass": ((0.75, 0.9, 1.0), 0.25, 0, 0.05), "record": ((0.05, 0.05, 0.06), 1, 0, 0.3), "label": ((1.0, 0.8, 0.2), 1, 0, 0.5),
-    "panel": ((0.95, 0.9, 0.75), 1, 0, 0.5), "button": ((0.85, 0.15, 0.15), 1, 0, 0.5), "grille": ((0.15, 0.1, 0.08), 1, 0, 0.8),
-    "header": ((0.85, 0.15, 0.15), 1, 0, 0.5), "led": ((0.7, 0.9, 1.0), 1, 0, 0.5, 4.0), "vent": ((0.2, 0.2, 0.22), 1, 0, 0.6),
-    "shelf": ((0.8, 0.82, 0.86), 1, 1, 0.3),
-    "bezel": ((0.1, 0.1, 0.11), 1, 0, 0.4), "knob": ((0.85, 0.85, 0.8), 1, 0.5, 0.3), "antenna": ((0.8, 0.8, 0.85), 1, 1, 0.3),
-    "bracket": ((0.2, 0.2, 0.22), 1, 0.5, 0.5), "back": ((0.12, 0.12, 0.14), 1, 0, 0.6), "logo": ((0.7, 0.7, 0.75), 1, 1, 0.3),
-}
-TV_PREVIEW = {"body": ((0.6, 0.5, 0.4), 1, 0, 0.6), "frame": ((0.06, 0.06, 0.07), 1, 0, 0.4), "led": ((1.0, 0.2, 0.15), 1, 0, 0.5, 4.0),
-              "grille": ((0.2, 0.17, 0.14), 1, 0, 0.8)}
-JUKEBOX_PREVIEW = {"body": ((0.42, 0.2, 0.1), 1, 0, 0.5)}
-
 MODELS = {
     "bar_table": bar_table, "bar_chair": bar_chair, "pool_table": pool_table, "pool_lamp": pool_lamp,
     "jukebox": jukebox, "cervejeira": cervejeira, "tv_crt": tv_crt, "tv_flat": tv_flat,
 }
 
-
-def _paint(objs, model=""):
-    for o in objs:
-        key = o.name.split(".")[0]
-        key = key.split("__")[-1]
-        special = JUKEBOX_PREVIEW if model == "jukebox" else TV_PREVIEW if model.startswith("tv_") else {}
-        spec = special.get(key) or PREVIEW.get(key)
-        if spec:
-            col, alpha, metal, rough = spec[:4]
-            preview_material(o, col, alpha, metal, rough, spec[4] if len(spec) > 4 else 0.0)
+# ------------------------------------------------------------------- materiais
+# Cores do boteco (o ponto original). Nos outros pontos a cena do Godot troca o material
+# das peças que mudam de cor (a cervejeira, a madeira da jukebox...).
+WOOD_DARK = (0.36, 0.19, 0.1)
+RUBBER = T((0.1, 0.1, 0.1), False, 0.9)
+TV_DARK = T((0.1, 0.1, 0.12), True, 0.4)
+TV_METAL = T((0.25, 0.25, 0.28), True, 0.5)
+FRIDGE = (0.85, 0.15, 0.15)
 
 
-def build_all():
-    files = []
-    for name, fn in MODELS.items():
-        clear_scene()
-        objs = export_glb(os.path.join(OUT, name + ".glb"), fn())
-        _paint(objs, name)
-        common.save_copy(os.path.join(BLEND_DIR, name + ".blend"))
-        files.append(name)
+def table_paint(color):
+    """Mesa e cadeira de metal pintado (amarela ou vermelha, de cervejaria)."""
+    return {"top": T(color, True, 0.4), "seat": T(color, True, 0.4), "slat": T(color, True, 0.4),
+            "frame": T(dark(color, 0.25), True, 0.4), "feet": RUBBER}
+
+
+def ball(color):
+    return T(color, False, 0.2)
+
+
+PAINT = {
+    "bar_table": table_paint((1.0, 0.82, 0.1)),
+    "bar_chair": table_paint((1.0, 0.82, 0.1)),
+    "pool_table": {
+        "wood": T(WOOD_DARK, True, 0.5), "legs": T(dark(WOOD_DARK, 0.15), True, 0.5),
+        "cloth": T((0.1, 0.5, 0.25), False, 0.95), "pocket": T((0.05, 0.04, 0.04), False, 0.9),
+        "diamond": T((0.95, 0.92, 0.8), False, 0.3),
+        "ball_white": ball((0.98, 0.97, 0.92)), "ball_yellow": ball((1.0, 0.8, 0.1)), "ball_blue": ball((0.1, 0.25, 0.8)),
+        "ball_red": ball((0.85, 0.1, 0.1)), "ball_purple": ball((0.5, 0.15, 0.6)), "ball_orange": ball((1.0, 0.5, 0.1)),
+        "ball_green": ball((0.1, 0.55, 0.25)), "ball_maroon": ball((0.5, 0.1, 0.1)), "ball_black": ball((0.05, 0.05, 0.06)),
+        "cue": T((0.9, 0.75, 0.5), False, 0.5), "cue_butt": T((0.25, 0.12, 0.06), False, 0.5),
+        "chalk": T((0.2, 0.45, 0.9), False, 0.8)},
+    "pool_lamp": {"shade": T((0.1, 0.42, 0.25), True, 0.4), "inner": T((1.0, 0.95, 0.8), False, 0.5, 0.8),
+                  "bulb": T((1.0, 0.92, 0.7), False, 0.5, 5.0), "chain": T((0.7, 0.7, 0.72), False, 0.3)},
+    "jukebox": {"body": T(mix(WOOD_DARK, (0.55, 0.16, 0.12), 0.5), True, 0.5), "chrome": T((0.86, 0.87, 0.92), True, 0.2),
+                "glow": T((1.0, 0.6, 0.15), False, 0.5, 3.5), "glow2": T((1.0, 0.3, 0.6), False, 0.5, 3.5),
+                "glass": GL((0.85, 0.95, 1.0), 0.2), "record": T((0.05, 0.05, 0.06), False, 0.3),
+                "label": T((1.0, 0.8, 0.2), False, 0.5), "panel": T((0.96, 0.92, 0.78), True, 0.5),
+                "button": T((0.88, 0.16, 0.16), False, 0.4), "grille": T((0.16, 0.1, 0.08), False, 0.8)},
+    "cervejeira": {"body": T(FRIDGE, True, 0.5), "header": T(light(FRIDGE, 0.08), True, 0.5),
+                   "inner": T((0.85, 0.92, 1.0), False, 0.4, 0.35), "shelf": T((0.78, 0.8, 0.85), False, 0.3),
+                   "frame": T((0.84, 0.85, 0.9), True, 0.25), "glass": GL((0.8, 0.95, 1.0), 0.14),
+                   "led": T((0.75, 0.92, 1.0), False, 0.5, 3.0), "vent": T(dark(FRIDGE, 0.45), False, 0.6),
+                   "feet": T((0.12, 0.12, 0.13), False, 0.8)},
+    "tv_crt": {"body": T((0.62, 0.5, 0.38), True, 0.6), "bezel": TV_DARK, "knob": T((0.88, 0.86, 0.8), True, 0.3),
+               "grille": T((0.22, 0.18, 0.14), False, 0.8), "antenna": T((0.82, 0.83, 0.88), False, 0.3),
+               "bracket": TV_METAL},
+    "tv_flat": {"frame": TV_DARK, "back": T((0.14, 0.14, 0.16), True, 0.6), "led": T((1.0, 0.2, 0.15), False, 0.5, 4.0),
+                "logo": T((0.7, 0.7, 0.75), False, 0.3), "bracket": TV_METAL},
+}
+
+
+def build_all(only=None):
+    files = common.build_models(MODELS, PAINT, OUT, BLEND_DIR, only)
+    if only:
+        return files
     # vitrine com tudo lado a lado (a luminária pendurada em cima da sinuca)
     clear_scene()
     spots = {"bar_table": (0.0, 0, 0.0), "bar_chair": (0.0, 0, -0.75), "pool_table": (2.2, 0, 0.0),
              "pool_lamp": (2.2, 2.3, 0.0), "jukebox": (4.2, 0, 0.0), "cervejeira": (5.5, 0, 0.0),
              "tv_crt": (0.0, 2.2, 0.0), "tv_flat": (4.6, 2.6, 0.0)}
-    for name, fn in MODELS.items():
-        objs = common.bake(fn())
-        _paint(objs, name)
-        for o in objs:
+    for name in MODELS:
+        for o in common.built(MODELS, PAINT, name):
             o.name = "%s__%s" % (name, o.name)
             o.location = G(*spots[name])
             if name == "bar_chair":
@@ -452,4 +459,5 @@ def build_all():
     return files
 
 
-result = build_all()
+if not globals().get("PINGUCO_NO_BUILD"):
+    result = build_all(globals().get("PINGUCO_ONLY"))

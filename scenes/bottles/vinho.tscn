@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/bottle_dispenser.gd" id="1_34j0e"]
+[ext_resource type="PackedScene" path="res://assets/models/drinks/vinho.glb" id="2_eo1s2"]
+[ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="3_ovigl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_flkmk"]
+size = Vector3(0.2, 0.45, 0.2)
+
+[node name="Dispenser_vinho" type="Area3D" unique_id=665361045]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_34j0e")
+beverage_id = &"vinho"
+
+[node name="Model" parent="." unique_id=1689746157 instance=ExtResource("2_eo1s2")]
+
+[node name="Forma" type="CollisionShape3D" parent="." unique_id=389922259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_flkmk")
+
+[node name="Tag" type="Label3D" parent="." unique_id=153347960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035, 0.12)
+pixel_size = 0.0015
+double_sided = false
+modulate = Color(1, 0.98, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "VINHO"
+font = ExtResource("3_ovigl")
+font_size = 22
+outline_size = 6
