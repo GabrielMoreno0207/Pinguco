@@ -69,6 +69,10 @@ func _build(bar: Node3D) -> void:
 	# pinheirinho encostado na parede da frente, entre a mesa do meio e a porta (x = 3):
 	# os cantos já têm sinuca (boteco), espreguiçadeiras (praia) e o DJ (rooftop)
 	var tree_pos := Vector3(0.35, 0, front - 0.6)
+	# o ponto pode marcar o lugar na cena (Ambiente_e_Marcadores/MarcaPinheiro)
+	var tree_mark := bar.find_child("MarcaPinheiro", true, false) as Node3D
+	if tree_mark:
+		tree_pos = tree_mark.position
 	_put("christmas_tree", tree_pos)
 	var gifts := [[Vector3(0.38, 0, 0.1), 0.4, Color(0.85, 0.12, 0.12)], [Vector3(-0.35, 0, 0.2), -0.3, Color(0.15, 0.45, 0.75)],
 		[Vector3(0.1, 0, 0.42), 0.9, Color(0.1, 0.5, 0.22)]]
@@ -79,8 +83,12 @@ func _build(bar: Node3D) -> void:
 		if mi:
 			mi.material_override = Mats.toon(g[2])
 	# guirlanda na parede da direita, ao lado do cartaz (perto da porta a parede tem vão)
-	var wreath_z := (poster.position.z if poster else 3.5) - 1.05
-	_put("wreath", Vector3(side - 0.05, 1.95, wreath_z), -PI / 2)
+	var wreath_mark := bar.find_child("MarcaGuirlanda", true, false) as Node3D
+	if wreath_mark:
+		_put("wreath", wreath_mark.position, wreath_mark.rotation.y)
+	else:
+		var wreath_z := (poster.position.z if poster else 3.5) - 1.05
+		_put("wreath", Vector3(side - 0.05, 1.95, wreath_z), -PI / 2)
 	# gorro de Papai Noel esquecido na ponta do balcão
 	_put("santa_hat", Vector3(-3.55, Bar.COUNTER_TOP, 0.05), 0.6, 0.9)
 	Mats.canonicalize(self)

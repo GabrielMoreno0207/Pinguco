@@ -82,7 +82,7 @@ var layout: Dictionary = {} # bev id -> slot id
 ## O primeiro turno guiado já foi feito (ou pulado).
 var tutorial_done := false
 ## Recordes dos minijogos do bar fechado: &"sinuca" (menos tacadas), &"dardos" e
-## &"limoes" (mais pontos). Valem para todos os pontos.
+## &"limoes" (mais pontos), &"poquer" (mais fichas). Valem para todos os pontos.
 var records: Dictionary = {}
 
 ## Os testes apontam para outro arquivo para não mexer no save do jogador.
@@ -95,6 +95,11 @@ func _ready() -> void:
 	_ephemeral = args.has("--autotest") or args.has("--bench") or args.has("--gallery")
 	if not _ephemeral:
 		_load()
+	# desenvolvimento: --so=<ponto> abre direto nesse ponto, sem gravar nada no save
+	for a in args:
+		if a.begins_with("--so=") and BarLocations.ORDER.has(StringName(a.substr(5))):
+			location = StringName(a.substr(5))
+			_ephemeral = true
 
 
 func loc() -> Dictionary:

@@ -12,7 +12,7 @@ signal stats_changed(stats: Dictionary)
 signal feedback(text: String, kind: StringName, world_pos: Vector3)
 signal customer_passed_out(customer_name: String, message: String)
 signal reputation_changed(value: int)
-## Um ponto de minijogo do bar fechado foi usado (&"sinuca", &"dardos", &"limoes").
+## Um ponto de minijogo do bar fechado foi usado (&"sinuca", &"dardos", &"limoes", &"poquer").
 signal minigame_requested(kind: StringName)
 
 const MAX_REPUTATION := 5

@@ -172,7 +172,7 @@ func _start() -> void:
 
 ## Bola número n (0 = branca), virada ao acaso (o número aparece em ângulos diferentes).
 func _add_ball(p: Vector2, n: int) -> void:
-	var node := model("minigames/pool_ball_%d" % n)
+	var node: Node3D = PoolBall.make(n, R)
 	node.position = Vector3(p.x, BALL_Y, p.y)
 	node.basis = Basis(Quaternion.from_euler(Vector3(randf() * TAU, randf() * TAU, randf() * TAU)))
 	world.add_child(node)

@@ -625,7 +625,196 @@ def city_ground():
     return out
 
 
+# =================================================================== salão de jogos e troféus
+
+GOLD = (1.0, 0.78, 0.2)
+SILVER = (0.8, 0.83, 0.88)
+BRONZE = (0.78, 0.47, 0.22)
+CHALK = (0.16, 0.22, 0.18)
+
+
+def _cup(x, y, z, s):
+    """Taça com alças (base em y). Devolve (taça, alças)."""
+    cup = lathe("cup", [(0, 0), (0.05 * s, 0), (0.05 * s, 0.012 * s), (0.016 * s, 0.03 * s), (0.013 * s, 0.1 * s),
+                        (0.03 * s, 0.12 * s), (0.068 * s, 0.16 * s), (0.084 * s, 0.215 * s), (0.078 * s, 0.215 * s),
+                        (0.058 * s, 0.165 * s), (0, 0.15 * s)], seg=20, smooth_it=1)
+    cup.location = G(x, y, z)
+    handles = [gtube("h", [(x + k * 0.075 * s, y + 0.2 * s, z), (x + k * 0.115 * s, y + 0.195 * s, z),
+                           (x + k * 0.112 * s, y + 0.15 * s, z), (x + k * 0.05 * s, y + 0.135 * s, z)], 0.006 * s, seg=6, res=6)
+               for k in (-1, 1)]
+    return [cup], handles
+
+
+def _column_trophy(x, y, z, s):
+    """Troféu de coluna com a bola no alto (base de mármore, coluna e bola)."""
+    base = [gbox("base", (0.11 * s, 0.05 * s, 0.09 * s), (x, y + 0.025 * s, z), bevel=0.006),
+            gbox("base2", (0.08 * s, 0.035 * s, 0.065 * s), (x, y + 0.067 * s, z), bevel=0.005)]
+    col = [gcyl("col", 0.018 * s, 0.17 * s, (x, y + 0.085 * s, z), seg=10)]
+    ball = [gsphere("ball", 0.045 * s, (x, y + 0.3 * s, z), seg=14)]
+    return base, col, ball
+
+
+def trophy_shelf():
+    """Estante de troféus de parede: painel de madeira com plaqueta de latão no alto (o texto
+    "CAMPEÕES DO BAIRRO" é Label3D na cena) e duas prateleiras cheias de taças, troféus de
+    coluna e uma medalha pendurada. Origem no centro do painel; olha para +z; 1.5 x 1.0 m."""
+    wood = [gbox("panel", (1.5, 1.0, 0.03), (0, 0, 0.015), bevel=0.01)]
+    for y in (-0.42, -0.02):
+        wood.append(gbox("shelf", (1.44, 0.03, 0.22), (0, y, 0.13), bevel=0.006))
+        for x in (-0.66, 0.66):
+            wood.append(gbox("bracket", (0.03, 0.08, 0.16), (x, y - 0.05, 0.1)))
+    plate = [gbox("plate", (0.95, 0.13, 0.012), (0, 0.38, 0.036), bevel=0.004)]
+    gold, silver, bronze, marble = [], [], [], []
+    # prateleira de baixo: taças grandes
+    for x, s, metal in ((-0.48, 1.25, gold), (-0.12, 1.6, gold), (0.24, 1.15, silver), (0.55, 0.95, bronze)):
+        c, h = _cup(x, -0.405, 0.13, s)
+        metal += c + h
+    # prateleira de cima: troféus de coluna e taça pequena
+    for x, s, metal in ((-0.52, 0.8, gold), (-0.25, 0.9, silver), (0.3, 0.85, gold)):  # abaixo da plaqueta
+        b, col, ball = _column_trophy(x, -0.005, 0.13, s)
+        marble += b
+        metal += col + ball
+    c, h = _cup(0.02, -0.005, 0.13, 0.9)
+    bronze += c + h
+    # medalha pendurada na ponta da prateleira, com fita
+    ribbon = [gflat("ribbon", [(-0.025, 0.0), (0.025, 0.0), (0.012, -0.12), (-0.012, -0.12)], 1.0, (0.58, -0.04, 0.245), flip_y=False)]
+    medal = [facing_z(gcyl("medal", 0.035, 0.008, (0, -0.004, 0), seg=18), (0.58, -0.2, 0.25))]
+    gold += medal
+    return [painted("wood", wood, T(WOOD_DARK)), painted("plate", plate, T((0.85, 0.66, 0.3), True, 0.35)),
+            painted("gold", gold, T(GOLD, True, 0.35)), painted("silver", silver, T(SILVER, True, 0.3)),
+            painted("bronze", bronze, T(BRONZE, True, 0.4)), painted("marble", marble, T((0.18, 0.16, 0.2))),
+            painted("ribbon", ribbon, FL((0.1, 0.45, 0.25)))]
+
+
+def cue_rack():
+    """Porta-tacos de parede: painel com cinco tacos em pé (pontas em cima, presos numa barra
+    com encaixes), o apoio dos cabos embaixo e dois gizes azuis. Origem no centro; olha
+    para +z; 0.6 x 1.4 m."""
+    wood = [gbox("panel", (0.6, 1.4, 0.025), (0, 0, 0.0125), bevel=0.008),
+            gbox("bar", (0.56, 0.05, 0.07), (0, 0.45, 0.06), bevel=0.008),
+            gbox("tray", (0.56, 0.05, 0.1), (0, -0.62, 0.075), bevel=0.008)]
+    shafts, butts, tips = [], [], []
+    for i in range(5):
+        x = -0.22 + i * 0.11
+        # cones em pé (curva na vertical sai achatada no Blender)
+        shafts.append(gcone("shaft", 0.0085, 0.0068, 0.78, (x, -0.12, 0.07), seg=10))
+        butts.append(gcone("butt", 0.014, 0.0085, 0.48, (x, -0.6, 0.07), seg=12))
+        tips.append(gcone("tip", 0.0068, 0.0064, 0.016, (x, 0.66, 0.07), seg=10))
+    chalk = [gbox("chalk", (0.022, 0.022, 0.022), (x, -0.584, 0.1)) for x in (0.18, 0.22)]
+    return [painted("wood", wood, T(WOOD)), painted("shaft", shafts, T((0.95, 0.85, 0.62), True, 0.4)),
+            painted("butt", butts, T((0.28, 0.12, 0.06), True, 0.35)), painted("tip", tips + chalk, T((0.2, 0.42, 0.85), False))]
+
+
+def dart_scoreboard():
+    """Placar de giz dos dardos: lousa com moldura e a canaleta do giz (os números são
+    Label3D na cena). Origem no centro; olha para +z; 0.55 x 0.7 m."""
+    frame = [gbox("frame", (0.55, 0.7, 0.03), (0, 0, 0.015), bevel=0.008),
+             gbox("tray", (0.5, 0.025, 0.05), (0, -0.36, 0.035), bevel=0.004)]
+    board = [gbox("board", (0.47, 0.62, 0.01), (0, 0.0, 0.032))]
+    chalk = [grod("chalk", (-0.1, -0.338, 0.045), (0.0, -0.338, 0.045), 0.006, seg=6)]
+    return [painted("frame", frame, T(WOOD)), painted("board", board, T(CHALK, False, 0.95)),
+            painted("chalk", chalk, T(WHITE, False))]
+
+
+def framed_jersey():
+    """Camisa de time emoldurada (o número é Label3D na cena). Origem no centro; olha para
+    +z; 0.62 x 0.78 m."""
+    frame = [gbox("frame", (0.62, 0.78, 0.035), (0, 0, 0.0175), bevel=0.01)]
+    back = [gbox("back", (0.54, 0.7, 0.01), (0, 0, 0.036))]
+    shirt = [gflat("shirt", [(-0.13, 0.25), (-0.05, 0.27), (0.0, 0.24), (0.05, 0.27), (0.13, 0.25), (0.24, 0.15),
+                             (0.19, 0.08), (0.14, 0.12), (0.14, -0.27), (-0.14, -0.27), (-0.14, 0.12), (-0.19, 0.08),
+                             (-0.24, 0.15)], 1.0, (0, 0.02, 0.043), flip_y=False)]
+    trim = [gflat("collar", [(-0.05, 0.27), (0.0, 0.2), (0.05, 0.27), (0.0, 0.235)], 1.0, (0, 0.02, 0.046), flip_y=False),
+            gflat("sleeve_l", [(-0.24, 0.15), (-0.215, 0.12), (-0.165, 0.05), (-0.19, 0.08)], 1.0, (0, 0.02, 0.046), flip_y=False),
+            gflat("sleeve_r", [(0.24, 0.15), (0.19, 0.08), (0.165, 0.05), (0.215, 0.12)], 1.0, (0, 0.02, 0.046), flip_y=False)]
+    return [painted("frame", frame, T(WOOD_DARK)), painted("back", back, T((0.9, 0.88, 0.8), False)),
+            painted("shirt", shirt, T((1.0, 0.82, 0.1), False)), painted("trim", trim, T((0.1, 0.5, 0.25), False))]
+
+
+def barrel_table():
+    """Barril de chope usado de mesa alta, com tampo redondo de madeira. Origem no chão; 1.05 m."""
+    prof = [(0, 0), (0.26, 0), (0.29, 0.2), (0.305, 0.47), (0.29, 0.74), (0.26, 0.95), (0, 0.95)]
+    barrel = lathe("barrel", prof, seg=24, smooth_it=1)
+    hoops = [gtorus("hoop", r, 0.012, (0, y, 0), seg=28, tube=6) for r, y in ((0.272, 0.1), (0.3, 0.32), (0.3, 0.62), (0.272, 0.85))]
+    top = [gcyl("top", 0.4, 0.05, (0, 0.95, 0), seg=28, bevel=0.2)]
+    return [painted("barrel", barrel, T(WOOD)), painted("hoop", hoops, T((0.25, 0.24, 0.26), True, 0.5)),
+            painted("top", top, T(WOOD_DARK))]
+
+
+def wall_ledge():
+    """Balcão de encosto preso na parede (para beber em pé), 2 m ao longo de x, tampo a
+    1.05 m e mãos-francesas. Origem no chão, rente à parede; o tampo sai para +z."""
+    top = [gbox("top", (2.0, 0.045, 0.32), (0, 1.03, 0.16), bevel=0.01)]
+    brackets = []
+    for x in (-0.85, 0.0, 0.85):
+        brackets.append(gbox("arm", (0.03, 0.03, 0.26), (x, 0.99, 0.13)))
+        brackets.append(grod("brace", (x, 0.75, 0.01), (x, 0.99, 0.24), 0.012, seg=6))
+    rail = [grod("rail", (-0.95, 0.22, 0.2), (0.95, 0.22, 0.2), 0.015, seg=8)]
+    rail += [grod("leg", (x, 0.0, 0.01), (x, 0.22, 0.2), 0.012, seg=6) for x in (-0.95, 0.95)]
+    return [painted("top", top, T(WOOD)), painted("metal", brackets + rail, T((0.25, 0.24, 0.26), True, 0.5))]
+
+
+FELT = (0.07, 0.4, 0.22)
+LEATHER = (0.09, 0.08, 0.1)
+CHIP_COLORS = [(0.85, 0.15, 0.15), (0.15, 0.35, 0.85), (0.08, 0.08, 0.1), (0.95, 0.93, 0.86), (0.1, 0.55, 0.3)]
+
+
+def _oval(o, sx, sz):
+    """Achata uma peça redonda (eixo y) em oval: sx em x e sz em z do Godot."""
+    o.scale = (sx, sz, 1.0)
+    return o
+
+
+def poker_table():
+    """Mesa de pôquer oval (1.9 x 1.2 m, tampo a 0.78): feltro verde, borda acolchoada de
+    couro preto, saia de madeira, pé central. Em cima: o baralho, o botão do dealer e as
+    pilhas de fichas na frente de cada lugar. Origem no chão, no centro."""
+    sx, sz = 1.58, 1.0
+    rim = _oval(gtorus("rim", 0.56, 0.065, (0, 0.76, 0), seg=48, tube=10), sx, sz)
+    felt = _oval(gcyl("felt", 0.53, 0.02, (0, 0.735, 0), seg=48, bevel=0.0), sx, sz)
+    rail = _oval(gcyl("rail", 0.6, 0.012, (0, 0.735, 0), seg=48, bevel=0.0), sx, sz)
+    apron = _oval(gcyl("apron", 0.6, 0.09, (0, 0.645, 0), seg=48), sx, sz)
+    post = gcone("post", 0.1, 0.075, 0.6, (0, 0.05, 0), seg=16)
+    foot = _oval(gcyl("foot", 0.32, 0.05, (0, 0, 0), seg=32), 1.3, 1.0)
+    # linha dourada do feltro (onde se aposta)
+    line = _oval(gtorus("line", 0.36, 0.004, (0, 0.756, 0), seg=48, tube=4), sx, sz)
+    chips = {i: [] for i in range(len(CHIP_COLORS))}
+    rnd = random.Random(7)
+    seats = [(-0.62, 0.0), (-0.3, 0.33), (0.3, 0.33), (0.62, 0.0), (0.3, -0.33), (-0.3, -0.33)]
+    for k, (x, z) in enumerate(seats):
+        for st in range(rnd.randint(1, 3)):
+            ox, oz = x + (st - 1) * 0.05, z * 0.92
+            ci = (k + st) % len(CHIP_COLORS)
+            n = rnd.randint(3, 9)
+            chips[ci].append(gcyl("chip", 0.02, 0.0045 * n, (ox, 0.756, oz), seg=14, bevel=0.15))
+    deck = [gbox("deck", (0.063, 0.02, 0.088), (0.12, 0.766, -0.02), bevel=0.003)]
+    grot(deck[0], y=18)
+    button = [gcyl("button", 0.025, 0.008, (-0.12, 0.756, 0.05), seg=16, bevel=0.2)]
+    out = [painted("felt", felt, T(FELT, False, 0.95)), painted("line", line, FL((0.85, 0.72, 0.35))),
+           painted("rim", rim, T(LEATHER, True, 0.5)), painted("wood", [apron, rail, foot], T(WOOD_DARK)),
+           painted("metal", post, T((0.25, 0.24, 0.26), True, 0.5)),
+           painted("deck", deck, T((0.12, 0.42, 0.3), False)), painted("button", button, T(WHITE, False))]
+    for i, objs in chips.items():
+        if objs:
+            out.append(painted("chips_%d" % i, objs, T(CHIP_COLORS[i], False, 0.5)))
+    return out
+
+
+def poker_chair():
+    """Cadeira da mesa de pôquer: assento e encosto estofados de couro, pés de metal.
+    Origem no chão; quem senta olha para -z (a cena gira para a mesa)."""
+    seat = [gbox("seat", (0.46, 0.08, 0.44), (0, 0.48, 0), bevel=0.03)]
+    back = gbox("back", (0.44, 0.42, 0.07), (0, 0.78, 0.2), bevel=0.03)
+    grot(back, x=-8)
+    legs = [gcone("leg", 0.018, 0.015, 0.44, (x, 0, z), seg=8) for x in (-0.19, 0.19) for z in (-0.18, 0.18)]
+    posts = [gbox("post", (0.03, 0.16, 0.03), (x, 0.58, 0.19)) for x in (-0.17, 0.17)]
+    return [painted("leather", seat + [back], T(LEATHER, True, 0.45)), painted("metal", legs + posts, T((0.7, 0.7, 0.74), True, 0.3))]
+
+
 MODELS = {
+    "trophy_shelf": trophy_shelf, "cue_rack": cue_rack, "dart_scoreboard": dart_scoreboard,
+    "framed_jersey": framed_jersey, "barrel_table": barrel_table, "wall_ledge": wall_ledge,
+    "poker_table": poker_table, "poker_chair": poker_chair,
     "sign_board": sign_board, "poster_2": poster_2, "poster_3": poster_3, "calendar": calendar,
     "wall_clock": wall_clock, "clock_hand_hour": clock_hand_hour, "clock_hand_minute": clock_hand_minute,
     "bead_curtain": bead_curtain, "pennant": pennant, "picture_frame": picture_frame, "neon_board": neon_board,

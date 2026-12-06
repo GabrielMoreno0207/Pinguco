@@ -586,6 +586,43 @@ func _run() -> void:
 			"corta-limão: limão que cai inteiro tira vida e acaba a partida (recorde %d)" % limes.score)
 		limes.close()
 		await wait(0.2)
+	# pôquer (a mesa fica no rooftop; a tela abre igual em qualquer ponto)
+	var ph := func(cards: Array) -> int:
+		var typed: Array[int] = []
+		typed.assign(cards)
+		return PokerGame.evaluate(typed)[0]
+	# carta = valor * 4 + naipe (valor 0 = 2 ... 12 = A)
+	check(ph.call([48, 44, 40, 36, 32]) == 250 and ph.call([0, 5, 8, 12, 48]) == 4 and ph.call([1, 5, 9, 13, 49]) == 50,
+		"pôquer: royal flush, sequência com ás embaixo e straight flush")
+	check(ph.call([36, 37, 0, 9, 22]) == 1 and ph.call([28, 29, 0, 9, 22]) == 0 and ph.call([0, 1, 4, 5, 6]) == 9
+		and ph.call([0, 1, 2, 3, 6]) == 25 and ph.call([0, 1, 5, 6, 40]) == 2,
+		"pôquer: par de valetes paga e par de nove não; full house, quadra e dois pares")
+	main.open_minigame(&"poquer")
+	await wait(0.3)
+	var poker := main.minigame as PokerGame
+	check(poker != null and poker.chips == PokerGame.START_CHIPS - PokerGame.BET, "pôquer abre e cobra a primeira mão")
+	if poker:
+		poker.next_delay = 0.1
+		await _wait_for(func() -> bool: return poker.phase == &"hold", 3.0)
+		poker.toggle_hold(0)
+		poker.toggle_hold(2)
+		check(poker.held == [true, false, true, false, false], "pôquer: clicar segura a carta")
+		await wait(0.2)
+		await shot("19_poquer")
+		var kept := [poker.hand[0], poker.hand[2]]
+		poker.draw_cards()
+		await _wait_for(func() -> bool: return poker.phase == &"result", 3.0)
+		check(poker.hand[0] == kept[0] and poker.hand[2] == kept[1] and poker.hands_played == 1,
+			"pôquer: a troca mantém as cartas seguras")
+		await shot("19b_poquer_troca")
+		while poker.running:
+			await _wait_for(func() -> bool: return poker.phase == &"hold" or not poker.running, 3.0)
+			poker.draw_cards()
+			await wait(0.05)
+		check(poker.hands_played <= PokerGame.HANDS and BarProgress.records.has(&"poquer"),
+			"pôquer: a partida acaba e guarda o recorde (%d fichas em %d mãos)" % [poker.chips, poker.hands_played])
+		poker.close()
+		await wait(0.2)
 	check(GameManager.is_closed(), "depois dos minijogos o bar continua fechado")
 
 	# ---------------------------------------------------------------- reformas e mudança de ponto
@@ -758,6 +795,8 @@ func _run() -> void:
 			check(ok, "%s %s: monta com %d banquetas e todas as garrafas" % [loc_id, "reformado" if full else "original", b.seats.size()])
 			check(b.has_jukebox == full, "%s %s: jukebox %s" % [loc_id, "reformado" if full else "original",
 				"instalada" if full else "ainda não"])
+			if loc_id == &"rooftop":
+				check(b.find_child("Minijogo_poquer", true, false) != null, "rooftop: tem a mesa de pôquer")
 			if shots:
 				player.global_position = Vector3(0, 0.05, -1.0)
 				_aim_at(player, Vector3(0, 1.4, 4.5))

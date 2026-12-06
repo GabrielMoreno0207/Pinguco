@@ -1,22 +1,24 @@
 class_name MinigameSpot
 extends Interactable
 ## Onde se começa um minijogo com o bar fechado: a mesa de sinuca, o alvo de dardos na
-## parede e a tábua de limões da bancada. No expediente não responde (tem freguês esperando).
+## parede, a tábua de limões da bancada e a mesa de pôquer (rooftop). No expediente não
+## responde (tem freguês esperando).
 ## Montado por MinigameSpot.place_all (chamado no Bar.setup).
 
-const NAMES := {&"sinuca": "Jogar sinuca", &"dardos": "Jogar dardos", &"limoes": "Cortar limões (minijogo)"}
+const NAMES := {&"sinuca": "Jogar sinuca", &"dardos": "Jogar dardos", &"limoes": "Cortar limões (minijogo)",
+	&"poquer": "Jogar pôquer"}
 ## Alvo de dardos de cada ponto: posição do centro, para onde ele olha (giro em y) e se fica
 ## num pedestal (onde não há parede boa: a praia é aberta e o rooftop tem parapeito de vidro).
 const DARTBOARD := {
-	&"boteco": [Vector3(-5.95, 1.73, 0.45), PI / 2, false],
+	&"boteco": [Vector3(-5.95, 1.73, 3.1), PI / 2, false], # parede do salão, ao lado do placar
 	&"praia": [Vector3(-5.2, 1.73, 0.15), PI / 2, true],
 	&"rooftop": [Vector3(5.3, 1.73, 1.6), -PI / 2, true],
 }
 
 ## Placa que flutua sobre o ponto com o bar fechado, para achar o minijogo de longe.
-const SIGNS := {&"sinuca": "SINUCA", &"dardos": "DARDOS", &"limoes": "CORTA-LIMÃO"}
+const SIGNS := {&"sinuca": "SINUCA", &"dardos": "DARDOS", &"limoes": "CORTA-LIMÃO", &"poquer": "PÔQUER"}
 ## Altura da placa acima do ponto (em metros, no mundo).
-const SIGN_UP := {&"sinuca": 1.25, &"dardos": 0.5, &"limoes": 0.55}
+const SIGN_UP := {&"sinuca": 1.25, &"dardos": 0.5, &"limoes": 0.55, &"poquer": 1.3}
 
 var kind: StringName
 var _sign: Label3D
@@ -28,6 +30,10 @@ static func place_all(bar: Node3D, location: StringName) -> void:
 	var table := bar.get_node_or_null("Salao/Sinuca/PoolTable") as Node3D
 	if table:
 		_make(bar, &"sinuca", table, Vector3(2.3, 0.6, 1.4), Vector3(0, 0.75, 0))
+		_rack_balls(table)
+	var poker := bar.get_node_or_null("Salao/Poquer/PokerTable") as Node3D
+	if poker:
+		_make(bar, &"poquer", poker, Vector3(1.95, 0.5, 1.25), Vector3(0, 0.55, 0))
 	var limes := bar.get_node_or_null("Bancada/LimeBoard") as Node3D
 	if limes:
 		_make(bar, &"limoes", limes, Vector3(0.42, 0.15, 0.3), Vector3(0, 0.05, 0))
@@ -44,6 +50,26 @@ static func place_all(bar: Node3D, location: StringName) -> void:
 		var decor := bar.get_node_or_null("Decoracao")
 		(decor if decor else bar).add_child(board)
 		_make(bar, &"dardos", board, Vector3(0.5, 0.5, 0.12), Vector3.ZERO)
+
+
+## Troca as bolas lisas do modelo da mesa pelas numeradas (PoolBall), arrumadas no
+## triângulo como no começo da partida, e a branca na marca. Mesmas medidas do PoolGame.
+static func _rack_balls(table: Node3D) -> void:
+	for c in table.get_children():
+		if String(c.name).begins_with("ball_"):
+			(c as Node3D).visible = false
+	var order := [1, 2, 3, 4, 8, 5, 6, 7, 9, 10]
+	var k := 0
+	for row in 4:
+		for j in row + 1:
+			var b := PoolBall.make(order[k], PoolGame.R)
+			b.position = Vector3(0.42 + row * PoolGame.R * 1.75, PoolGame.BALL_Y, (j - row / 2.0) * PoolGame.R * 2.05)
+			b.rotation = Vector3(0, randf() * TAU, 0)
+			table.add_child(b)
+			k += 1
+	var cue := PoolBall.make(0, PoolGame.R)
+	cue.position = Vector3(PoolGame.CUE_START.x, PoolGame.BALL_Y, PoolGame.CUE_START.y)
+	table.add_child(cue)
 
 
 static func _make(bar: Node3D, kind: StringName, target: Node3D, box: Vector3, offset: Vector3) -> void:

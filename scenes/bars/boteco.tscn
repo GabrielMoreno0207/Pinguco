@@ -88,6 +88,13 @@
 [ext_resource type="PackedScene" uid="uid://c6mp4nlpcxtjv" path="res://assets/models/interior/stool.glb" id="86_5iphj"]
 [ext_resource type="PackedScene" uid="uid://dbymytb2erqdc" path="res://assets/models/interior/stool_padded.glb" id="87_xi5ql"]
 [ext_resource type="PackedScene" uid="uid://bpgfrx1xfx4wr" path="res://assets/models/interior/napkin_holder.glb" id="88_u62gl"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/trophy_shelf.glb" id="90_trofeus"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/cue_rack.glb" id="91_tacos"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/dart_scoreboard.glb" id="92_placar"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/framed_jersey.glb" id="93_camisa"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/barrel_table.glb" id="94_barril"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/wall_ledge.glb" id="95_encosto"]
+[ext_resource type="FontFile" path="res://assets/fonts/Fredoka.ttf" id="96_fredoka"]
 
 [sub_resource type="Sky" id="Sky_r1pp4"]
 sky_material = ExtResource("2_cycoh")
@@ -425,7 +432,7 @@ size = Vector3(0.9, 0.75, 0.9)
 size = Vector3(0.9, 0.75, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u10rg"]
-size = Vector3(1.2, 0.9, 2.1)
+size = Vector3(2.1, 0.9, 1.2)
 
 [sub_resource type="QuadMesh" id="QuadMesh_64klf"]
 size = Vector2(0.5, 0.38)
@@ -527,6 +534,13 @@ rim_tint = 0.6
 [sub_resource type="BoxShape3D" id="BoxShape3D_grogv"]
 size = Vector3(0.9, 1.5, 0.6)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_encosto"]
+size = Vector3(2.0, 1.06, 0.34)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_barril"]
+height = 1.0
+radius = 0.4
+
 [node name="Bar" type="Node3D" unique_id=279048898]
 script = ExtResource("1_8pmm0")
 
@@ -549,6 +563,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 5.3)
 
 [node name="PortaFora" type="Marker3D" parent="Ambiente_e_Marcadores" unique_id=224678232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 8)
+
+[node name="MarcaPinheiro" type="Marker3D" parent="Ambiente_e_Marcadores"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.15, 0, 5.5)
+
+[node name="MarcaGuirlanda" type="Marker3D" parent="Ambiente_e_Marcadores"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.93, 1.95, 4.75)
 
 [node name="Arquitetura" type="Node3D" parent="." unique_id=1871564407]
 
@@ -1269,7 +1289,7 @@ horizontal_alignment = 0
 [node name="Salao" type="Node3D" parent="." unique_id=873729963]
 
 [node name="MesaDeBar" type="Node3D" parent="Salao" unique_id=457300258]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 2.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 1.3)
 
 [node name="BarTable" parent="Salao/MesaDeBar" unique_id=196192304 instance=ExtResource("49_hnqta")]
 
@@ -1322,7 +1342,7 @@ collision_mask = 0
 shape = SubResource("BoxShape3D_63njr")
 
 [node name="MesaDeBar2" type="Node3D" parent="Salao" unique_id=1223388275]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, 4.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 3.4)
 
 [node name="BarTable" parent="Salao/MesaDeBar2" unique_id=756807225 instance=ExtResource("49_hnqta")]
 
@@ -1561,19 +1581,19 @@ shape = SubResource("BoxShape3D_7dnvi")
 [node name="Sinuca" type="Node3D" parent="Salao" unique_id=278536537]
 
 [node name="PoolTable" parent="Salao/Sinuca" unique_id=1400211628 instance=ExtResource("53_t85e7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.3, 0, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 4.1)
 
 [node name="PoolLamp" parent="Salao/Sinuca" unique_id=957411047 instance=ExtResource("54_kaiew")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.3, 3.2, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.2, 4.1)
 
 [node name="LuzSinuca" type="OmniLight3D" parent="Salao/Sinuca" unique_id=503046337]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 1.85, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.85, 4.1)
 light_color = Color(1, 0.9, 0.65, 1)
 light_energy = 1.1
 omni_range = 3.2
 
 [node name="Colisao" type="StaticBody3D" parent="Salao/Sinuca" unique_id=330235232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0.45, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.45, 4.1)
 collision_layer = 16
 collision_mask = 0
 
@@ -1585,6 +1605,151 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -1.6)
 
 [node name="Crates2" parent="Salao" unique_id=1428271748 instance=ExtResource("55_tmd4b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, -0.8)
+
+[node name="Encosto" type="Node3D" parent="Salao"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.95, 0, 6.2)
+
+[node name="WallLedge" parent="Salao/Encosto" instance=ExtResource("95_encosto")]
+
+[node name="Banqueta1" parent="Salao/Encosto" instance=ExtResource("86_5iphj")]
+transform = Transform3D(-0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, -0.978148, -0.6, 0, 0.5)
+
+[node name="Banqueta2" parent="Salao/Encosto" instance=ExtResource("86_5iphj")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.5)
+
+[node name="Banqueta3" parent="Salao/Encosto" instance=ExtResource("86_5iphj")]
+transform = Transform3D(-0.978148, 0, -0.207912, 0, 1, 0, 0.207912, 0, -0.978148, 0.6, 0, 0.5)
+
+[node name="Copo1" parent="Salao/Encosto" instance=ExtResource("51_n7ceg")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.35, 1.0525, 0.12)
+
+[node name="liquid" parent="Salao/Encosto/Copo1" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_yehkv")
+
+[node name="surface" parent="Salao/Encosto/Copo1" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_sf762")
+
+[node name="Guarnicao1" parent="Salao/Encosto" instance=ExtResource("52_kvyd6")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.35, 1.0525, 0.12)
+
+[node name="Copo2" parent="Salao/Encosto" instance=ExtResource("51_n7ceg")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.45, 1.0525, 0.15)
+
+[node name="liquid" parent="Salao/Encosto/Copo2" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_yehkv")
+
+[node name="surface" parent="Salao/Encosto/Copo2" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_sf762")
+
+[node name="Guarnicao2" parent="Salao/Encosto" instance=ExtResource("52_kvyd6")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.45, 1.0525, 0.15)
+
+[node name="Colisao" type="StaticBody3D" parent="Salao/Encosto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0.17)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/Encosto/Colisao"]
+shape = SubResource("BoxShape3D_encosto")
+
+[node name="Barril" type="Node3D" parent="Salao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 0, 5.45)
+
+[node name="BarrelTable" parent="Salao/Barril" instance=ExtResource("94_barril")]
+
+[node name="Copo1" parent="Salao/Barril" instance=ExtResource("51_n7ceg")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1, 0.05)
+
+[node name="liquid" parent="Salao/Barril/Copo1" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_yehkv")
+
+[node name="surface" parent="Salao/Barril/Copo1" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_sf762")
+
+[node name="Guarnicao1" parent="Salao/Barril" instance=ExtResource("52_kvyd6")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1, 0.05)
+
+[node name="Copo2" parent="Salao/Barril" instance=ExtResource("51_n7ceg")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.14, 1, -0.08)
+
+[node name="liquid" parent="Salao/Barril/Copo2" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_yehkv")
+
+[node name="surface" parent="Salao/Barril/Copo2" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_sf762")
+
+[node name="Guarnicao2" parent="Salao/Barril" instance=ExtResource("52_kvyd6")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.14, 1, -0.08)
+
+[node name="Colisao" type="StaticBody3D" parent="Salao/Barril"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/Barril/Colisao"]
+shape = SubResource("CylinderShape3D_barril")
+
+[node name="Barril3" type="Node3D" parent="Salao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, 3.0)
+
+[node name="BarrelTable" parent="Salao/Barril3" instance=ExtResource("94_barril")]
+
+[node name="Copo1" parent="Salao/Barril3" instance=ExtResource("51_n7ceg")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1, 0.05)
+
+[node name="liquid" parent="Salao/Barril3/Copo1" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_yehkv")
+
+[node name="surface" parent="Salao/Barril3/Copo1" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_sf762")
+
+[node name="Guarnicao1" parent="Salao/Barril3" instance=ExtResource("52_kvyd6")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -0.12, 1, 0.05)
+
+[node name="Copo2" parent="Salao/Barril3" instance=ExtResource("51_n7ceg")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.14, 1, -0.08)
+
+[node name="liquid" parent="Salao/Barril3/Copo2" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+material_override = SubResource("StandardMaterial3D_yehkv")
+
+[node name="surface" parent="Salao/Barril3/Copo2" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1005, 0)
+material_override = SubResource("StandardMaterial3D_sf762")
+
+[node name="Guarnicao2" parent="Salao/Barril3" instance=ExtResource("52_kvyd6")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.14, 1, -0.08)
+
+[node name="Colisao" type="StaticBody3D" parent="Salao/Barril3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/Barril3/Colisao"]
+shape = SubResource("CylinderShape3D_barril")
+
+[node name="Barril2" type="Node3D" parent="Salao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -0.6)
+
+[node name="BarrelTable" parent="Salao/Barril2" instance=ExtResource("94_barril")]
+
+[node name="Colisao" type="StaticBody3D" parent="Salao/Barril2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="Salao/Barril2/Colisao"]
+shape = SubResource("CylinderShape3D_barril")
 
 [node name="Decoracao" type="Node3D" parent="." unique_id=1227370282]
 
@@ -1681,7 +1846,7 @@ light_energy = 0.35
 omni_range = 2.5
 
 [node name="Cartaz" type="Node3D" parent="Decoracao" unique_id=906624247]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.97, 1.9, 1.6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.97, 1.9, 0.95)
 
 [node name="Poster2" parent="Decoracao/Cartaz" unique_id=1930721322 instance=ExtResource("61_ko47y")]
 transform = Transform3D(0.99865097, -0.05192558, 0, 0.05192558, 0.99865097, 0, 0, 0, 1, 0, 0, 0)
@@ -1703,7 +1868,7 @@ outline_size = 0
 width = 340.0
 
 [node name="Cartaz2" type="Node3D" parent="Decoracao" unique_id=2065044747]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.97, 1.85, 3.6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.97, 1.85, 5)
 
 [node name="Poster3" parent="Decoracao/Cartaz2" unique_id=2087200226 instance=ExtResource("62_54l36")]
 transform = Transform3D(0.9994312, 0.033723876, 0, -0.033723876, 0.9994312, 0, 0, 0, 1, 0, 0, 0)
@@ -1726,7 +1891,7 @@ outline_size = 0
 width = 340.0
 
 [node name="Cartaz3" type="Node3D" parent="Decoracao" unique_id=899253440]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.97, 1.9, 3.6)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.97, 1.9, 5.55)
 
 [node name="Poster2" parent="Decoracao/Cartaz3" unique_id=121295745 instance=ExtResource("61_ko47y")]
 transform = Transform3D(0.9989525, 0.045758877, 0, -0.045758877, 0.9989525, 0, 0, 0, 1, 0, 0, 0)
@@ -1846,7 +2011,7 @@ font_size = 40
 outline_size = 6
 
 [node name="Flamula" type="Node3D" parent="Decoracao" unique_id=650080795]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.96, 2.5, 2.6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.96, 2.5, 2.15)
 
 [node name="Pennant" parent="Decoracao/Flamula" unique_id=1421853266 instance=ExtResource("68_igvlk")]
 
@@ -1975,7 +2140,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.93, 3.18, -2.58)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.93, 3.18, -2.58)
 
 [node name="Ventilador" type="Node3D" parent="Decoracao" unique_id=1865580061]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3.2, 3.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.2, 3.3)
 
 [node name="FanBody" parent="Decoracao/Ventilador" unique_id=96823280 instance=ExtResource("74_oftu5")]
 
@@ -1987,7 +2152,7 @@ speed = 7.0
 [node name="FanBlades" parent="Decoracao/Ventilador/Helice" unique_id=820913686 instance=ExtResource("76_5woac")]
 
 [node name="Ventilador2" type="Node3D" parent="Decoracao" unique_id=1481816178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.2, 3.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 3.2, 3.6)
 
 [node name="FanBody" parent="Decoracao/Ventilador2" unique_id=532178517 instance=ExtResource("74_oftu5")]
 
@@ -1997,6 +2162,70 @@ script = ExtResource("75_rwf07")
 speed = 7.0
 
 [node name="FanBlades" parent="Decoracao/Ventilador2/Helice" unique_id=1779846489 instance=ExtResource("76_5woac")]
+
+[node name="Trofeus" type="Node3D" parent="Decoracao"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.98, 1.8, 3.55)
+
+[node name="TrophyShelf" parent="Decoracao/Trofeus" instance=ExtResource("90_trofeus")]
+
+[node name="Texto" type="Label3D" parent="Decoracao/Trofeus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0.045)
+pixel_size = 0.0018
+double_sided = false
+modulate = Color(0.2, 0.12, 0.05, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "CAMPEÕES DO BAIRRO"
+font = ExtResource("7_0fprq")
+font_size = 56
+outline_size = 0
+
+[node name="PortaTacos" type="Node3D" parent="Decoracao"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.6, 1.25, 6.18)
+
+[node name="CueRack" parent="Decoracao/PortaTacos" instance=ExtResource("91_tacos")]
+
+[node name="PlacarDardos" type="Node3D" parent="Decoracao"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.98, 1.55, 2.15)
+
+[node name="DartScoreboard" parent="Decoracao/PlacarDardos" instance=ExtResource("92_placar")]
+
+[node name="Titulo" type="Label3D" parent="Decoracao/PlacarDardos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.04)
+pixel_size = 0.0022
+double_sided = false
+modulate = Color(1, 0.85, 0.35, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "DARDOS"
+font = ExtResource("7_0fprq")
+font_size = 44
+outline_size = 0
+
+[node name="Texto" type="Label3D" parent="Decoracao/PlacarDardos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0.04)
+pixel_size = 0.0021
+double_sided = false
+modulate = Color(0.95, 0.95, 0.9, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "ZÉ    TONHO\n301    301\n241    260\n180    199"
+font = ExtResource("96_fredoka")
+font_size = 30
+outline_size = 0
+
+[node name="Camisa" type="Node3D" parent="Decoracao"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.9, 1.45, 6.17)
+
+[node name="FramedJersey" parent="Decoracao/Camisa" instance=ExtResource("93_camisa")]
+
+[node name="Numero" type="Label3D" parent="Decoracao/Camisa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0.05)
+pixel_size = 0.0022
+double_sided = false
+modulate = Color(0.1, 0.5, 0.25, 1)
+outline_modulate = Color(0.12, 0.07, 0.05, 1)
+text = "10"
+font = ExtResource("7_0fprq")
+font_size = 72
+outline_size = 0
 
 [node name="Reformas" type="Node3D" parent="." unique_id=1718657794]
 
@@ -2059,7 +2288,7 @@ metadata/upgrade = "decoracao"
 metadata/min_level = 1
 
 [node name="PottedPlant" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=1381649825 instance=ExtResource("79_1o5vi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 0, 5.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, 2.45)
 
 [node name="PottedPlant2" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=1603302601 instance=ExtResource("79_1o5vi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 0, 5.75)
@@ -2068,16 +2297,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 0, 5.75)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 0, 0.3)
 
 [node name="PictureFrame" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=146355435 instance=ExtResource("80_6l2kd")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.97, 2, 4.7)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.97, 2, 4.15)
 
 [node name="PictureFrame2" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=2083811314 instance=ExtResource("80_6l2kd")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.97, 2, 5.5)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.97, 2, 5.75)
 
 [node name="sky" parent="Reformas/Decoracao1_PlantasEQuadros/PictureFrame2" index="2" unique_id=1681502718]
 material_override = SubResource("StandardMaterial3D_uu4wh")
 
 [node name="PictureFrame3" parent="Reformas/Decoracao1_PlantasEQuadros" unique_id=11344418 instance=ExtResource("80_6l2kd")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.97, 2, 5.3)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.97, 2, 2.3)
 
 [node name="sky" parent="Reformas/Decoracao1_PlantasEQuadros/PictureFrame3" index="2" unique_id=1681502718]
 material_override = SubResource("StandardMaterial3D_l0l2s")
@@ -2088,10 +2317,10 @@ metadata/upgrade = "decoracao"
 metadata/min_level = 2
 
 [node name="Jukebox" parent="Reformas/Decoracao2_Jukebox" unique_id=2002682578 instance=ExtResource("81_80qgu")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 5.8999996)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.15, 0, 5.9)
 
 [node name="Colisao" type="StaticBody3D" parent="Reformas/Decoracao2_Jukebox" unique_id=186025400]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.75, 5.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.75, 5.9)
 collision_layer = 16
 collision_mask = 0
 
@@ -2099,7 +2328,7 @@ collision_mask = 0
 shape = SubResource("BoxShape3D_grogv")
 
 [node name="Luz" type="OmniLight3D" parent="Reformas/Decoracao2_Jukebox" unique_id=731964344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 5.3999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1, 5.4)
 light_color = Color(1, 0.6, 0.35, 1)
 light_energy = 0.7
 omni_range = 2.5
@@ -2137,10 +2366,10 @@ metadata/upgrade = "mobilia"
 metadata/min_level = 1
 
 [node name="Tablecloth" parent="Reformas/MobiliaNova_Toalhas" unique_id=1678244444 instance=ExtResource("83_n175d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.752, 2.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.752, 1.3)
 
 [node name="Tablecloth2" parent="Reformas/MobiliaNova_Toalhas" unique_id=1247177261 instance=ExtResource("83_n175d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.752, 4.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.752, 3.4)
 
 [node name="Tablecloth3" parent="Reformas/MobiliaNova_Toalhas" unique_id=617584103 instance=ExtResource("83_n175d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.752, 2.5)

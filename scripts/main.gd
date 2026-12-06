@@ -222,7 +222,7 @@ func _close_bar() -> void:
 func open_minigame(kind: StringName) -> void:
 	if not GameManager.is_closed() or minigame:
 		return
-	var games := {&"sinuca": PoolGame, &"dardos": DartsGame, &"limoes": LimeGame}
+	var games := {&"sinuca": PoolGame, &"dardos": DartsGame, &"limoes": LimeGame, &"poquer": PokerGame}
 	if not games.has(kind):
 		return
 	minigame = games[kind].new()

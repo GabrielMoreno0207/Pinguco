@@ -92,6 +92,7 @@ func setup() -> void:
 	_party_mats.assign(Mats.canonicalize(self).get("balada", []))
 	_build_navigation()
 	SeasonalDecor.apply(self)
+	SignFit.fit_all(self) # lê as placas antes da junção das malhas
 	merge_static_meshes(self)
 	# o ambiente do cenário só existe agora: aplica nele a qualidade escolhida
 	GameManager.apply_quality.call_deferred()

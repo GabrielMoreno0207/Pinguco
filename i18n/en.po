@@ -2453,3 +2453,87 @@ msgstr "Hop the counter (go to the room)"
 #: scripts/world/counter_hop.gd
 msgid "Pular o balcão (voltar)"
 msgstr "Hop the counter (go back)"
+
+#: scripts/minigames/minigame_spot.gd
+msgid "Jogar pôquer"
+msgstr "Play poker"
+
+#: scripts/minigames/minigame_spot.gd
+msgid "PÔQUER"
+msgstr "POKER"
+
+#: scripts/minigames/poker_game.gd
+msgid "Clique nas cartas (ou 1 a 5) para segurar · Enter troca as outras"
+msgstr "Click cards (or 1 to 5) to hold · Enter draws the rest"
+
+#: scripts/minigames/poker_game.gd
+msgid "SEGURA"
+msgstr "HOLD"
+
+#: scripts/minigames/poker_game.gd
+msgid "TROCAR  [Enter]"
+msgstr "DRAW  [Enter]"
+
+#: scripts/minigames/poker_game.gd
+msgid "PRÊMIOS (×%d)"
+msgstr "PAYOUTS (×%d)"
+
+#: scripts/minigames/poker_game.gd
+msgid "ROYAL FLUSH"
+msgstr "ROYAL FLUSH"
+
+#: scripts/minigames/poker_game.gd
+msgid "STRAIGHT FLUSH"
+msgstr "STRAIGHT FLUSH"
+
+#: scripts/minigames/poker_game.gd
+msgid "QUADRA"
+msgstr "FOUR OF A KIND"
+
+#: scripts/minigames/poker_game.gd
+msgid "FULL HOUSE"
+msgstr "FULL HOUSE"
+
+#: scripts/minigames/poker_game.gd
+msgid "FLUSH"
+msgstr "FLUSH"
+
+#: scripts/minigames/poker_game.gd
+msgid "SEQUÊNCIA"
+msgstr "STRAIGHT"
+
+#: scripts/minigames/poker_game.gd
+msgid "TRINCA"
+msgstr "THREE OF A KIND"
+
+#: scripts/minigames/poker_game.gd
+msgid "DOIS PARES"
+msgstr "TWO PAIR"
+
+#: scripts/minigames/poker_game.gd
+msgid "PAR DE VALETES+"
+msgstr "JACKS OR BETTER"
+
+#: scripts/minigames/poker_game.gd
+msgid "NADA"
+msgstr "NOTHING"
+
+#: scripts/minigames/poker_game.gd
+msgid "Fichas: %d  ·  Mão %d/%d"
+msgstr "Chips: %d  ·  Hand %d/%d"
+
+#: scripts/minigames/poker_game.gd
+msgid "QUEBROU!"
+msgstr "BUSTED!"
+
+#: scripts/minigames/poker_game.gd
+msgid "FIM DE JOGO"
+msgstr "GAME OVER"
+
+#: scripts/minigames/poker_game.gd
+msgid "%d fichas em %d mãos"
+msgstr "%d chips in %d hands"
+
+#: scenes/bars/boteco.tscn
+msgid "CAMPEÕES DO BAIRRO"
+msgstr "NEIGHBORHOOD CHAMPIONS"
