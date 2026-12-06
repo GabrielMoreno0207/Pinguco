@@ -123,14 +123,92 @@ BALLS = [  # cor de cada bola do triângulo (1-2-3-4) + branca
 ]
 
 
+def _carve(obj, cutters):
+    """Tira dos `obj` o volume dos `cutters` (booleano exato) e apaga os cortadores."""
+    for c in cutters:
+        m = obj.modifiers.new("corte", "BOOLEAN")
+        m.operation = "DIFFERENCE"
+        m.solver = "EXACT"
+        m.object = c
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(obj.evaluated_get(dg))
+    obj.modifiers.clear()
+    old = obj.data
+    obj.data = me
+    bpy.data.meshes.remove(old)
+    for c in cutters:
+        bpy.data.objects.remove(c, do_unlink=True)
+    return obj
+
+
+def _drill(r, base, h=0.6):
+    """Cilindro reto (cortador dos buracos)."""
+    o = lathe("furo", [(0, 0), (r, 0), (r, h), (0, h)], seg=32, smooth_it=0)
+    o.location = G(*base)
+    return o
+
+
+# caçapas: centro e raio do buraco (cantos no encontro das tabelas, as do meio um pouco
+# para fora); o minijogo (scripts/minigames/pool_game.gd) usa os mesmos números
+POOL_POCKETS = [(sx * (POOL_L / 2 - 0.13), sz * (POOL_W / 2 - 0.13), 0.068) for sx in (-1, 1) for sz in (-1, 1)] + \
+               [(0.0, sz * (POOL_W / 2 - 0.13 + 0.02), 0.064) for sz in (-1, 1)]
+RAIL_TOP = POOL_H + 0.125
+BED_TOP = POOL_H + 0.08
+
+
+def _cushion(p0, p1, n, slope0, slope1):
+    """Tabela de borracha ao longo da linha p0 -> p1 (no pé da madeira), com o nariz para
+    dentro (n) e as pontas cortadas em ângulo (a boca da caçapa)."""
+    u = Vector((p1[0] - p0[0], 0, p1[1] - p0[1])).normalized()
+    nn = Vector((n[0], 0, n[1]))
+    d = 0.035
+    prof = [(0.0, BED_TOP), (0.0, RAIL_TOP), (d * 0.55, RAIL_TOP - 0.003), (d, BED_TOP + 0.032), (d * 0.75, BED_TOP)]
+    verts = []
+    for (px, pz), sgn, slope in ((p0, 1, slope0), (p1, -1, slope1)):
+        base = Vector((px, 0, pz))
+        for depth, y in prof:
+            q = base + nn * depth + u * (sgn * depth * slope)
+            verts.append((q.x, y, q.z))
+    m = len(prof)
+    faces = [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))]
+    for i in range(m):
+        j = (i + 1) % m
+        faces.append((i, j, m + j, m + i))
+    return mesh("cushion", verts, faces, split=40.0, recalc=True)
+
+
+def _pocket_leather(cx, cz, r_in, r_out, a0, a1, steps=14):
+    """Acabamento de couro em volta do buraco, só no lado da madeira (setor de a0 a a1)."""
+    y0, y1 = RAIL_TOP - 0.03, RAIL_TOP + 0.008
+    verts, faces = [], []
+    for k in range(steps + 1):
+        a = a0 + (a1 - a0) * k / steps
+        c, s_ = math.cos(a), math.sin(a)
+        for r, y in ((r_in, y1), (r_out, y1 - 0.004), (r_out + 0.004, y0), (r_in, y0)):
+            verts.append((cx + c * r, y, cz + s_ * r))
+    for k in range(steps):
+        b0, b1 = 4 * k, 4 * (k + 1)
+        for i in range(4):
+            j = (i + 1) % 4
+            faces.append((b0 + i, b1 + i, b1 + j, b0 + j))
+    faces.append((0, 1, 2, 3))
+    last = 4 * steps
+    faces.append((last + 3, last + 2, last + 1, last))
+    return mesh("leather", verts, faces, split=50.0, recalc=True)
+
+
 def pool_table():
     a, b = POOL_L / 2, POOL_W / 2
     rail = 0.13
     ia, ib = a - rail, b - rail
-    # caixa de madeira (saia) com cantos redondos
+    # caixa de madeira com as tabelas da mesma altura das borrachas; o miolo e os buracos
+    # das caçapas são recortados
     body = loft("wood", [(POOL_H - 0.2, a - 0.04, b - 0.04, 0.08), (POOL_H - 0.16, a, b, 0.1),
-                         (POOL_H + 0.06, a, b, 0.1), (POOL_H + 0.075, a - 0.012, b - 0.012, 0.09)], n=6)
-    # pernas torneadas, gordinhas
+                         (RAIL_TOP - 0.012, a, b, 0.1), (RAIL_TOP, a - 0.012, b - 0.012, 0.09)], n=6)
+    cutters = [gbox("miolo", (2 * ia, 0.3, 2 * ib), (0, BED_TOP - 0.002 + 0.15, 0))]
+    for px, pz, r in POOL_POCKETS:
+        cutters.append(_drill(r + 0.004, (px, POOL_H - 0.3, pz)))
+    _carve(body, cutters)
     legs = []
     prof = [(0, 0), (0.09, 0), (0.1, 0.04), (0.07, 0.1), (0.06, 0.25), (0.085, 0.38), (0.06, 0.5), (0.075, POOL_H - 0.18),
             (0, POOL_H - 0.18)]
@@ -139,43 +217,49 @@ def pool_table():
             lg = lathe("leg", prof, seg=16, smooth_it=2)
             lg.location = G(sx * (a - 0.16), 0, sz * (b - 0.14))
             legs.append(lg)
-    # pano: mesa + tabelas (perfil triangular de borracha encostado na madeira)
-    bed = gbox("bed", (2 * ia + 0.02, 0.04, 2 * ib + 0.02), (0, POOL_H + 0.06, 0))
+    # pano com os buracos das caçapas
+    bed = gbox("bed", (2 * ia + 0.02, 0.04, 2 * ib + 0.02), (0, BED_TOP - 0.02, 0))
+    _carve(bed, [_drill(r, (px, POOL_H - 0.1, pz)) for px, pz, r in POOL_POCKETS])
+    # seis borrachas, cortadas em ângulo na boca de cada caçapa (45 graus nos cantos)
+    cr = POOL_POCKETS[0][2] + 0.007
+    sr = math.sqrt(max(POOL_POCKETS[4][2] ** 2 - 0.02 ** 2, 0.0)) + 0.006
     cushions = []
-    for (p0, p1, n) in (((-ia, -ib), (ia, -ib), (0, 1)), ((-ia, ib), (ia, ib), (0, -1)),
-                        ((-ia, -ib), (-ia, ib), (1, 0)), ((ia, -ib), (ia, ib), (-1, 0))):
-        ln = math.dist(p0, p1)
-        c = mesh("cush", [(0, 0, 0), (0, 0.045, 0), (0.035, 0.03, 0), (0, 0, 1), (0, 0.045, 1), (0.035, 0.03, 1)],
-                 [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (0, 2, 5, 3)], split=40.0, recalc=True)
-        # eixo local: x = para dentro (normal), z = ao longo
-        mx = Vector((n[0], 0, n[1]))
-        along = Vector((p1[0] - p0[0], 0, p1[1] - p0[1])).normalized()
-        for v in c.data.vertices:
-            gx, gy, gz = v.co.x, v.co.z, -v.co.y  # de volta para Godot
-            pos = Vector((p0[0], POOL_H + 0.08, p0[1])) + mx * gx + Vector((0, gy, 0)) + along * (gz * ln)
-            v.co = G(*pos)
-        cushions.append(c)
+    for sz in (-1, 1):
+        for sx in (-1, 1):
+            # metade de uma tabela comprida: do canto até a caçapa do meio
+            p0 = (sx * (ia - cr), sz * ib)
+            p1 = (sx * sr, sz * ib)
+            cushions.append(_cushion(p0, p1, (0, -sz), 1.0, 0.55))
+    for sx in (-1, 1):
+        cushions.append(_cushion((sx * ia, -(ib - cr)), (sx * ia, ib - cr), (-sx, 0), 1.0, 1.0))
     cloth = join("cloth", [bed] + cushions)
-    # bolsos: 4 cantos + 2 no meio do comprido
+    # copo escuro dentro de cada buraco (as faces olham para dentro: dá para ver o fundo)
     pockets = []
-    for px, pz in [(-ia, -ib), (ia, -ib), (-ia, ib), (ia, ib), (0, -ib - 0.01), (0, ib + 0.01)]:
-        pk = gcyl("pk", 0.06, 0.09, (px, POOL_H, pz), seg=16, bevel=0.3)
-        pockets.append(pk)
-        ring = ring_y("rim", 0.055, 0.075, POOL_H + 0.08, 0.03, 16)
-        ring.location = G(px, 0, pz)
-        pockets.append(ring)
+    for px, pz, r in POOL_POCKETS:
+        cup = lathe("pk", [(r * 1.02, RAIL_TOP + 0.002), (r * 0.98, BED_TOP - 0.03), (r * 0.85, POOL_H - 0.08),
+                           (0.0, POOL_H - 0.09)], seg=24, smooth_it=1, split_deg=None)
+        cup.location = G(px, 0, pz)
+        pockets.append(cup)
+    # couro em volta das caçapas, por cima da madeira
+    leathers = []
+    for px, pz, r in POOL_POCKETS:
+        base = math.atan2(pz, px)
+        if abs(px) < 1e-6:
+            a0, a1 = (0.0, math.pi) if pz > 0 else (math.pi, 2 * math.pi)
+        else:
+            a0, a1 = base - math.radians(130), base + math.radians(130)
+        leathers.append(_pocket_leather(px, pz, r + 0.002, r + 0.032, a0, a1))
     # losangos de madrepérola no tampo das tabelas
     diamonds = []
     for i in (1, 2, 3, 5, 6, 7):
         x = -a + 0.065 + (2 * a - 0.13) * i / 8
         for sz in (-1, 1):
-            d = gsphere("d", 0.016, (x, POOL_H + 0.077, sz * (b - 0.065)), (1, 0.25, 0.6), seg=8)
-            diamonds.append(d)
+            diamonds.append(gsphere("d", 0.016, (x, RAIL_TOP + 0.002, sz * (b - 0.065)), (1, 0.25, 0.6), seg=8))
     for i in (1, 3):
         z = -b + 0.065 + (2 * b - 0.13) * i / 4
         for sx in (-1, 1):
-            diamonds.append(gsphere("d", 0.016, (sx * (a - 0.065), POOL_H + 0.077, z), (0.6, 0.25, 1), seg=8))
-    out = [body, join("legs", legs), cloth, join("pocket", pockets), join("diamond", diamonds)]
+            diamonds.append(gsphere("d", 0.016, (sx * (a - 0.065), RAIL_TOP + 0.002, z), (0.6, 0.25, 1), seg=8))
+    out = [body, join("legs", legs), cloth, join("pocket", pockets), join("leather", leathers), join("diamond", diamonds)]
     # bolas: triângulo armado do lado direito, branca do lado esquerdo
     by = POOL_H + 0.08 + BALL_R
     groups = {}
@@ -192,7 +276,7 @@ def pool_table():
     # taco deitado no pano e o giz azul na tabela
     cue = gtube("cue", [(-0.62, by + 0.005, 0.3), (0.55, by + 0.02, -0.22)], 0.012, seg=10, res=2)
     butt = gtube("cue_butt", [(-0.95, by + 0.002, 0.45), (-0.62, by + 0.005, 0.3)], 0.017, seg=10, res=2)
-    out += [cue, butt, gbox("chalk", (0.035, 0.03, 0.035), (a - 0.06, POOL_H + 0.093, -b + 0.2), bevel=0.006)]
+    out += [cue, butt, gbox("chalk", (0.025, 0.025, 0.025), (a - 0.065, RAIL_TOP + 0.013, -b + 0.2), bevel=0.004)]
     return out
 
 
@@ -382,6 +466,7 @@ def tv_flat():
     return [join("frame", frame), join("back", back), led, logo, join("bracket", bracket)]
 
 
+
 MODELS = {
     "bar_table": bar_table, "bar_chair": bar_chair, "pool_table": pool_table, "pool_lamp": pool_lamp,
     "jukebox": jukebox, "cervejeira": cervejeira, "tv_crt": tv_crt, "tv_flat": tv_flat,
@@ -412,7 +497,8 @@ PAINT = {
     "bar_chair": table_paint((1.0, 0.82, 0.1)),
     "pool_table": {
         "wood": T(WOOD_DARK, True, 0.5), "legs": T(dark(WOOD_DARK, 0.15), True, 0.5),
-        "cloth": T((0.1, 0.5, 0.25), False, 0.95), "pocket": T((0.05, 0.04, 0.04), False, 0.9),
+        "cloth": T((0.1, 0.5, 0.25), False, 0.95), "pocket": T((0.03, 0.025, 0.025), False, 0.95),
+        "leather": T((0.16, 0.09, 0.05), False, 0.55),
         "diamond": T((0.95, 0.92, 0.8), False, 0.3),
         "ball_white": ball((0.98, 0.97, 0.92)), "ball_yellow": ball((1.0, 0.8, 0.1)), "ball_blue": ball((0.1, 0.25, 0.8)),
         "ball_red": ball((0.85, 0.1, 0.1)), "ball_purple": ball((0.5, 0.15, 0.6)), "ball_orange": ball((1.0, 0.5, 0.1)),

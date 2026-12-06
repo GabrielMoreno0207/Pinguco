@@ -81,6 +81,9 @@ var levels: Dictionary = {} # upgrade id -> nível (vale só para o ponto atual)
 var layout: Dictionary = {} # bev id -> slot id
 ## O primeiro turno guiado já foi feito (ou pulado).
 var tutorial_done := false
+## Recordes dos minijogos do bar fechado: &"sinuca" (menos tacadas), &"dardos" e
+## &"limoes" (mais pontos). Valem para todos os pontos.
+var records: Dictionary = {}
 
 ## Os testes apontam para outro arquivo para não mexer no save do jogador.
 var save_path := SAVE_PATH
@@ -260,7 +263,18 @@ func reset() -> void:
 	levels = {}
 	layout = {}
 	tutorial_done = false
+	records = {}
 	_commit()
+
+
+## Guarda o placar de um minijogo se for recorde; devolve true quando é.
+func submit_record(kind: StringName, value: int, higher_better := true) -> bool:
+	var old: Variant = records.get(kind)
+	if old != null and (value <= int(old) if higher_better else value >= int(old)):
+		return false
+	records[kind] = value
+	_commit()
+	return true
 
 
 func finish_tutorial() -> void:
@@ -280,6 +294,7 @@ func _commit() -> void:
 		"levels": levels,
 		"layout": layout,
 		"tutorial_done": tutorial_done,
+		"records": records,
 	}
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f == null:
@@ -307,6 +322,11 @@ func _load() -> void:
 	for k: String in parsed.get("levels", {}):
 		var id := StringName(k)
 		levels[id] = clampi(int(parsed.levels[k]), 0, max_level(id))
+	records = {}
+	var rec: Variant = parsed.get("records", {})
+	if rec is Dictionary:
+		for k: String in rec:
+			records[StringName(k)] = int(rec[k])
 	layout = {}
 	for k: String in parsed.get("layout", {}):
 		layout[StringName(k)] = StringName(str(parsed.layout[k]))

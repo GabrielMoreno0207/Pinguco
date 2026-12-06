@@ -4,13 +4,16 @@ extends Node
 
 ## CLOSED = fora do expediente (anda pelo bar sem fregueses); SHOP = caderninho de investimentos;
 ## PERK = escolhendo uma das três garrafas no meio do expediente (ver ShiftPerks).
-enum State { MENU, PLAYING, PAUSED, RESULTS, CLOSED, SHOP, PERK }
+## MINIGAME = jogando sinuca, dardos ou corta-limão com o bar fechado (scripts/minigames).
+enum State { MENU, PLAYING, PAUSED, RESULTS, CLOSED, SHOP, PERK, MINIGAME }
 
 signal state_changed(state: State)
 signal stats_changed(stats: Dictionary)
 signal feedback(text: String, kind: StringName, world_pos: Vector3)
 signal customer_passed_out(customer_name: String, message: String)
 signal reputation_changed(value: int)
+## Um ponto de minijogo do bar fechado foi usado (&"sinuca", &"dardos", &"limoes").
+signal minigame_requested(kind: StringName)
 
 const MAX_REPUTATION := 5
 
@@ -87,7 +90,7 @@ func set_state(new_state: State) -> void:
 	if state == new_state:
 		return
 	state = new_state
-	get_tree().paused = state in [State.PAUSED, State.RESULTS, State.SHOP, State.PERK]
+	get_tree().paused = state in [State.PAUSED, State.RESULTS, State.SHOP, State.PERK, State.MINIGAME]
 	match state:
 		State.PLAYING, State.CLOSED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

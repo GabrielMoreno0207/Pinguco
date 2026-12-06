@@ -2233,3 +2233,223 @@ msgstr "G  Gin & Tonic  R$35"
 #: scenes/bars/rooftop.tscn:1891
 msgid "A  Água  R$7"
 msgstr "A  Water  R$7"
+
+#: scripts/ui/perk_screen.gd
+msgid "GARRAFAS SURPRESA!"
+msgstr "MYSTERY BOTTLES!"
+
+#: scripts/ui/perk_screen.gd
+msgid "Ninguém sabe o que tem dentro: uma delas pode ser do azar!"
+msgstr "Nobody knows what's inside: one of them might be bad luck!"
+
+#: scripts/ui/perk_screen.gd
+msgid "O efeito vale até o bar fechar."
+msgstr "The effect lasts until closing time."
+
+#: scripts/ui/perk_screen.gd
+msgid "SORTE OU AZAR?"
+msgstr "LUCK OR BAD LUCK?"
+
+#: scripts/ui/perk_screen.gd
+msgid "Só dá pra saber o que essa garrafa faz depois de abrir."
+msgstr "You only find out what this bottle does after opening it."
+
+#: scripts/minigames/minigame_spot.gd
+msgid "Jogar sinuca"
+msgstr "Play pool"
+
+#: scripts/minigames/minigame_spot.gd
+msgid "Jogar dardos"
+msgstr "Play darts"
+
+#: scripts/minigames/minigame_spot.gd
+msgid "Cortar limões (minijogo)"
+msgstr "Slice limes (minigame)"
+
+#: scripts/minigames/minigame_screen.gd
+msgid "Esc: sair"
+msgstr "Esc: quit"
+
+#: scripts/minigames/minigame_screen.gd
+msgid "DE NOVO  [Espaço]"
+msgstr "AGAIN  [Space]"
+
+#: scripts/minigames/minigame_screen.gd
+msgid "SAIR  [Esc]"
+msgstr "QUIT  [Esc]"
+
+#: scripts/minigames/minigame_screen.gd
+msgid "NOVO RECORDE! (antes: %d)"
+msgstr "NEW RECORD! (was: %d)"
+
+#: scripts/minigames/minigame_screen.gd
+msgid "Primeiro recorde: %d"
+msgstr "First record: %d"
+
+#: scripts/minigames/minigame_screen.gd
+msgid "Recorde: %d"
+msgstr "Record: %d"
+
+#: scripts/minigames/pool_game.gd
+msgid "SINUCA"
+msgstr "POOL"
+
+#: scripts/minigames/pool_game.gd
+msgid "Mire com o mouse · segure o botão para dar força e solte para tacar"
+msgstr "Aim with the mouse · hold the button for power and release to shoot"
+
+#: scripts/minigames/pool_game.gd
+msgid "Tacadas: %d   ·   Faltam %d"
+msgstr "Shots: %d   ·   %d left"
+
+#: scripts/minigames/pool_game.gd
+msgid "CAÇAPA!"
+msgstr "POCKETED!"
+
+#: scripts/minigames/pool_game.gd
+msgid "FALTA! +1 tacada"
+msgstr "FOUL! +1 shot"
+
+#: scripts/minigames/pool_game.gd
+msgid "DUAS DE UMA VEZ!"
+msgstr "TWO AT ONCE!"
+
+#: scripts/minigames/pool_game.gd
+msgid "%d DE UMA VEZ!"
+msgstr "%d AT ONCE!"
+
+#: scripts/minigames/pool_game.gd
+msgid "MESA LIMPA!"
+msgstr "TABLE CLEARED!"
+
+#: scripts/minigames/pool_game.gd
+msgid "%d tacadas"
+msgstr "%d shots"
+
+#: scripts/minigames/darts_game.gd
+msgid "DARDOS"
+msgstr "DARTS"
+
+#: scripts/minigames/darts_game.gd
+msgid "Mire com o mouse (a mão treme!) · clique para lançar"
+msgstr "Aim with the mouse (your hand shakes!) · click to throw"
+
+#: scripts/minigames/darts_game.gd
+msgid "MOSCA!"
+msgstr "BULLSEYE!"
+
+#: scripts/minigames/darts_game.gd
+msgid "TRIPLO %d"
+msgstr "TRIPLE %d"
+
+#: scripts/minigames/darts_game.gd
+msgid "DUPLO %d"
+msgstr "DOUBLE %d"
+
+#: scripts/minigames/darts_game.gd
+msgid "FORA"
+msgstr "MISS"
+
+#: scripts/minigames/darts_game.gd
+msgid "FORA!"
+msgstr "MISS!"
+
+#: scripts/minigames/darts_game.gd
+msgid "Pontos: %d"
+msgstr "Points: %d"
+
+#: scripts/minigames/darts_game.gd
+msgid "Fim das rodadas"
+msgstr "Rounds over"
+
+#: scripts/minigames/darts_game.gd
+msgid "Rodada %d/%d · dardo %d/%d"
+msgstr "Round %d/%d · dart %d/%d"
+
+#: scripts/minigames/darts_game.gd
+msgid "FIM DAS RODADAS!"
+msgstr "ROUNDS OVER!"
+
+#: scripts/minigames/darts_game.gd
+msgid "%d pontos"
+msgstr "%d points"
+
+#: scripts/minigames/darts_game.gd
+msgid "RODADA %d"
+msgstr "ROUND %d"
+
+#: scripts/minigames/darts_game.gd
+msgid "PLACAR"
+msgstr "SCORE"
+
+#: scripts/minigames/darts_game.gd
+msgid "RECORDE"
+msgstr "RECORD"
+
+#: scripts/minigames/darts_game.gd
+msgid "TOTAL"
+msgstr "TOTAL"
+
+#: scripts/minigames/darts_game.gd
+msgid "R"
+msgstr "R"
+
+#: scripts/minigames/lime_game.gd
+msgid "CORTA-LIMÃO"
+msgstr "LIME SLICER"
+
+#: scripts/minigames/lime_game.gd
+msgid "Segure o botão e arraste o mouse para cortar · não corte a pimenta!"
+msgstr "Hold the button and drag the mouse to slice · don't cut the pepper!"
+
+#: scripts/minigames/lime_game.gd
+msgid "Limões: %d   ·   Vidas: %s"
+msgstr "Limes: %d   ·   Lives: %s"
+
+#: scripts/minigames/lime_game.gd
+msgid "CAIU!"
+msgstr "DROPPED!"
+
+#: scripts/minigames/lime_game.gd
+msgid "ACABOU A FACA!"
+msgstr "KNIFE DOWN!"
+
+#: scripts/minigames/lime_game.gd
+msgid "%d limões cortados"
+msgstr "%d limes sliced"
+
+#: scripts/minigames/lime_game.gd
+msgid "ARDEU O OLHO!"
+msgstr "IT BURNS!"
+
+#: scripts/minigames/lime_game.gd
+msgid "COMBO x%d! +%d"
+msgstr "COMBO x%d! +%d"
+
+#: scripts/ui/hud_controller.gd
+msgid "• Minijogos (siga as placas amarelas e aperte E; para ir"
+msgstr "• Minigames (follow the yellow signs and press E; to reach"
+
+#: scripts/ui/hud_controller.gd
+msgid "   ao salão, pule o balcão na ponta direita):"
+msgstr "   the room, hop over the right end of the counter):"
+
+#: scripts/ui/hud_controller.gd
+msgid "   corta-limão na tábua de limões da bancada, dardos no"
+msgstr "   lime slicer at the lime board on the counter, darts at the"
+
+#: scripts/ui/hud_controller.gd
+msgid "   alvo do salão, sinuca na mesa do salão (só no boteco)"
+msgstr "   dartboard in the room, pool at the table (boteco only)"
+
+#: scripts/world/counter_hop.gd
+msgid "PULAR O BALCÃO"
+msgstr "HOP THE COUNTER"
+
+#: scripts/world/counter_hop.gd
+msgid "Pular o balcão (ir ao salão)"
+msgstr "Hop the counter (go to the room)"
+
+#: scripts/world/counter_hop.gd
+msgid "Pular o balcão (voltar)"
+msgstr "Hop the counter (go back)"

@@ -33,6 +33,17 @@ const SOUNDS := {
 	"music": ["Music", "_gen_music"],
 	"music_jukebox": ["Music", "_gen_music"],
 	"ui_click": ["SFX", "_gen_ui_click"],
+	# minijogos do bar fechado (tools/audio/synth_minigame_sounds.py gera os .wav)
+	"pool_clack": ["SFX", "_gen_clink"],
+	"pool_cue": ["SFX", "_gen_thud"],
+	"pool_cushion": ["SFX", "_gen_thud"],
+	"pool_pocket": ["SFX", "_gen_thud"],
+	"dart_throw": ["SFX", "_gen_ui_click"],
+	"dart_hit": ["SFX", "_gen_thud"],
+	"knife_slash": ["SFX", "_gen_ui_click"],
+	"lime_squish": ["SFX", "_gen_ui_click"],
+	"chili_burn": ["SFX", "_gen_wrong"],
+	"lime_toss": ["SFX", "_gen_ui_click"],
 }
 
 var _streams: Dictionary = {}

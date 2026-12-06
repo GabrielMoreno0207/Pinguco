@@ -122,6 +122,27 @@ var _elbow_goal: Array[float] = [0.0, 0.0]
 var _elbow: Array[float] = [0.0, 0.0]
 var _fore_rest: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _hand_rest: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+## Apoio no balcão (0..1 por braço): o braço deixa a pose pedida e vai até a mão ficar
+## deitada no tampo, palma para baixo. Também vai aos poucos (sem tranco).
+var _table_goal: Array[float] = [0.0, 0.0]
+var _table: Array[float] = [0.0, 0.0]
+## Última solução do apoio (ombro, cotovelo): o quadro seguinte parte dela.
+var _rest_sh: Array[Vector3] = [Vector3(0.6, 0, 0), Vector3(0.6, 0, 0)]
+var _rest_el: Array[float] = [0.9, 0.9]
+## Quanto o pulso fica além da beirada do balcão (m, antes da escala).
+const TABLE_REACH := 0.05
+## Quanto a mão apoiada vem do ombro para o meio do corpo (0 = na frente do ombro).
+const TABLE_INWARD := 0.65
+## Da linha do pulso até a palma, por mão (medido nas malhas em build): com a mão deitada,
+## o pulso fica isso acima do tampo para a palma encostar nele. Conta o que está preso na
+## palma (o celular do Universitário): a mão deita em cima dele, e ele no tampo.
+var _palm_depth: Array[float] = [0.045, 0.045]
+## Objeto segurado na mão direita (copo): o rig mantém ele EM PÉ no mundo (senão herdava
+## a rotação da mão e virava de ponta-cabeça ao dobrar o cotovelo), inclinado só por
+## held_tilt (rad, a boca do copo vai para o rosto). held_center: altura do meio do objeto.
+var held: Node3D
+var held_tilt := 0.0
+var held_center := 0.0
 
 
 ## variation_seed: mesmo valor → mesmo visual (ex.: hash do apelido).
@@ -158,8 +179,30 @@ func _process(delta: float) -> void:
 		for i in 2:
 			_shoulder[i] = _shoulder[i].lerp(_shoulder_goal[i], k)
 			_elbow[i] = lerpf(_elbow[i], _elbow_goal[i], k)
+			_table[i] = lerpf(_table[i], _table_goal[i], k)
 			_solve_arm(i)
+	_place_held()
 	_sync_bones()
+
+
+## Apoio dos braços no balcão (0 = pose livre, 1 = mão deitada no tampo).
+func rest_on_table(left: float, right: float) -> void:
+	_table_goal[0] = clampf(left, 0.0, 1.0)
+	_table_goal[1] = clampf(right, 0.0, 1.0)
+
+
+func _place_held() -> void:
+	if not is_instance_valid(held):
+		held = null
+		return
+	var up := global_transform.basis.orthonormalized() * Basis(Vector3.RIGHT, held_tilt)
+	var sc := held.scale.x * global_transform.basis.get_scale().x
+	var palm := hand_r.global_transform * hold_offset()
+	var pos := palm - up.y * held_center * sc
+	# em cima do balcão o fundo do copo pousa no tampo (com a mão deitada ele afundava)
+	if table_top > 0.0 and pos.z < table_edge_z:
+		pos.y = maxf(pos.y, table_top + 0.002)
+	held.global_transform = Transform3D(up.scaled_local(Vector3.ONE * sc), pos)
 
 
 func _set_arm(i: int, shoulder: Vector3, elbow: float) -> void:
@@ -183,6 +226,11 @@ func _solve_arm(i: int) -> void:
 	var sh := _shoulder[i]
 	var el := _elbow[i]
 	var s := global_transform.basis.get_scale().x
+	var w := _table[i] if table_top > 0.0 else 0.0
+	if w > 0.01:
+		_reach_table(i, s)
+		sh = sh.lerp(_rest_sh[i], w)
+		el = lerpf(el, _rest_el[i], w)
 	var torso_inv := torso.global_transform.affine_inverse()
 	var head_c := head.global_transform * HEAD_C
 	for step in 26:
@@ -193,8 +241,12 @@ func _solve_arm(i: int) -> void:
 		var mid := elbow_p.lerp(wrist, 0.5)
 		var hit := false
 		if table_top > 0.0:
-			for p: Vector3 in [tip, wrist, mid, elbow_p]:
-				if p.z < table_edge_z + 0.03 and p.y < table_top + 0.035 * s:
+			# mão apoiada: ela é deitada no fim (a ponta do FK, apontando para baixo, não
+			# vale), e o pulso só precisa ficar a espessura da palma acima do tampo
+			var pts := PackedVector3Array([wrist, mid, elbow_p] if w > 0.5 else [tip, wrist, mid, elbow_p])
+			for p: Vector3 in pts:
+				var margin := (_palm_depth[i] - 0.008 if w > 0.5 and p == wrist else 0.035) * s
+				if p.z < table_edge_z + 0.03 and p.y < table_top + margin:
 					sh.x += 0.03
 					hit = true
 					break
@@ -215,6 +267,60 @@ func _solve_arm(i: int) -> void:
 		if not hit:
 			break
 	_set_arm(i, sh, el)
+	if w > 0.01:
+		# mão deitada: dedos para a frente, palma para o tampo (a palma é o lado -x da
+		# mão direita e +x da esquerda; os dedos apontam para -y)
+		var body := global_transform.basis.orthonormalized()
+		var flat := Basis(body.y * (1.0 if i == 1 else -1.0), body.z, body.x * (1.0 if i == 1 else -1.0))
+		flat = flat * Basis(Vector3.RIGHT, -0.12) # dedos levemente caídos
+		var cur := Quaternion(hand.global_basis.orthonormalized())
+		var q := cur.slerp(Quaternion(flat.orthonormalized()), w)
+		hand.global_basis = Basis(q).scaled(hand.global_basis.get_scale())
+
+
+## IK do apoio: procura (a partir da última solução) o ombro (levantar e fechar) e o
+## cotovelo que põem o pulso logo além da beirada do balcão, na altura do tampo, um
+## pouco para dentro da linha do ombro.
+func _reach_table(i: int, s: float) -> void:
+	var arm := arm_l if i == 0 else arm_r
+	var hand := hand_l if i == 0 else hand_r
+	var shoulder_p := arm.global_position
+	# a mão vai um pouco para dentro da linha do ombro: os lados do lugar no balcão têm
+	# o pote de amendoim e o porta-guardanapo (cenas dos bares, Lugares/LugarN)
+	var cx := lerpf(shoulder_p.x, global_position.x, TABLE_INWARD)
+	var target := Vector3(cx, table_top + (_palm_depth[i] + 0.002) * s, table_edge_z - TABLE_REACH * s)
+	var sh := Vector3(_rest_sh[i].x, _shoulder[i].y, _rest_sh[i].z)
+	var el := _rest_el[i]
+	_set_arm(i, sh, el)
+	var best := _table_err(hand.global_position, target)
+	var step := 0.08
+	for it in 10:
+		for axis in 3:
+			for dir: float in [1.0, -1.0]:
+				var tsh := sh
+				var tel := el
+				if axis == 0:
+					tsh.x += step * dir
+				elif axis == 1:
+					tsh.z += step * dir
+				else:
+					tel = clampf(el + step * dir, 0.0, 2.4)
+				_set_arm(i, tsh, tel)
+				var d := _table_err(hand.global_position, target)
+				if d < best:
+					best = d
+					sh = tsh
+					el = tel
+		step *= 0.7
+	_rest_sh[i] = sh
+	_rest_el[i] = el
+
+
+## Erro do apoio: errar a altura pesa mais que errar a distância (braço curto que não
+## alcança o alvo deita a mão mais perto da beirada em vez de ficar no ar).
+func _table_err(p: Vector3, target: Vector3) -> float:
+	var d := p - target
+	return d.x * d.x + d.z * d.z + 6.0 * d.y * d.y
 
 
 ## Capotado, a cabeça deita NO balcão: se o tronco tombou a ponto de ela afundar no
@@ -241,6 +347,7 @@ func pose_arms(shoulder_l: Vector3, shoulder_r: Vector3, elbow_l: float, elbow_r
 	_elbow_goal[0] = clampf(elbow_l, 0.0, 2.4)
 	_elbow_goal[1] = clampf(elbow_r, 0.0, 2.4)
 	if snap or not _arms_posed:
+		_table = _table_goal.duplicate()
 		_shoulder[0] = shoulder_l
 		_shoulder[1] = shoulder_r
 		_elbow[0] = _elbow_goal[0]
@@ -316,6 +423,23 @@ func _build_nodes() -> void:
 		hat_rest_y = hat.position.y
 	_fore_rest = [fore_l.rotation, fore_r.rotation]
 	_hand_rest = [hand_l.rotation, hand_r.rotation]
+	# espessura da palma: o lado -x da mão direita e +x da esquerda (os dedos apontam
+	# para -y); peças presas a um nó filho da mão (o celular) entram na conta
+	_palm_depth = [0.03, 0.03]
+	for part: Dictionary in _model.parts:
+		if part.skinned or part.node < 0:
+			continue
+		var nd: Node3D = _nodes[_model.nodes[part.node].name]
+		var xf := Transform3D.IDENTITY
+		while nd and nd != self and nd != hand_l and nd != hand_r:
+			xf = nd.transform * xf
+			nd = nd.get_parent() as Node3D
+		if nd == null or nd == self:
+			continue
+		var side := 0 if nd == hand_l else 1
+		var box := xf * (part.mesh as ArrayMesh).get_aabb()
+		var depth := box.end.x if side == 0 else -box.position.x
+		_palm_depth[side] = maxf(_palm_depth[side], depth)
 	# o tronco como um ovo entre o quadril e os ombros (os ombros dão a largura)
 	var shoulder := arm_r.position
 	_torso_c = Vector3(0, shoulder.y * 0.5, -0.01)

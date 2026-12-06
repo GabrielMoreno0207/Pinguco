@@ -10,3 +10,7 @@ music_jukebox.mp3 <- sub_clair-brazilian-phonk-571897.mp3 ("Brazilian Phonk", su
 
 Para trocar/adicionar um som, salve como assets/audio/<nome>.ogg|.wav|.mp3 usando
 um nome da tabela SOUNDS em scripts/systems/audio_manager.gd.
+
+Sons dos minijogos (feitos aqui, sem direitos de terceiros): pool_clack, pool_cue,
+pool_cushion, pool_pocket, dart_throw, dart_hit, knife_slash, lime_squish, chili_burn,
+lime_toss (.wav) saem de tools/audio/synth_minigame_sounds.py (py tools/audio/synth_minigame_sounds.py).

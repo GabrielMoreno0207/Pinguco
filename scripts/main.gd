@@ -19,6 +19,8 @@ var perks: ShiftPerks
 var tutorial: Tutorial
 ## Câmera que passeia pelo bar atrás do menu principal.
 var menu_cam: Camera3D
+## Minijogo aberto (sinuca, dardos, corta-limão), só com o bar fechado.
+var minigame: MinigameScreen
 var _menu_t := 0.0
 
 
@@ -114,6 +116,7 @@ func _ready() -> void:
 		_restart_to_menu())
 	hud.move_requested.connect(_move_bar)
 	bar.cash_register.shop_requested.connect(func() -> void: GameManager.set_state(GameManager.State.SHOP))
+	GameManager.minigame_requested.connect(open_minigame)
 
 	challenge.announced.connect(hud.show_banner)
 	perks.offered.connect(hud.show_perk_offer)
@@ -213,6 +216,21 @@ func _close_bar() -> void:
 	spawner.clear_all()
 	bar.set_clock(26.0)
 	GameManager.set_state(GameManager.State.CLOSED)
+
+
+## Abre um minijogo por cima do bar fechado (que fica pausado até sair dele).
+func open_minigame(kind: StringName) -> void:
+	if not GameManager.is_closed() or minigame:
+		return
+	var games := {&"sinuca": PoolGame, &"dardos": DartsGame, &"limoes": LimeGame}
+	if not games.has(kind):
+		return
+	minigame = games[kind].new()
+	GameManager.set_state(GameManager.State.MINIGAME)
+	minigame.closed.connect(func() -> void:
+		minigame = null
+		GameManager.set_state(GameManager.State.CLOSED))
+	hud.add_child(minigame)
 
 
 ## Paga o ponto novo e recarrega a cena já com o bar novo, fechado para arrumar.

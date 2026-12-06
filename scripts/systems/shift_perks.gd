@@ -2,8 +2,9 @@ class_name ShiftPerks
 extends Node
 ## O lado roguelike do expediente: de vez em quando o jogo para e três garrafas aparecem
 ## na tela, cada uma com um efeito escrito. O jogador pega uma, e o efeito vale até o bar
-## fechar. Tem garrafa da SORTE (ajuda) e garrafa do AZAR (atrapalha): no sorteio podem vir
-## as três ruins, e uma delas tem que ser levada mesmo assim.
+## fechar. Normalmente as três são garrafas da SORTE (ajudam). Às vezes a rodada é SURPRESA:
+## as garrafas vêm viradas, com um "?" no lugar do efeito, e uma delas pode ser do AZAR
+## (atrapalha) — só se descobre depois de pegar.
 ## Com 5% de chance, uma das três é o ABSINTO: a freguesia inteira passa a pedir absinto,
 ## uma dose derruba qualquer um e cada capotado rende um extra (ver start_absinto).
 ##
@@ -13,15 +14,17 @@ extends Node
 ## Para testar:  godot --path . -- --perks     (garrafas logo no começo do expediente)
 ##               godot --path . -- --absinto   (idem, e o absinto sempre vem junto)
 
-signal offered(options: Array)
+signal offered(options: Array, mystery: bool)
 signal picked(perk: Dictionary)
 signal absinto_started(seconds: float)
 signal absinto_ended
 
 ## Em que altura do expediente (0..1) as garrafas aparecem.
 const OFFER_AT := [0.18, 0.45, 0.72]
-## Chance de cada garrafa comum ser do azar.
-const BAD_CHANCE := 0.35
+## Chance de a rodada ser surpresa (garrafas viradas, com "?").
+const MYSTERY_CHANCE := 0.3
+## Numa rodada surpresa, chance de uma das três (só uma) ser do azar.
+const MYSTERY_BAD_CHANCE := 0.6
 const ABSINTO_ID := &"absinto"
 const ABSINTO_CHANCE := 0.05
 const ABSINTO_TIME := 45.0
@@ -99,6 +102,8 @@ var player: PlayerController
 var enabled := true
 ## As três garrafas na tela, esperando a escolha.
 var pending: Array = []
+## A rodada na tela é surpresa (o jogador não vê o que cada garrafa faz).
+var mystery := false
 var absinto_bottle: BottleDispenser
 var rng := RandomNumberGenerator.new()
 
@@ -175,15 +180,17 @@ func _process(delta: float) -> void:
 # ------------------------------------------------------------------ as três garrafas
 
 ## Sorteia três garrafas e para o jogo até o jogador pegar uma (pick).
-func offer(force_rare := false) -> Array:
-	pending = roll(force_rare)
+func offer(force_rare := false, force_mystery := false) -> Array:
+	pending = roll(force_rare, force_mystery)
 	GameManager.set_state(GameManager.State.PERK)
-	offered.emit(pending)
+	offered.emit(pending, mystery)
 	return pending
 
 
-## Três garrafas diferentes. Cada uma pode sair do azar; com sorte (5%), uma é o absinto.
-func roll(force_rare := false) -> Array:
+## Três garrafas diferentes, todas da sorte. Na rodada surpresa (ver `mystery`) uma delas
+## pode ser trocada por uma do azar. Com sorte (5%), uma é o absinto.
+func roll(force_rare := false, force_mystery := false) -> Array:
+	mystery = force_mystery or rng.randf() < MYSTERY_CHANCE
 	var good: Array = []
 	var bad: Array = []
 	for p: Dictionary in PERKS:
@@ -191,14 +198,22 @@ func roll(force_rare := false) -> Array:
 			(good if p.good else bad).append(p)
 	var out: Array = []
 	for i in 3:
-		var pool: Array = bad if rng.randf() < BAD_CHANCE else good
+		var pool: Array = good
 		if pool.is_empty():
-			pool = good if not good.is_empty() else bad
+			# acabaram as da sorte: o que sobrar é azar, e azar só vem escondido
+			pool = bad
+			mystery = true
 		if pool.is_empty():
 			break
 		var p: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
 		pool.erase(p)
 		out.append(p)
+	if mystery and not bad.is_empty() and not out.is_empty() and rng.randf() < MYSTERY_BAD_CHANCE:
+		var has_bad := false
+		for p: Dictionary in out:
+			has_bad = has_bad or not p.good
+		if not has_bad:
+			out[rng.randi_range(0, out.size() - 1)] = bad[rng.randi_range(0, bad.size() - 1)]
 	if not out.is_empty() and not absinto_on() and (force_rare or rng.randf() < ABSINTO_CHANCE):
 		out[rng.randi_range(0, out.size() - 1)] = ABSINTO_PERK
 	return out

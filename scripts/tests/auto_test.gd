@@ -318,6 +318,30 @@ func _run() -> void:
 		"pegar uma garrafa aplica o efeito e o expediente continua (%s)" % options[plain_i].name)
 	check(not BeverageDatabase.ids().has(&"absinto") and BeverageDatabase.get_beverage(&"absinto") != null,
 		"absinto existe mas fica fora do cardápio")
+	# azar só vem escondido: rodada comum é toda da sorte; a surpresa tem no máximo uma ruim
+	var rule_ok := true
+	var saw_bad := false
+	for k in 400:
+		var r := perks.roll()
+		var bads := r.filter(func(p: Dictionary) -> bool: return not p.good).size()
+		saw_bad = saw_bad or bads > 0
+		if (bads > 0 and not perks.mystery) or bads > 1:
+			rule_ok = false
+	check(rule_ok and saw_bad, "garrafa do azar só aparece na rodada surpresa, e no máximo uma")
+	var S := SeasonalDecor.Season
+	check(SeasonalDecor.season_of(12, 24) == S.NATAL and SeasonalDecor.season_of(1, 6) == S.NATAL
+		and SeasonalDecor.season_of(1, 7) == S.NONE and SeasonalDecor.season_of(10, 31) == S.HALLOWEEN
+		and SeasonalDecor.season_of(11, 3) == S.NONE, "época da decoração: Natal até Reis, Halloween em outubro")
+	var surprise := perks.offer(false, true)
+	await wait(1.2)
+	await shot("08e_garrafas_surpresa")
+	check(perks.mystery and GameManager.state == GameManager.State.PERK, "rodada surpresa: garrafas viradas na tela")
+	var good_i := 0
+	for i in surprise.size():
+		if surprise[i].good and not surprise[i].get("rare", false):
+			good_i = i
+			break
+	perks.pick(good_i)
 	perks.offer(true)
 	await wait(1.6)
 	await shot("08c_garrafa_rara")
@@ -425,6 +449,144 @@ func _run() -> void:
 	check(beer.slot == pinga_slot and pinga.slot == empty and pinga_slot.occupant == beer and empty.occupant == pinga,
 		"troca duas garrafas de lugar")
 	await shot("11_closed")
+
+	# ---------------------------------------------------------------- minijogos do bar fechado
+	var spots := {}
+	for n: Node in bar.find_children("Minijogo_*", "MinigameSpot", true, false):
+		spots[(n as MinigameSpot).kind] = n
+	check(spots.has(&"sinuca") and spots.has(&"dardos") and spots.has(&"limoes"), "boteco fechado tem sinuca, dardos e corta-limão")
+	# pular o balcão: vai ao salão e volta
+	var hop := bar.get_node_or_null("PularBalcao") as CounterHop
+	check(hop != null and hop.get_prompt(player) != "", "bar fechado: dá pra pular o balcão")
+	if hop:
+		var back_at := player.global_position
+		player.global_position = Vector3(3.3, back_at.y, -0.9)
+		player.interaction.force_interact(hop)
+		await wait(0.9)
+		var went := player.global_position.z > 0.5
+		player.look_at(Vector3(-5.9, 1.4, 0.45))
+		player.global_position = Vector3(-4.5, back_at.y, 1.2)
+		await wait(0.3)
+		await shot("11b_salao_fechado")
+		player.global_position = Vector3(3.3, back_at.y, 0.9)
+		player.interaction.force_interact(hop)
+		await wait(0.9)
+		check(went and player.global_position.z < -0.5, "pula o balcão para o salão e volta")
+		player.global_position = back_at
+		player.rotation = Vector3.ZERO
+	var sc := func(x: float, y: float) -> int: return DartsGame.score_at(Vector2(x, y))[0]
+	check(sc.call(0.0, 0.0) == 50 and sc.call(0.0, 0.012) == 25 and sc.call(0.0, 0.103) == 60 and sc.call(0.0, 0.166) == 40
+		and sc.call(0.13, 0.0) == 6 and sc.call(0.0, -0.05) == 3 and sc.call(0.3, 0.0) == 0,
+		"dardos: mosca 50, centro 25, triplo e duplo do 20, o 6 à direita, o 3 embaixo, fora 0")
+	# sinuca
+	player.interaction.force_interact(spots[&"sinuca"])
+	await wait(0.3)
+	var pool := main.minigame as PoolGame
+	check(pool != null and GameManager.state == GameManager.State.MINIGAME and get_tree().paused,
+		"sinuca abre por cima do bar fechado (jogo pausado por baixo)")
+	if pool:
+		await shot("16_sinuca")
+		var rack: Array[Vector2] = []
+		for b: Dictionary in pool.balls:
+			rack.append(b.p)
+		pool.shoot(Vector2.RIGHT, 1.0)
+		await _wait_for(func() -> bool: return not pool.moving(), 15.0)
+		var moved := 0
+		for i in pool.balls.size():
+			if not pool.balls[i].cue and (pool.balls[i].in or (pool.balls[i].p as Vector2).distance_to(rack[i]) > 0.05):
+				moved += 1
+		check(moved >= 3 and not pool.moving(), "sinuca: a tacada abre o triângulo e as bolas param (%d mexeram)" % moved)
+		await shot("16b_sinuca_aberta")
+		var bounds_ok := true
+		for b: Dictionary in pool.balls:
+			if not b.in and (absf(b.p.x) > 0.93 or absf(b.p.y) > 0.5):
+				bounds_ok = false
+		check(bounds_ok, "sinuca: nenhuma bola sai da mesa")
+		# encaçapa tudo menos uma, que vai direto para a caçapa do canto
+		var last: Dictionary = {}
+		for b: Dictionary in pool.balls:
+			if not b.cue:
+				if last.is_empty():
+					last = b
+				else:
+					b.in = true
+					(b.node as Node3D).visible = false
+		var cb := pool.cue_ball()
+		# na diagonal da caçapa do canto (0.92, 0.47)
+		cb.p = Vector2(0.52, 0.07)
+		last.p = Vector2(0.75, 0.3)
+		pool.shoot(Vector2(0.92, 0.47) - cb.p, 0.6)
+		await _wait_for(func() -> bool: return not pool.running, 10.0)
+		check(not pool.running and BarProgress.records.has(&"sinuca"), "sinuca: mesa limpa termina a partida e guarda o recorde (%s tacadas)"
+			% str(BarProgress.records.get(&"sinuca")))
+		await shot("16c_sinuca_fim")
+		pool.close()
+		await wait(0.2)
+	check(GameManager.is_closed() and main.minigame == null, "Esc/SAIR do minijogo volta pro bar fechado")
+	# dardos
+	player.interaction.force_interact(spots[&"dardos"])
+	await wait(0.3)
+	var darts := main.minigame as DartsGame
+	check(darts != null, "dardos abre pelo alvo na parede")
+	if darts:
+		darts.throw_at(Vector2.ZERO)
+		await _wait_for(func() -> bool: return darts.thrown == 1 and not darts._flying, 3.0)
+		check(darts.score == 50, "dardos: dardo no centro vale 50 (fez %d)" % darts.score)
+		for k in 2:
+			darts.throw_at(Vector2(0.0, 0.103) if k == 0 else Vector2(0.07, -0.02))
+			await _wait_for(func() -> bool: return darts.thrown == k + 2 and (k == 1 or not darts._flying), 3.0)
+			if k == 0:
+				await wait(0.1)
+				await shot("17_dardos")
+		await _wait_for(func() -> bool: return not darts._flying, 3.0)
+		while darts.running:
+			darts.throw_at(Vector2(randf_range(-0.1, 0.1), randf_range(-0.1, 0.1)))
+			await _wait_for(func() -> bool: return not darts._flying, 3.0)
+			await wait(0.05)
+		check(darts.thrown == DartsGame.ROUNDS * DartsGame.PER_ROUND and BarProgress.records.has(&"dardos"),
+			"dardos: 9 dardos fecham a partida e guardam o recorde (%d)" % darts.score)
+		await shot("17b_dardos_fim")
+		darts.close()
+		await wait(0.2)
+	# corta-limão
+	player.interaction.force_interact(spots[&"limoes"])
+	await wait(0.3)
+	var limes := main.minigame as LimeGame
+	check(limes != null, "corta-limão abre pela tábua de limões")
+	if limes:
+		limes._next_spawn = 100.0
+		var lime := limes.spawn(false, 0.0)
+		await wait(0.5)
+		var c := limes.to_screen((lime.node as Node3D).position)
+		check(limes.slash(c - Vector2(90, 30), c + Vector2(90, 30)) == 1 and limes.score == 1, "corta-limão: o golpe corta o limão")
+		var chili := limes.spawn(true, 0.6)
+		await wait(0.5)
+		c = limes.to_screen((chili.node as Node3D).position)
+		limes.slash(c - Vector2(0, 90), c + Vector2(0, 90))
+		check(limes.lives == LimeGame.LIVES - 1, "corta-limão: cortar a pimenta custa uma vida")
+		for i in 4:
+			limes.spawn(i == 3, -1.5 + i)
+		await wait(0.55)
+		await shot("18_corta_limao")
+		var three := 0
+		var y0 := limes.size.y * 0.5
+		for t: Dictionary in limes.things.duplicate():
+			if not t.chili:
+				var p := limes.to_screen((t.node as Node3D).position)
+				three += limes.slash(Vector2(p.x - 60, p.y), Vector2(p.x + 60, p.y))
+		limes._stroke_hits = three
+		limes._end_stroke()
+		check(three == 3 and limes.score == 1 + 3 + 3, "corta-limão: três num golpe dão combo (placar %d)" % limes.score)
+		await wait(0.2)
+		await shot("18b_corta_limao_combo")
+		limes.lives = 1
+		limes.spawn(false, -0.5)
+		await _wait_for(func() -> bool: return not limes.running, 6.0)
+		check(not limes.running and BarProgress.records.get(&"limoes", 0) == limes.score,
+			"corta-limão: limão que cai inteiro tira vida e acaba a partida (recorde %d)" % limes.score)
+		limes.close()
+		await wait(0.2)
+	check(GameManager.is_closed(), "depois dos minijogos o bar continua fechado")
 
 	# ---------------------------------------------------------------- reformas e mudança de ponto
 	BarProgress.bank = 100000

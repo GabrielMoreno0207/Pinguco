@@ -1,5 +1,5 @@
 """Decoração e mobília solta do bar: letreiro, cartazes, calendário, relógio, cortina de
-miçanga, bandeirinhas, enfeites de Halloween, ventilador, luminárias, o que cada reforma
+miçanga, bandeirinhas, enfeites de Halloween e de Natal, ventilador, luminárias, o que cada reforma
 compra (varal de lâmpadas, neon, plantas, quadros, toalha com vela) e as peças de cada
 ponto (guarda-sol, espreguiçadeira, pranchas, engradados...). Também o chão lá de fora
 (rua, areia e mar, cidade). Exporta para assets/models/decor/*.glb. Rodar no Blender:
@@ -234,6 +234,112 @@ def jack_o_lantern():
     face = [gflat("f", pts, r * 0.16, (c[0], cy + c[1], front)) for pts, c in shapes]
     return [painted("lobe", lobes, T((1.0, 0.5, 0.1))), painted("core", core, T((0.95, 0.45, 0.08), False)),
             painted("stem", stem, T((0.3, 0.4, 0.15), False)), painted("face", face, FL((1.0, 0.85, 0.25)))]
+
+
+# ------------------------------------------------------------------- Natal
+
+XMAS = [(0.85, 0.12, 0.12), (0.1, 0.5, 0.22), (1.0, 0.98, 0.92), (1.0, 0.78, 0.2)]
+PINE = [(0.1, 0.42, 0.2), (0.14, 0.5, 0.24), (0.08, 0.36, 0.17)]
+
+
+def bunting_natal():
+    """Bandeirinhas de Natal (vermelho, verde, branco e dourado)."""
+    return _bunting(XMAS, 25)
+
+
+def _star(r, center, depth=0.012):
+    pts = []
+    for i in range(10):
+        a = math.pi / 2 + i * TAU / 10
+        rr = r if i % 2 == 0 else r * 0.45
+        pts.append((math.cos(a) * rr, math.sin(a) * rr))
+    return gflat("star", pts, 1.0, center)
+
+
+def christmas_tree():
+    """Pinheirinho de Natal num vaso, com bolas, festão e estrela. Origem no chão; 1.5 m."""
+    pot = gcyl("pot", 0.2, 0.28, (0, 0, 0), seg=20)
+    trunk = gcyl("trunk", 0.05, 0.2, (0, 0.26, 0), seg=10)
+    tiers = []
+    rng = random.Random(12)
+    balls = [[] for _ in XMAS]
+    garland = []
+    layers = [(0.42, 0.42, 0.55), (0.33, 0.72, 0.48), (0.24, 0.98, 0.42), (0.15, 1.2, 0.33)]
+    for li, (r, y, h) in enumerate(layers):
+        tiers.append(gcone("t", r, 0.0, h, (0, y, 0), seg=18))
+        # bolas na barra de cada camada
+        n = 5 + 2 * (3 - li)
+        for k in range(n):
+            a = k * TAU / n + li * 0.6
+            rr = r * 0.88
+            balls[(k + li) % len(XMAS)].append(gsphere("b", 0.032 - li * 0.003, (math.cos(a) * rr, y + 0.04, math.sin(a) * rr), seg=10))
+    # festão em espiral
+    pts = []
+    for i in range(60):
+        t = i / 59
+        y = 0.5 + t * 0.85
+        r = 0.42 * (1 - t) + 0.08
+        a = t * TAU * 2.6
+        pts.append((math.cos(a) * r, y, math.sin(a) * r))
+    garland.append(gtube("g", pts, 0.012, seg=6, res=2))
+    star = _star(0.09, (0, 1.6, -0.0))
+    out = [painted("pot", pot, T((0.7, 0.15, 0.12))), painted("trunk", trunk, T(WOOD_DARK, False)),
+           painted("pine", tiers, T(PINE[0])), painted("garland", garland, T((1.0, 0.82, 0.25), False, 0.4, 0.6)),
+           painted("star", star, FL((1.0, 0.85, 0.2)))]
+    for i, objs in enumerate(balls):
+        out.append(painted("ball_%d" % i, objs, T(XMAS[i], False, 0.3, 0.15)))
+    return out
+
+
+def christmas_lights():
+    """Pisca-pisca atravessando o salão (como string_lights, com lâmpadas coloridas e
+    menores). As cores ficam em bulb_0..3, para o jogo piscar cada grupo."""
+    a, b = (-5.8, 0.0, 0.3), (5.8, 0.0, -0.3)
+    cols = [(1.0, 0.2, 0.2), (0.2, 1.0, 0.35), (0.3, 0.5, 1.0), (1.0, 0.85, 0.25)]
+    groups = [[] for _ in cols]
+    for i in range(40):
+        t = (i + 0.5) / 40.0
+        p = (a[0] + (b[0] - a[0]) * t, -math.sin(t * math.pi) * 0.28 - 0.03, a[2] + (b[2] - a[2]) * t)
+        groups[i % len(cols)].append(gsphere("b", 0.022, p, (1, 1.4, 1), seg=8))
+    out = [painted("cord", [gcord("cord", a, b, 0.28)], T((0.1, 0.3, 0.12), False))]
+    for i, objs in enumerate(groups):
+        out.append(painted("bulb_%d" % i, objs, T(cols[i], False, 0.5, 4.0)))
+    return out
+
+
+def wreath():
+    """Guirlanda de porta/parede, olhando para +z. Origem no centro; raio 0.22."""
+    leaves = []
+    rng = random.Random(4)
+    for i in range(22):
+        a = i * TAU / 22
+        p = (math.cos(a) * 0.17, math.sin(a) * 0.17, 0.0)
+        leaves.append(gsphere("l", 0.065, p, (1.1, 0.8, 0.6), seg=8))
+    berries = [gsphere("b", 0.018, (math.cos(a) * 0.17 + rng.uniform(-0.03, 0.03), math.sin(a) * 0.17, 0.05), seg=6)
+               for a in [k * TAU / 7 + 0.3 for k in range(7)]]
+    bow = [gsphere("bw", 0.05, (s * 0.05, -0.19, 0.05), (1.3, 0.7, 0.4), seg=8) for s in (-1, 1)]
+    bow.append(gsphere("k", 0.025, (0, -0.19, 0.06), seg=8))
+    tails = [grod("t", (s * 0.01, -0.2, 0.05), (s * 0.05, -0.32, 0.05), 0.014, seg=4) for s in (-1, 1)]
+    return [painted("leaves", leaves, T(PINE[1])), painted("berry", berries, T((0.85, 0.1, 0.1), False, 0.3)),
+            painted("bow", bow + tails, T((0.85, 0.12, 0.12)))]
+
+
+def gift_box():
+    """Pacote de presente com fita e laço. Origem na base; 0.3 m de lado (a cena escala e
+    troca a cor pelo nó)."""
+    box = gbox("box", (0.3, 0.24, 0.3), (0, 0.12, 0), bevel=0.01)
+    ribbon = [gbox("r1", (0.06, 0.245, 0.305), (0, 0.12, 0)), gbox("r2", (0.305, 0.245, 0.06), (0, 0.12, 0))]
+    bow = [gsphere("bw", 0.055, (s * 0.05, 0.26, 0), (1.2, 0.6, 0.5), seg=8) for s in (-1, 1)]
+    return [painted("box", box, T((0.85, 0.12, 0.12))), painted("ribbon", ribbon + bow, T((1.0, 0.82, 0.25), True, 0.4))]
+
+
+def santa_hat():
+    """Gorro de Papai Noel (para o balcão ou a cabeça do pinguim). Origem na base; aro 0.1."""
+    cone = gtube("c", [(0, 0.03, 0), (0.0, 0.1, 0.0), (-0.02, 0.17, 0.02), (-0.08, 0.2, 0.06), (-0.13, 0.16, 0.08)],
+                 0.06, seg=12, res=6)
+    brim = gtorus("brim", 0.085, 0.03, (0, 0.02, 0), seg=20, tube=8)
+    pom = gsphere("pom", 0.035, (-0.14, 0.14, 0.085), seg=10)
+    return [painted("hat", cone, T((0.85, 0.12, 0.12))), painted("fur", [brim, pom], T(WHITE))]
 
 
 def cobweb():
@@ -525,6 +631,8 @@ MODELS = {
     "bead_curtain": bead_curtain, "pennant": pennant, "picture_frame": picture_frame, "neon_board": neon_board,
     "life_ring": life_ring,
     "bunting_halloween": bunting_halloween, "bunting_praia": bunting_praia, "bat": bat, "jack_o_lantern": jack_o_lantern,
+    "bunting_natal": bunting_natal, "christmas_tree": christmas_tree, "christmas_lights": christmas_lights,
+    "wreath": wreath, "gift_box": gift_box, "santa_hat": santa_hat,
     "cobweb": cobweb, "fan_body": fan_body, "fan_blades": fan_blades, "pendant_lamp": pendant_lamp,
     "party_spot": party_spot, "dj_disc": dj_disc,
     "string_lights": string_lights, "neon_tube": neon_tube, "potted_plant": potted_plant, "tablecloth": tablecloth,
@@ -544,6 +652,8 @@ SHOWCASE = {
     "fan_body": (-1.8, 1.6, 0), "fan_blades": (-1.8, 1.12, 0), "pendant_lamp": (-0.6, 1.4, 0), "party_spot": (0.2, 1.4, 0),
     "dj_disc": (1.0, 1.0, 0), "tablecloth": (2.2, 0.75, 0), "parasol_table": (4.2, 0, 0), "lounge_chair": (6.4, 0, 0),
     "surfboards": (7.6, 0, 0), "cooler": (8.8, 0, 0), "coconuts": (9.8, 0, 0), "tiki_torch": (10.6, 0, 0),
+    "bunting_natal": (0, 5.4, 0), "christmas_lights": (0, 6.0, 0), "christmas_tree": (11.8, 0, 0),
+    "wreath": (9.6, 2.6, 0), "gift_box": (12.8, 0, 0), "santa_hat": (13.6, 0, 0),
 }
 
 

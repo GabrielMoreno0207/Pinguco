@@ -5,11 +5,15 @@ extends Control
 ## As garrafas são os modelos do Blender (assets/models/drinks/perk_sorte.glb,
 ## perk_azar.glb e absinto.glb), cada uma num SubViewport com mundo próprio.
 ## Quando a garrafa rara (absinto) aparece, a tela inteira fica verde neon.
+## Rodada surpresa: as garrafas vêm viradas (todas iguais, com "?" e sem o efeito escrito);
+## uma pode ser do azar. O efeito só aparece depois de pegar (banner do HUD).
 
 signal chosen(index: int)
 
 const NEON := Color(0.3, 1.0, 0.2)
 const VIEW_SIZE := Vector2(250, 290)
+## Cor da garrafa surpresa (não entrega se é sorte ou azar).
+const MYSTERY_COLOR := Color(0.95, 0.72, 0.2)
 
 var _title: Label
 var _sub: Label
@@ -20,6 +24,7 @@ var _spin: Array[Node3D] = []
 var _cards: Array[Control] = []
 var _rare_card: Control
 var _options: Array = []
+var _mystery := false
 var _lock := 0.0
 var _t := 0.0
 
@@ -59,8 +64,9 @@ func _ready() -> void:
 
 
 ## Mostra as garrafas sorteadas (cada uma é um dicionário de ShiftPerks.PERKS).
-func show_offer(options: Array) -> void:
+func show_offer(options: Array, mystery := false) -> void:
 	_options = options
+	_mystery = mystery
 	for c in _row.get_children():
 		_row.remove_child(c)
 		c.queue_free()
@@ -75,9 +81,9 @@ func show_offer(options: Array) -> void:
 		if options[i].get("rare", false):
 			rare = true
 			_rare_card = card
-	_title.text = "UMA GARRAFA RARA APARECEU!" if rare else "PEGUE UMA GARRAFA"
+	_title.text = "UMA GARRAFA RARA APARECEU!" if rare else ("GARRAFAS SURPRESA!" if mystery else "PEGUE UMA GARRAFA")
 	_title.add_theme_color_override("font_color", NEON if rare else UiTheme.MUSTARD)
-	_sub.text = "O efeito vale até o bar fechar. Escolha bem: tem garrafa da sorte e do azar."
+	_sub.text = "Ninguém sabe o que tem dentro: uma delas pode ser do azar!" if mystery else "O efeito vale até o bar fechar."
 	_rays.strength = 0.0
 	_glow.color.a = 0.0
 	_lock = 0.7 # um respiro: quem estava clicando para servir não pega garrafa sem querer
@@ -104,6 +110,8 @@ func show_offer(options: Array) -> void:
 func _card(i: int, perk: Dictionary) -> Control:
 	var rare: bool = perk.get("rare", false)
 	var good: bool = perk.good
+	# surpresa: o cartão não pode entregar nada (nem cor, nem garrafa, nem texto)
+	var hidden := _mystery and not rare
 	var panel := PanelContainer.new()
 	var sb := UiTheme.panel(Color(0.06, 0.14, 0.06) if rare else UiTheme.CREAM, NEON if rare else UiTheme.INK, 22, 6)
 	sb.content_margin_left = 20
@@ -117,15 +125,16 @@ func _card(i: int, perk: Dictionary) -> Control:
 	v.add_theme_constant_override("separation", 6)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.add_child(v)
-	var kind_color := NEON if rare else (UiTheme.GREEN if good else UiTheme.RED)
-	var kind := UiTheme.label("RARÍSSIMA!" if rare else ("SORTE" if good else "AZAR"), 22, kind_color)
+	var kind_color := NEON if rare else (UiTheme.MUSTARD.darkened(0.2) if hidden else (UiTheme.GREEN if good else UiTheme.RED))
+	var kind := UiTheme.label("RARÍSSIMA!" if rare else ("SORTE OU AZAR?" if hidden else "SORTE"), 22, kind_color)
 	kind.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(kind)
-	v.add_child(_bottle_view(perk))
-	var name_label := UiTheme.label(perk.name, 32, NEON if rare else UiTheme.INK)
+	v.add_child(_bottle_view(perk, hidden))
+	var name_label := UiTheme.label("???" if hidden else perk.name, 32, NEON if rare else UiTheme.INK)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(name_label)
-	var desc := UiTheme.label(perk.desc, 19, Color(0.85, 1.0, 0.8) if rare else UiTheme.INK.lightened(0.15), false)
+	var desc_text: String = "Só dá pra saber o que essa garrafa faz depois de abrir." if hidden else perk.desc
+	var desc := UiTheme.label(desc_text, 19, Color(0.85, 1.0, 0.8) if rare else UiTheme.INK.lightened(0.15), false)
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size = Vector2(270, 104)
@@ -139,12 +148,17 @@ func _card(i: int, perk: Dictionary) -> Control:
 
 
 ## A garrafa girando: SubViewport com mundo, câmera e luz só dele, fundo transparente.
-func _bottle_view(perk: Dictionary) -> Control:
+## hidden: garrafa surpresa (modelo neutro, cor neutra e um "?" grande na frente).
+func _bottle_view(perk: Dictionary, hidden := false) -> Control:
+	var box := Control.new()
+	box.custom_minimum_size = VIEW_SIZE
+	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var holder := SubViewportContainer.new()
-	holder.custom_minimum_size = VIEW_SIZE
+	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.add_child(holder)
 	holder.stretch = true
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var vp := SubViewport.new()
 	vp.own_world_3d = true
 	vp.transparent_bg = true
@@ -175,16 +189,28 @@ func _bottle_view(perk: Dictionary) -> Control:
 		model = BeverageModels.build_container(BeverageDatabase.get_beverage(ShiftPerks.ABSINTO_ID))
 		model.scale = Vector3.ONE * 0.92
 	else:
-		var good: bool = perk.good
+		# a surpresa usa sempre a garrafa da sorte, na mesma cor (o azar não se denuncia)
+		var good: bool = perk.good or hidden
 		model = BeverageModels.instance("perk_sorte" if good else "perk_azar")
 		model.scale = Vector3.ONE * (1.55 if good else 1.1)
 		var liquid := model.get_node_or_null("liquid") as MeshInstance3D
 		if liquid:
-			liquid.material_override = Mats.toon(perk.color, false, 0.2, 0.25)
+			liquid.material_override = Mats.toon(MYSTERY_COLOR if hidden else perk.color, false, 0.2, 0.25)
+		if hidden:
+			# sem o trevo da etiqueta (ela fica em branco): a surpresa não promete sorte
+			for n: Node in model.find_children("clover*", "", true, false):
+				(n as Node3D).visible = false
 	pivot.add_child(model)
 	pivot.rotation.y = randf() * TAU
 	_spin.append(pivot)
-	return holder
+	if hidden:
+		var q := UiTheme.outlined(UiTheme.label("?", 150, UiTheme.MUSTARD), UiTheme.INK, 16)
+		q.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(q)
+	return box
 
 
 func _process(delta: float) -> void:

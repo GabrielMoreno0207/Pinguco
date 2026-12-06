@@ -12,6 +12,8 @@ const WALK_SPEED := 1.6
 ## Distância em que um freguês andando começa a desviar do outro.
 const PERSONAL_SPACE := 0.9
 const SLEEP_TIME := 7.0
+## Quanto o freguês sentado debruça no balcão (rad).
+const SEATED_LEAN := 0.28
 const PASS_OUT_BONUS := 15
 const EAT_LINES := ["Hmm, forrou o bucho!", "Agora sim, deu uma rebatida!", "Ufa, voltei pro prumo!",
 	"Que salgado, hein? Fiquei novo!"]
@@ -425,8 +427,10 @@ func _start_drink(bev: BeverageData) -> void:
 	bubble_timer = 0.0
 	_drink_glass = BeverageModels.build_glass(bev)
 	_drink_glass.scale = Vector3.ONE * 1.4
-	_drink_glass.position = rig.hold_offset()
 	rig.hand_r.add_child(_drink_glass)
+	rig.held = _drink_glass
+	rig.held_center = 0.05
+	rig.held_tilt = 0.0
 	if bev.id == ShiftPerks.ABSINTO_ID:
 		# absinto: 100% de embriaguez numa dose só, não importa quem bebe
 		drunk_level = maxf(drunk_level, profile.tolerance)
@@ -450,8 +454,10 @@ func _start_eat(food: BeverageData) -> void:
 	_drink_glass = Node3D.new()
 	BeverageModels.build_snack(_drink_glass, food, Vector3.ZERO)
 	_drink_glass.scale = Vector3.ONE * 1.3
-	_drink_glass.position = rig.hold_offset() + Vector3(0, 0.06, 0)
 	rig.hand_r.add_child(_drink_glass)
+	rig.held = _drink_glass
+	rig.held_center = 0.0
+	rig.held_tilt = 0.0
 	drunk_level = maxf(0.0, drunk_level + food.strength * profile.sensitivity)
 	hunger = 0.0
 	GameManager.register_sobered(head_position(), true)
@@ -613,9 +619,12 @@ func _animate(delta: float) -> void:
 	var sway := sin(_t * sway_freq) * sway_amp
 	var bounce := sin(_hiccup * PI) * 0.06
 	rig.position.y = bounce
-	rig.torso.rotation = Vector3(-_slump * 1.05 + sin(_hiccup * PI) * 0.1, 0, sway * (1.0 - _slump))
+	# sentado, debruça um pouco no balcão (o banco fica longe dele: com o tronco reto o
+	# braço não alcançava o tampo e a mão ficava no ar); a cabeça compensa e segue olhando
+	var lean := SEATED_LEAN * _sit_blend * (1.0 - _slump)
+	rig.torso.rotation = Vector3(-_slump * 1.05 - lean + sin(_hiccup * PI) * 0.1, 0, sway * (1.0 - _slump))
 	rig.head.rotation = Vector3(
-		sin(_t * 0.9) * 0.05 * st - _slump * 0.25 + (0.45 * sin(clampf(_drink_anim / 1.9, 0, 1) * PI) if state == State.DRINKING else 0.0),
+		sin(_t * 0.9) * 0.05 * st - _slump * 0.25 + lean + (0.45 * sin(clampf(_drink_anim / 1.9, 0, 1) * PI) if state == State.DRINKING else 0.0),
 		sin(_t * 0.7) * 0.15 * (1.0 if _talk > 0.0 else 0.3),
 		sway * 1.4 + _slump * 0.35 + sin(_t * 1.3) * 0.04 * st)
 
@@ -635,6 +644,7 @@ func _animate(delta: float) -> void:
 			sh_r = Vector3(1.75 + sin(_t * 14.0) * 0.12, 0, 0.25)
 			el_r = 1.7 + sin(_t * 14.0 + 0.8) * 0.3
 		rig.pose_arms(sh_l, sh_r, el_l, el_r)
+		rig.rest_on_table(0.0, 0.0)
 	else:
 		var leg := lerpf(0.0, 1.25, _sit_blend)
 		rig.leg_l.rotation.x = leg
@@ -651,11 +661,16 @@ func _animate(delta: float) -> void:
 			var rest_r := _bend(arm_r)
 			# (o giro em y traz a mão para a frente do rosto, em vez de subir ao lado da cabeça)
 			rig.pose_arms(b[0], Vector3(lerpf(rest_r[0].x, 1.1, k), 0.55 * k, lerpf(0.08, -0.1, k)), b[1], lerpf(rest_r[1], 2.0, k))
+			# a mão livre fica no balcão; a do copo sai dele e volta
+			rig.rest_on_table(1.0, 1.0 - k)
+			# o copo fica em pé e só inclina no gole (a boca dele vai para o rosto)
+			rig.held_tilt = (0.0 if _eating else 1.25) * k
 		elif _slump > 0.1:
 			# capotou: braços largados em cima do balcão, cotovelos abertos
 			var sx := lerpf(rest * 0.6, 1.2, _slump)
 			var el := lerpf(rest * 0.8, 0.55, _slump)
 			rig.pose_arms(Vector3(sx, 0, -0.4 * _slump), Vector3(sx, 0, 0.4 * _slump), el, el)
+			rig.rest_on_table(0.0, 0.0)
 		else:
 			_profile_gestures(arm_l, arm_r, st)
 			_face(st, f)
@@ -665,6 +680,8 @@ func _animate(delta: float) -> void:
 
 ## Animações específicas de cada perfil.
 func _profile_gestures(arm_l: Vector3, arm_r: Vector3, st: int) -> void:
+	var rest_l := arm_l
+	var rest_r := arm_r
 	var talking := _talk > 0.0 or (state == State.ORDERING and fmod(_t, 3.0) < 0.8)
 	match profile.body:
 		CustomerProfile.Body.TIOZAO:
@@ -720,6 +737,8 @@ func _profile_gestures(arm_l: Vector3, arm_r: Vector3, st: int) -> void:
 	var bl := _bend(arm_l)
 	var br := _bend(arm_r)
 	rig.pose_arms(bl[0], br[0], bl[1], br[1])
+	# braço que não está fazendo gesto descansa com a mão deitada no balcão
+	rig.rest_on_table(1.0 if arm_l == rest_l else 0.0, 1.0 if arm_r == rest_r else 0.0)
 
 
 ## Os gestos são escritos como "quanto o braço levanta" (x), como se fosse um braço reto.

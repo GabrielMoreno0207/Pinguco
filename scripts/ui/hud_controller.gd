@@ -341,8 +341,8 @@ func _build_perks() -> void:
 	_perk_screen.chosen.connect(func(i: int) -> void: perk_chosen.emit(i))
 
 
-func show_perk_offer(options: Array) -> void:
-	_perk_screen.show_offer(options)
+func show_perk_offer(options: Array, mystery := false) -> void:
+	_perk_screen.show_offer(options, mystery)
 
 
 ## A garrafa escolhida entra na lista e o efeito aparece escrito na tela.
@@ -701,6 +701,10 @@ func _build_closed_note() -> void:
 		"   a féria e abra o caderninho (melhorias, reformas, mudança)",
 		"• Pegue uma garrafa e leve pra outro lugar: aponte",
 		"   para um círculo amarelo ou para outra garrafa (troca)",
+		"• Minijogos (siga as placas amarelas e aperte E; para ir",
+		"   ao salão, pule o balcão na ponta direita):",
+		"   corta-limão na tábua de limões da bancada, dardos no",
+		"   alvo do salão, sinuca na mesa do salão (só no boteco)",
 		"• Esc → ABRIR O BAR quando estiver pronto",
 	]:
 		v.add_child(UiTheme.label(line, 16, Color(0.45, 0.3, 0.22), false))
